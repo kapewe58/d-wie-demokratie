@@ -17,7 +17,7 @@ import fotoReichstag from '../assets/flagge/1990-reichstag.jpg';
 // „foto: true“ blendet beim Bild den Hinweis „KI-generiert“ ein (Pflicht nach Art. 50 KI-Verordnung für KI-Fotos;
 // seit 2026-11-21 gibt es keine KI-Fotos mehr, später echte Fotos von Shirts usw. hier ergänzen).
 const querformate = import.meta.glob<{ default: ImageMetadata }>('../assets/slider/motiv-*.jpg', { eager: true });
-const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string }[] = motive
+const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; breit?: boolean }[] = motive
 	.filter((m) => !m.bald && querformate[`../assets/slider/motiv-${m.nr}.jpg`])
 	// neuestes Motiv zuerst (wie die Vorschau und /motive/)
 	.sort((a, b) => b.nr - a.nr)
@@ -28,6 +28,8 @@ const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; 
 		text: `Motiv ${m.nr} von ${motive.filter((x) => !x.bald).length}`,
 		// Video mit Ton (Feld `video` in motive.ts): „▶ Video abspielen“ neben den Pfeilen, startet erst beim Klick
 		video: (m as { video?: string }).video,
+		// breiter als quadratisch (Motive 1, 2, 11, 13): auf dem Handy nicht beschneiden, sondern ganz zeigen
+		breit: m.fassungen[0].bild ? m.fassungen[0].bild.width / m.fassungen[0].bild.height > 1.05 : false,
 	}));
 const sekunden = 5;
 
@@ -86,7 +88,7 @@ const zitatSekunden = 8;
 	     Pfeile links und rechts der Zeile „Motiv 3 von 14“ blättern und halten den Wechsel an (auch Pfeiltasten). -->
 	<div class="slider" data-sekunden={sekunden} role="region" aria-roledescription="Karussell" aria-label="Unsere Motive">
 		{bilder.map((bild, i) => (
-			<div class:list={['folie', { sichtbar: i === 0 }]} data-foto={bild.foto ? '' : undefined}>
+			<div class:list={['folie', { sichtbar: i === 0 }]} data-foto={bild.foto ? '' : undefined} data-breit={bild.breit ? '' : undefined}>
 				{/* nur das Bild ist ein Link; die Zeile darunter nicht, damit man neben den Pfeilen nicht versehentlich zu den Motiven springt */}
 				<div class="bildfeld">
 					<a href={`/motive/#motiv-${bild.motiv}`} tabindex={i === 0 ? undefined : -1}>
@@ -382,10 +384,16 @@ const zitatSekunden = 8;
 	}
 
 	/* Handy: Motivbilder quadratisch zuschneiden (nur das Weiß links und rechts fällt weg), damit das runde Motiv
-	   fast die ganze Breite füllt; das Video wird mit object-fit: cover genauso beschnitten. Fotos (data-foto) bleiben 3:2. */
+	   fast die ganze Breite füllt; das Video wird mit object-fit: cover genauso beschnitten. Fotos (data-foto) bleiben 3:2,
+	   breite Motive (data-breit) werden nicht beschnitten. */
 	@media (max-width: 599px) {
 		.folie:not([data-foto]) img {
 			aspect-ratio: 1 / 1;
+		}
+
+		/* breite Motive ganz zeigen (Weiß darüber und darunter), der Rahmen bleibt quadratisch, damit beim Blättern nichts springt */
+		.folie[data-breit] img {
+			object-fit: contain;
 		}
 	}
 
