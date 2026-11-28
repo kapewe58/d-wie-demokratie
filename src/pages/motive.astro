@@ -202,7 +202,6 @@ const karo = (farbe: string) => {
 								style={(f.stoff ?? stoff[f.endung] ?? einzelStoff(motiv)) ? `background: ${karo((f.stoff ?? stoff[f.endung] ?? einzelStoff(motiv))!)}` : undefined}
 							/>
 							<span class="lupe" aria-hidden="true">⤢</span>
-							{i === 0 && (motiv as { video?: string }).video && <span class="video-marke" aria-hidden="true"></span>}
 						</a>
 						<div>
 							<h2>
@@ -269,6 +268,18 @@ const karo = (farbe: string) => {
 									</li>
 								)}
 							</ul>
+							)}
+							{/* Motiv mit Video: Knopf öffnet die Großansicht und spielt das Video gleich ab; 🔊 daneben (dieselbe Einstellung
+							    wie in der Großansicht); nur mit JavaScript */}
+							{i === 0 && !motiv.bald && (motiv as { video?: string }).video && (
+								<div class="video-knoepfe" hidden>
+									<button type="button" class="video-oeffnen">
+										<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
+									</button>
+									<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+									</button>
+								</div>
 							)}
 						</div>
 						{/* Shop-Knopf über die ganze Breite der Karte */}
@@ -349,19 +360,23 @@ const karo = (farbe: string) => {
 
 	<dialog class="gross-ansicht" aria-label="Motiv in groß">
 		<button type="button" class="schliessen" aria-label="Schließen">×</button>
-		<!-- Bild; bei Motiven mit Video zusätzlich ▶, das Video ersetzt dann das Bild -->
+		<!-- Bild; bei Motiven mit Video ersetzt das Video beim Abspielen das Bild -->
 		<div class="gross-bild">
 			<img alt="" />
 			<video playsinline hidden></video>
-			<button type="button" class="abspielen" aria-label="Video mit Ton abspielen" hidden>
-				<span class="play" aria-hidden="true"></span>
-			</button>
 		</div>
 		<div class="gross-leiste">
 			<button type="button" class="pfeil zurueck" aria-label="Vorheriges Motiv">‹</button>
 			<!-- Titel und darunter der Shop-Knopf (Ziel setzt das Skript je Motiv; ohne Shop verborgen) -->
 			<div class="gross-mitte">
 				<p class="gross-titel"></p>
+				<!-- nur bei Motiven mit Video: „▶ Video abspielen“ (beim Abspielen „■ Video stoppen“) und 🔊 / 🔇 (Ton an ist Standard) -->
+				<div class="gross-video" hidden>
+					<button type="button" class="abspielen"><span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span></button>
+					<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+					</button>
+				</div>
 				<a class="shop-knopf gross-shop" target="_blank" rel="noopener" data-umami-event="shop-oeffnen" hidden>Motiv im Non-Profit-Shop ansehen</a>
 			</div>
 			<button type="button" class="pfeil weiter" aria-label="Nächstes Motiv">›</button>
@@ -716,11 +731,26 @@ const karo = (farbe: string) => {
 		const bild = fenster.querySelector('img')!;
 		const video = fenster.querySelector('video')!;
 		const abspielen = fenster.querySelector<HTMLButtonElement>('.abspielen')!;
+		const videoZeile = fenster.querySelector<HTMLElement>('.gross-video')!;
+		// 🔊: eine Einstellung für alle Ton-Knöpfe der Seite (Liste und Großansicht), Ton an ist Standard
+		let stumm = false;
+		const tonUmschalten = () => {
+			stumm = !stumm;
+			document.querySelectorAll('.ton').forEach((t) => t.setAttribute('aria-pressed', String(stumm)));
+			video.muted = stumm;
+		};
+		for (const t of document.querySelectorAll<HTMLButtonElement>('.video-knoepfe .ton')) t.addEventListener('click', tonUmschalten);
+		// Knopf zeigt „▶ Video abspielen“ oder, solange das Video läuft, „■ Video stoppen“
+		const laeuft = (ja: boolean) => {
+			abspielen.classList.toggle('laeuft', ja);
+			abspielen.querySelector('.play-wort')!.textContent = ja ? 'Video stoppen' : 'Video abspielen';
+		};
 		const videoAus = () => {
 			video.pause();
 			video.hidden = true;
 			video.removeAttribute('src');
 			bild.hidden = false;
+			laeuft(false);
 		};
 		const titel = fenster.querySelector('.gross-titel')!;
 		const shop = fenster.querySelector<HTMLAnchorElement>('.gross-shop')!;
@@ -729,7 +759,7 @@ const karo = (farbe: string) => {
 		let nr = 0;
 		const zeigen = (link: HTMLAnchorElement) => {
 			videoAus();
-			abspielen.hidden = !link.dataset.video;
+			videoZeile.hidden = !link.dataset.video;
 			abspielen.dataset.video = link.dataset.video ?? '';
 			bild.src = link.href;
 			bild.alt = link.querySelector('img')?.alt ?? '';
@@ -741,28 +771,27 @@ const karo = (farbe: string) => {
 				shop.dataset.umamiEventMotiv = link.dataset.nr ?? '';
 			}
 		};
-		// ▶ schräg rechts unten an den Ring setzen: Abzeichen-Radius im Motiv-PNG = 50 % der Seite (Ring bis an den Rand),
-		// im Video 47,5 % (1200 × 800 quadratisch zugeschnitten, Ring 760 px)
-		const platzieren = () => {
-			const el = video.hidden ? bild : video;
-			const feld = abspielen.parentElement!.getBoundingClientRect();
-			const r = el.getBoundingClientRect();
-			if (!r.width) return;
-			const p = parseFloat(getComputedStyle(el).paddingLeft) || 0;
-			const seite = Math.min(r.width, r.height) - 2 * p;
-			const abstand = 0.7071 * ((el === video ? 0.475 : 0.5) * seite + 44);
-			abspielen.style.setProperty('--x', `${r.left - feld.left + r.width / 2 + abstand}px`);
-			abspielen.style.setProperty('--y', `${r.top - feld.top + r.height / 2 + abstand}px`);
-			abspielen.style.setProperty('--verschieben', 'translate(-50%, -50%)');
-			abspielen.style.right = abspielen.style.bottom = 'auto';
+		// Video genau aufs Abzeichen im Bild legen: im Motiv-PNG reicht der Ring bis an den Rand (Radius = halbe Seite
+		// des Inhalts), im Video (1200 × 800) ist er 760 px groß, also Radius = 47,5 % der Videohöhe
+		const aufsBild = () => {
+			const p = parseFloat(getComputedStyle(bild).paddingLeft) || 0;
+			const seite = Math.min(bild.offsetWidth, bild.offsetHeight) - 2 * p;
+			const hoehe = seite / 0.95;
+			video.style.width = `${hoehe * 1.5}px`;
+			video.style.height = `${hoehe}px`;
+			video.style.left = `${bild.offsetLeft + bild.offsetWidth / 2 - hoehe * 0.75}px`;
+			video.style.top = `${bild.offsetTop + bild.offsetHeight / 2 - hoehe / 2}px`;
+			video.style.clipPath = `circle(${seite / 2 + 1}px at 50% 50%)`;
 		};
-		bild.addEventListener('load', platzieren);
-		addEventListener('resize', platzieren);
+		addEventListener('resize', () => !video.hidden && aufsBild());
+		// direkt nach dem Öffnen ist das Bild oft noch nicht geladen (Höhe 0); sobald es da ist, das Video daraufsetzen
+		bild.addEventListener('load', () => !video.hidden && aufsBild());
 		const spielen = () => {
 			video.src = abspielen.dataset.video!;
-			bild.hidden = true;
+			aufsBild();
 			video.hidden = false;
-			abspielen.hidden = true;
+			video.muted = stumm;
+			laeuft(true);
 			video.play();
 		};
 		const blaettern = (schritt: number) => {
@@ -775,9 +804,17 @@ const karo = (farbe: string) => {
 				nr = alle.indexOf(link);
 				zeigen(link);
 				fenster.showModal();
-				if (bild.complete) platzieren();
-				// ▶ im Vorschaubild: Großansicht öffnen und das Video gleich abspielen
-				if ((e.target as Element).closest('.video-marke')) spielen();
+			});
+		}
+		// „▶ Video abspielen“ neben dem Vorschaubild: Großansicht öffnen und das Video gleich abspielen
+		document.querySelectorAll<HTMLElement>('.video-knoepfe').forEach((k) => (k.hidden = false));
+		for (const knopf of document.querySelectorAll<HTMLButtonElement>('.video-oeffnen')) {
+			knopf.addEventListener('click', () => {
+				const link = knopf.closest('.fassung')!.querySelector<HTMLAnchorElement>('.gross-link')!;
+				nr = alle.indexOf(link);
+				zeigen(link);
+				fenster.showModal();
+				spielen();
 			});
 		}
 		fenster.addEventListener('click', (e) => {
@@ -785,15 +822,16 @@ const karo = (farbe: string) => {
 			const pfeil = ziel.closest<HTMLElement>('.pfeil');
 			if (pfeil) blaettern(pfeil.classList.contains('weiter') ? 1 : -1);
 			// ▶: Video an Stelle des Bildes mit Ton; am Ende bleibt das letzte Bild (das Motiv) stehen, ▶ erscheint wieder
-			else if (ziel.closest('.abspielen')) spielen();
+			// ▶ / ■: abspielen bzw. stoppen (dann wieder das Bild)
+			else if (ziel.closest('.abspielen')) abspielen.classList.contains('laeuft') ? videoAus() : spielen();
+			// 🔊: Ton an/aus, sofort und fürs nächste Abspielen; Klicks sonst in der Videozeile schließen nicht
+			else if (ziel.closest('.gross-video') && !ziel.closest('.ton')) {}
+			else if (ziel.closest('.ton')) tonUmschalten();
 			// Klick aufs Video hält an bzw. spielt weiter, statt das Fenster zu schließen
 			else if (ziel === video) video.paused ? video.play() : video.pause();
 			else fenster.close();
 		});
-		video.addEventListener('ended', () => {
-			abspielen.hidden = false;
-			platzieren();
-		});
+		video.addEventListener('ended', () => laeuft(false));
 		fenster.addEventListener('keydown', (e) => {
 			if (e.key === 'ArrowRight') blaettern(1);
 			if (e.key === 'ArrowLeft') blaettern(-1);
@@ -1547,80 +1585,133 @@ const karo = (farbe: string) => {
 		opacity: 1;
 	}
 
-	/* ▶ im Vorschaubild: Motiv hat ein Video (immer sichtbar, rechts unten in der Ecke, außerhalb des runden Motivs);
-	   ein Klick darauf öffnet die Großansicht und spielt das Video gleich ab */
-	.video-marke {
-		position: absolute;
-		right: 3px;
-		bottom: 3px;
-		width: 28px;
-		height: 28px;
-		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.92);
-		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+	/* „▶ Video abspielen“ unter den Download-Links (öffnet die Großansicht und spielt gleich) und in der Großansicht
+	   „▶ Video abspielen“ / „■ Video stoppen“ mit 🔊 daneben, wie auf der Startseite */
+	.video-oeffnen,
+	.abspielen,
+	.ton {
+		display: inline-flex;
+		align-items: center;
+		height: 36px;
+		border: none;
+		border-radius: 18px;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font: inherit;
+		font-weight: bold;
 		cursor: pointer;
-		transition: transform 0.2s;
 	}
 
-	.video-marke::before {
+	.video-oeffnen,
+	.abspielen {
+		gap: 0.45em;
+		padding: 0 0.9em 0 0.4em;
+		white-space: nowrap;
+	}
+
+	/* Liste: „▶ Video abspielen“ und 🔊 nebeneinander unter den Download-Links */
+	.video-knoepfe {
+		display: flex;
+		gap: 8px;
+		margin-top: 0.6em;
+	}
+
+	.video-knoepfe[hidden] {
+		display: none;
+	}
+
+	.video-oeffnen:hover,
+	.abspielen:hover,
+	.ton:hover,
+	.video-oeffnen:focus-visible,
+	.abspielen:focus-visible,
+	.ton:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.play-wort {
+		font-size: 0.85rem;
+	}
+
+	/* rotes Dreieck in weißem Kreis, beim Abspielen rotes Quadrat */
+	.play {
+		position: relative;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	.play::after {
 		content: '';
 		position: absolute;
-		left: 11px;
-		top: 8px;
+		left: 10px;
+		top: 7px;
 		border-style: solid;
 		border-width: 6px 0 6px 10px;
 		border-color: transparent transparent transparent var(--rot);
 	}
 
-	.video-marke:hover {
-		transform: scale(1.1);
+	.laeuft .play::after {
+		left: 8px;
+		top: 8px;
+		width: 10px;
+		height: 10px;
+		border: none;
+		background: var(--rot);
 	}
 
-	/* bei Motiven mit Video rückt die Lupe nach links unten */
-	.gross-link:has(.video-marke) .lupe {
-		right: auto;
-		left: 6px;
+	.ton {
+		justify-content: center;
+		width: 36px;
+		padding: 0;
 	}
 
-	/* nur am Computer: beim Darüberfahren „Video mit Ton abspielen“ */
-	@media (hover: hover) {
-		.video-marke:hover::after,
-		.abspielen:hover::after {
-			content: 'Video mit Ton abspielen';
-			position: absolute;
-			right: 0;
-			bottom: calc(100% + 6px);
-			padding: 0.25em 0.5em;
-			border-radius: 4px;
-			background: var(--schwarz);
-			color: #fff;
-			font-size: 0.8rem;
-			line-height: 1.3;
-			white-space: nowrap;
-			pointer-events: none;
-		}
+	.ton svg {
+		width: 20px;
+		height: 20px;
 	}
 
-	/* Großansicht: Bild bzw. Video mit ▶ rechts unten */
+	.ton svg path:not(:first-child) {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.ton[aria-pressed='true'] .welle,
+	.ton[aria-pressed='false'] .kreuz {
+		display: none;
+	}
+
+	/* Zeile mit beiden Knöpfen in der Großansicht, zwischen Titel und Shop-Knopf */
+	.gross-video {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		/* etwas nach unten, sodass über (bis zum Titel) und unter (bis zum Shop-Knopf) gleich viel Luft ist */
+		margin: 5px 0 calc(0.5em - 5px);
+		cursor: default;
+	}
+
+	.gross-video[hidden] {
+		display: none;
+	}
+
+	/* Großansicht: Bild bzw. Video */
 	.gross-bild {
 		position: relative;
+		overflow: hidden;
 	}
 
-	/* quadratisch zugeschnitten (das Video ist 3:2 mit weißen Rändern links und rechts), damit das Abzeichen
-	   so groß erscheint wie im Bild davor */
+	/* Das Video liegt genau über dem Bild und ist auf den Kreis zugeschnitten (Lage und Größe setzt das Skript):
+	   außen bleiben Schachbrett und Ring des Bildes stehen, nur der Hahn darin bewegt sich */
 	.gross-ansicht video {
+		position: absolute;
 		display: block;
-		box-sizing: border-box;
-		width: min(100%, calc(94vh - 6.5em));
-		aspect-ratio: 1 / 1;
-		margin: 0 auto;
-		padding: 1.2em;
-		background: #fff;
-		object-fit: cover;
+		object-fit: fill;
 		cursor: pointer;
-		/* Videoweiß ist nach der Komprimierung minimal grau; so verschmilzt es mit dem Weiß des Fensters */
-		mix-blend-mode: multiply;
-		/* Chrome zeigt Videoweiß etwas dunkler als Seitenweiß an; leicht aufhellen, damit kein grauer Kasten bleibt */
+		/* Chrome zeigt Videoweiß etwas dunkler als Seitenweiß an; leicht aufhellen, damit es zum Weiß des Bildes passt */
 		filter: brightness(1.04);
 	}
 
@@ -1629,52 +1720,10 @@ const karo = (farbe: string) => {
 		display: none;
 	}
 
-	/* ▶ schräg rechts unten außen am Ring; die Lage (--x, --y) berechnet das Skript aus Bild- bzw. Videogröße */
-	.abspielen {
-		position: absolute;
-		left: var(--x, auto);
-		top: var(--y, auto);
-		right: 10px;
-		bottom: 10px;
-		transform: var(--verschieben, none);
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: pointer;
-	}
-
-	.abspielen[hidden] {
-		display: none;
-	}
-
-	.play {
-		position: relative;
-		display: block;
-		width: 40px;
-		height: 40px;
-		border-radius: 50%;
-		background: rgba(255, 255, 255, 0.92);
-		box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-		transition: transform 0.2s;
-	}
-
-	.play::after {
-		content: '';
-		position: absolute;
-		left: 16px;
-		top: 12px;
-		border-style: solid;
-		border-width: 8px 0 8px 13px;
-		border-color: transparent transparent transparent var(--rot);
-	}
-
-	.abspielen:hover .play,
-	.abspielen:focus-visible .play {
-		transform: scale(1.1);
-	}
-
 	/* Großansicht */
 	.gross-ansicht {
+		/* Platz für die Leiste unter dem Bild (Titel, Shop-Knopf; bei Motiven mit Video die Videozeile dazu) */
+		--leiste: 6.5em;
 		width: min(92vw, 720px);
 		max-height: 94vh;
 		padding: 0;
@@ -1683,6 +1732,10 @@ const karo = (farbe: string) => {
 		background: #fff;
 		overflow: hidden;
 		cursor: zoom-out;
+	}
+
+	.gross-ansicht:has(.gross-video:not([hidden])) {
+		--leiste: calc(6.5em + 44px);
 	}
 
 	.gross-ansicht::backdrop {
@@ -1695,17 +1748,22 @@ const karo = (farbe: string) => {
 		padding: 1.2em;
 		width: 100%;
 		/* Platz für die Leiste mit Titel und Shop-Knopf */
-		max-height: calc(94vh - 6.5em);
+		max-height: calc(94vh - var(--leiste));
 		object-fit: contain;
 	}
 
 	/* klein und zentriert unter dem Titel, nicht über die ganze Breite */
+	/* Schrift wie „Video abspielen“ darüber: fett, 0,85rem, schwarz; gleiche Höhe */
 	.gross-ansicht .gross-shop {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
 		width: auto;
+		height: 36px;
 		margin-top: 0.35em;
-		padding: 0.35em 0.9em;
-		font-size: 0.9rem;
+		padding: 0 1.5em;
+		color: var(--schwarz);
+		font-size: 0.85rem;
+		font-weight: bold;
 	}
 
 	.gross-mitte {

@@ -102,12 +102,17 @@ const zitatSekunden = 8;
 					</a>
 				</div>
 				<p class="folie-text">{bild.text}</p>
-				{/* „▶ Video abspielen“ rechts in der Zeile unter dem Bild (nur bei Motiven mit Video); das Video wird erst
-				    beim Klick geladen und spielt mit Ton an Stelle des Bildes */}
+				{/* „▶ Video abspielen“ und daneben 🔊 (Ton an/aus, an ist Standard) unter „Motiv 16 von 17“ (nur bei Motiven mit
+				    Video); das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 				{bild.video && (
-					<button type="button" class="abspielen" data-video={bild.video} tabindex={i === 0 ? undefined : -1} aria-label={`Video mit Ton abspielen: Motiv ${bild.motiv}`}>
-						<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
-					</button>
+					<div class="video-knoepfe">
+						<button type="button" class="abspielen" data-video={bild.video} tabindex={i === 0 ? undefined : -1} aria-label={`Video abspielen: Motiv ${bild.motiv}`}>
+							<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
+						</button>
+						<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus" tabindex={i === 0 ? undefined : -1}>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+						</button>
+					</div>
 				)}
 			</div>
 		))}
@@ -221,7 +226,12 @@ const zitatSekunden = 8;
 			video?.remove();
 			video = null;
 			slider.querySelectorAll('.bildfeld.spielt').forEach((f) => f.classList.remove('spielt'));
-			slider.querySelectorAll<HTMLElement>('.abspielen').forEach((k) => (k.style.visibility = ''));
+			slider.querySelectorAll<HTMLButtonElement>('.abspielen').forEach((k) => laeuft(k, false));
+		};
+		// Knopf zeigt „▶ Video abspielen“ oder, solange das Video läuft, „■ Video stoppen“
+		const laeuft = (knopf: HTMLButtonElement, ja: boolean) => {
+			knopf.classList.toggle('laeuft', ja);
+			knopf.querySelector('.play-wort')!.textContent = ja ? 'Video stoppen' : 'Video abspielen';
 		};
 
 		const zeige = (n: number) => {
@@ -233,7 +243,7 @@ const zitatSekunden = 8;
 			folien[aktuell].classList.add('sichtbar');
 			links[aktuell].removeAttribute('tabindex');
 			// ▶ nur auf dem sichtbaren Bild per Tab erreichbar
-			folien.forEach((f, j) => f.querySelector('.abspielen')?.setAttribute('tabindex', j === aktuell ? '0' : '-1'));
+			folien.forEach((f, j) => f.querySelectorAll('.abspielen, .ton').forEach((k) => k.setAttribute('tabindex', j === aktuell ? '0' : '-1')));
 			if (fokusDrin) links[aktuell].focus();
 			if (hinweis) hinweis.hidden = !('foto' in folien[aktuell].dataset);
 		};
@@ -258,24 +268,39 @@ const zitatSekunden = 8;
 		});
 		if (folien.length > 1) pfeile.hidden = false;
 
-		// ▶: Wechsel anhalten, Video an Stelle des Bildes mit Ton abspielen; am Ende bleibt das letzte Bild
-		// (= das Motiv) stehen und ▶ erscheint wieder. Klick aufs laufende Video hält an bzw. spielt weiter.
+		// 🔊: Ton an (Standard) oder aus; gilt sofort fürs laufende Video und für das nächste Abspielen
+		let stumm = false;
+		for (const ton of slider.querySelectorAll<HTMLButtonElement>('.ton')) {
+			ton.addEventListener('click', () => {
+				stumm = !stumm;
+				slider.querySelectorAll('.ton').forEach((t) => t.setAttribute('aria-pressed', String(stumm)));
+				if (video) video.muted = stumm;
+			});
+		}
+
+		// ▶: Wechsel anhalten, Video an Stelle des Bildes abspielen; der Knopf wird zu „■ Video stoppen“ (Klick: Video weg,
+		// wieder das Bild). Am Ende bleibt das letzte Bild (= das Motiv) stehen und der Knopf heißt wieder „Video abspielen“.
+		// Klick aufs laufende Video hält an bzw. spielt weiter.
 		for (const knopf of slider.querySelectorAll<HTMLButtonElement>('.abspielen')) {
 			knopf.addEventListener('click', () => {
 				clearInterval(takt);
+				if (knopf.classList.contains('laeuft')) {
+					videoWeg();
+					return;
+				}
 				videoWeg();
 				const v = document.createElement('video');
 				v.src = knopf.dataset.video!;
 				v.playsInline = true;
+				v.muted = stumm;
 				v.setAttribute('aria-label', knopf.getAttribute('aria-label') ?? '');
-				v.addEventListener('ended', () => (knopf.style.visibility = ''));
+				v.addEventListener('ended', () => laeuft(knopf, false));
 				v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
 				const feld = knopf.closest('.folie')!.querySelector('.bildfeld')!;
 				feld.append(v);
 				feld.classList.add('spielt');
 				video = v;
-				// unsichtbar statt verborgen, damit die Zeile auf dem Handy nicht springt
-				knopf.style.visibility = 'hidden';
+				laeuft(knopf, true);
 				v.play();
 			});
 		}
@@ -426,16 +451,22 @@ const zitatSekunden = 8;
 		background: #fff;
 	}
 
-	/* „▶ Video abspielen“: länglicher Knopf, so hoch wie die Pfeile; am Computer 12 px rechts neben „‹ Motiv 16 von 17 ›“,
-	   auf dem Handy mittig in einer eigenen Zeile darunter */
+	/* „▶ Video abspielen“ + 🔊: so hoch wie die Pfeile, zusammen mittig unter „‹ Motiv 16 von 17 ›“
+	   (Handy: eigene Zeile; Computer: schwebt in der leeren Zeile darunter) */
 	.folie {
 		position: relative;
+	}
+
+	.video-knoepfe {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin-top: 6px;
 	}
 
 	.abspielen {
 		position: relative;
 		display: flex;
-		margin: 6px auto 0;
 		align-items: center;
 		gap: 0.45em;
 		height: 40px;
@@ -459,6 +490,42 @@ const zitatSekunden = 8;
 		font-size: 0.82em;
 	}
 
+	/* 🔊 / 🔇: runder Knopf im selben Grau */
+	.ton {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		cursor: pointer;
+	}
+
+	.ton:hover,
+	.ton:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.ton svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.ton svg path:not(:first-child) {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.ton[aria-pressed='true'] .welle,
+	.ton[aria-pressed='false'] .kreuz {
+		display: none;
+	}
+
 	/* rotes Dreieck in weißem Kreis */
 	.play {
 		position: relative;
@@ -478,39 +545,34 @@ const zitatSekunden = 8;
 		border-color: transparent transparent transparent var(--rot);
 	}
 
-	/* nur am Computer: beim Darüberfahren „Video mit Ton abspielen“ */
-	@media (hover: hover) {
-		.abspielen:hover::after {
-			content: 'Video mit Ton abspielen';
-			position: absolute;
-			right: 0;
-			bottom: calc(100% + 6px);
-			padding: 0.25em 0.5em;
-			border-radius: 4px;
-			background: var(--schwarz);
-			color: #fff;
-			font-size: 0.8rem;
-			font-weight: normal;
-			pointer-events: none;
-		}
+	/* während das Video läuft: rotes Quadrat (Stopp) */
+	.laeuft .play::after {
+		left: 9px;
+		top: 9px;
+		width: 10px;
+		height: 10px;
+		border: none;
+		background: var(--rot);
 	}
 
 	/* Handy: die Pfeile bleiben auf Höhe der Zeile „Motiv 16 von 17“ (die Knopfzeile darunter gilt für alle Folien,
 	   damit die Seite beim Wechsel nicht springt) */
 	@media (max-width: 699px) {
-		.slider:has(.abspielen) .pfeile {
+		.slider:has(.video-knoepfe) .pfeile {
 			bottom: 46px;
 		}
 	}
 
-	/* Computer: rechts neben dem Pfeil › (die Pfeilzeile ist 13em breit und mittig; em wie dort, daher keine eigene Schriftgröße) */
+	/* Computer: mittig direkt unter „Motiv 16 von 17“, schwebend in der (leeren) Zeile unter dem Wechsel,
+	   damit der Abstand bis „Wir zeigen Flagge“ gleich bleibt */
 	@media (min-width: 700px) {
-		.abspielen {
+		.video-knoepfe {
 			position: absolute;
-			left: calc(50% + 6.5em + 12px);
-			bottom: 0;
+			left: 50%;
+			top: calc(100% + 4px);
 			z-index: 1;
 			margin: 0;
+			transform: translateX(-50%);
 		}
 	}
 
