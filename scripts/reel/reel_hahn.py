@@ -1,6 +1,8 @@
 # Baut die Einzelbilder (JPG) für das Hahn-Video, 24 Bilder/s.
 # Aufruf: python3 reel_hahn.py reel   -> Instagram-Reel 1080 × 1920 mit Streifen und Werbetext (Ordner reel-hahn)
 #         python3 reel_hahn.py web    -> Website 1200 × 800, nur das Abzeichen auf Weiß wie im Startseiten-Bild (Ordner web-hahn)
+# Das Reel hat seit 2026-11-29 einen dunklen Grund: Instagram legt Name, Beschreibung und Knöpfe weiß darüber,
+# auf Weiß waren sie unsichtbar. Zusatz „vorschau“ baut nur das letzte Bild (vorschau.jpg) zum Ansehen.
 import random, math, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageChops, ImageMath, ImageFont
@@ -8,6 +10,7 @@ from PIL import Image, ImageDraw, ImageChops, ImageMath, ImageFont
 S = Path('/private/tmp/claude-501/-Users-klauswolf-d-wie-demokratie/3810fdf8-23c3-4d3a-aa65-4fbdeaefef69/scratchpad')
 M = Path.home() / 'Library/Mobile Documents/com~apple~CloudDocs/Affinity/D wie Demokratie/Motive/Motiv 16 – Hahn'
 FORMAT = sys.argv[1] if len(sys.argv) > 1 else 'reel'
+VORSCHAU = 'vorschau' in sys.argv
 OUT = S / ('web-hahn' if FORMAT == 'web' else 'reel-hahn')
 OUT.mkdir(exist_ok=True)
 for f in OUT.glob('*.jpg'):
@@ -15,6 +18,8 @@ for f in OUT.glob('*.jpg'):
 
 W, H = (1200, 800) if FORMAT == 'web' else (1080, 1920)
 SCHWARZ, ROT, GOLD, WEISS = (0, 0, 0), (221, 0, 0), (255, 206, 0), (255, 255, 255)
+DUNKEL, HELLGRAU = (28, 28, 30), (205, 205, 205)
+GRUND = DUNKEL if FORMAT == 'reel' else WEISS
 # Layout: Abzeichen und Text als Block in der Bildmitte, sodass alles auch im quadratischen Ausschnitt
 # (y 420–1500), im Feed (4:5) und im Profilraster (3:4) ganz zu sehen ist und im Vollbild über
 # Beschreibung und Knöpfen bleibt
@@ -76,7 +81,7 @@ def schrift_fon(size, fett=True):
     return ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc', size, index=1 if fett else 0)
 
 
-grund = Image.new('RGB', (W, H), WEISS)
+grund = Image.new('RGB', (W, H), GRUND)
 d = ImageDraw.Draw(grund)
 for i, farbe in (enumerate([SCHWARZ, ROT, GOLD]) if FORMAT == 'reel' else []):
     d.rectangle([0, i * 14, W, (i + 1) * 14], fill=farbe)
@@ -84,15 +89,15 @@ for i, farbe in (enumerate([SCHWARZ, ROT, GOLD]) if FORMAT == 'reel' else []):
 def mitte(y, text, font, farbe=SCHWARZ):
     d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=farbe)
 TITEL = 'Zeig Flagge für unsere Demokratie!'
-ZEILE = 'Motive downloaden · T-Shirts bestellen'
+ZEILE = 'Motive kostenlos downloaden · T-Shirts bestellen'
 LINK = 'd-wie-demokratie.de'
 if FORMAT == 'reel':
     y = Y0 + B + 22
-    mitte(y, TITEL, schrift_fon(42))
+    mitte(y, TITEL, schrift_fon(42), WEISS)
     y += 56
-    mitte(y, ZEILE, schrift_fon(36, False))
+    mitte(y, ZEILE, schrift_fon(36, False), HELLGRAU)
     y += 50
-    mitte(y, LINK, schrift_fon(40), ROT)
+    mitte(y, LINK, schrift_fon(40), GOLD)
     print('Textblock endet bei y =', y + 44)
 
 rnd = random.Random(16)
@@ -116,10 +121,14 @@ def abzeichen(vi, staerke):
 
 
 n = 0
+LETZTES = False
 
 
 def speichern(a):
     global n
+    if VORSCHAU and not LETZTES:
+        n += 1
+        return
     im = grund.copy()
     im.paste(a.convert('RGB'), (X0, Y0), maske_kreis)
     im.save(OUT / f'r{n:04d}.jpg', quality=93)
@@ -149,6 +158,7 @@ LAENGE3 = 2.2
 ton3 = start3 + len(VOR) / 24 - LAENGE3
 kraeh_starts.append((ton3, LAENGE3))
 for k_, i in enumerate(range(72, -1, -1)):
+    LETZTES = i == 0
     t = k_ / 24 + start3 - ton3
     speichern(abzeichen(i, pegel(t) if t >= 0 else 0))
 # Schluss: endet mit dem letzten Rückwärts-Bild in der Ausgangspose (Schnabel offen, Bein gehoben)

@@ -66,6 +66,11 @@ const mailtoHref = `mailto:?subject=${encodeURIComponent('D wie Demokratie')}&bo
 			<button class="knopf schwarz textur" data-umami-event="neuigkeiten-anmelden" type="submit">Anmelden</button>
 		</div>
 	</form>
+	<!-- zweiter Weg, dranzubleiben; nur ein Link, nichts von Instagram eingebettet -->
+	<p class="instagram-hinweis">
+		Oder folge uns auf Instagram:
+		<a href="https://www.instagram.com/d_wie_demokratie/" target="_blank" rel="noopener" data-umami-event="instagram-link" data-umami-event-ort="weitersagen">@d_wie_demokratie</a>
+	</p>
 </section>
 
 <script>
@@ -192,6 +197,16 @@ const mailtoHref = `mailto:?subject=${encodeURIComponent('D wie Demokratie')}&bo
 	.neuigkeiten h3 {
 		margin: 0 0 0.4em;
 		font-size: 1.4rem;
+	}
+
+	/* .teilen davor, sonst gewinnt „.teilen p { margin-top: 0 }“ */
+	.teilen .instagram-hinweis {
+		max-width: 435px;
+		margin: 1.25em 0 0;
+	}
+
+	.instagram-hinweis a {
+		font-weight: bold;
 	}
 
 	.neuigkeiten label {
