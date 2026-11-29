@@ -127,6 +127,17 @@ const zitatSekunden = 8;
 		<p class="ki-hinweis" hidden={!bilder[0].foto}>KI-Bilder, bald ersetzen wir sie durch echte.</p>
 	</div>
 
+	<!-- gleich oben das stärkste Argument: alle Motive kostenlos; der Shop als Zusatz darunter -->
+	<div class="herunterladen">
+		<a class="herunterladen-knopf" href="/motive/" data-umami-event="startseite-herunterladen">Alle Motive kostenlos herunterladen&nbsp;<span aria-hidden="true">→</span></a>
+		{shopAktiv && (
+			<p>
+				oder als T-Shirt, Tasse &amp; Co. im
+				<a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Non-Profit-Shop bestellen</a>
+			</p>
+		)}
+	</div>
+
 	<h1>Wir zeigen Flagge</h1>
 
 	<p class="lead">
@@ -574,6 +585,53 @@ const zitatSekunden = 8;
 			margin: 0;
 			transform: translateX(-50%);
 		}
+	}
+
+	/* großer goldener Knopf unter dem Bilderwechsel, vor „Wir zeigen Flagge“ */
+	.herunterladen {
+		margin: 8px 0 1.6em;
+		text-align: center;
+	}
+
+	/* am Computer 5 px näher an „Motiv 16 von 17“ (der Video-Knopf darüber hat trotzdem Luft) */
+	@media (min-width: 700px) {
+		.herunterladen {
+			margin-top: -5px;
+		}
+	}
+
+	.herunterladen-knopf {
+		display: block;
+		padding: 0.8em 1em;
+		border-radius: 6px;
+		background: var(--gold);
+		color: var(--schwarz);
+		font-size: 1.1rem;
+		font-weight: bold;
+		text-decoration: none;
+	}
+
+	.herunterladen-knopf:hover,
+	.herunterladen-knopf:focus-visible {
+		background: #f2c200;
+	}
+
+	/* auf schmalen Handys etwas kleiner, damit der Text in eine Zeile passt */
+	@media (max-width: 420px) {
+		.herunterladen-knopf {
+			padding-inline: 0.5em;
+			font-size: 0.95rem;
+		}
+	}
+
+	.herunterladen p {
+		margin: 0.5em 0 0;
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	.herunterladen p a {
+		color: inherit;
 	}
 
 	/* Zeile unter dem Bild, z. B. „Motiv 3 von 14“ (kein Link) */
