@@ -132,8 +132,7 @@ const zitatSekunden = 8;
 		<a class="herunterladen-knopf" href="/motive/" data-umami-event="startseite-herunterladen">Alle Motive kostenlos herunterladen&nbsp;<span aria-hidden="true">→</span></a>
 		{shopAktiv && (
 			<p>
-				oder als T-Shirt, Tasse &amp; Co. im
-				<a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Non-Profit-Shop bestellen</a>
+				<a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Als T-Shirt &amp; Co. im Non-Profit-Shop bestellen&nbsp;<span aria-hidden="true">→</span></a>
 			</p>
 		)}
 	</div>
@@ -630,8 +629,16 @@ const zitatSekunden = 8;
 		font-size: 0.9rem;
 	}
 
+	/* ganze Zeile ist der Link; der Pfeil zeigt es, unterstrichen erst beim Darüberfahren */
 	.herunterladen p a {
 		color: inherit;
+		text-decoration: none;
+	}
+
+	.herunterladen p a:hover,
+	.herunterladen p a:focus-visible {
+		color: var(--schwarz);
+		text-decoration: underline;
 	}
 
 	/* Zeile unter dem Bild, z. B. „Motiv 3 von 14“ (kein Link) */
