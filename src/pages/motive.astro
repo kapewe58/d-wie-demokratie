@@ -8,6 +8,9 @@ import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
 import { gestalterAktiv, gestalterVon } from '../data/gestalter';
 // „Über dieses Motiv“ (kleines i am Titel): sobald ein Gestalter eingetragen ist und gestalterAktiv (vorerst nur lokal);
+// echte Tierstimmen im Video (z. B. von xeno-canto, CC BY-NC-SA): Nennung unter den Video-Knöpfen
+type TonQuelle = { art: string; name: string; xc: string };
+const tonVon = (m: unknown): TonQuelle[] => (m as { tonQuellen?: TonQuelle[] }).tonQuellen ?? [];
 const zeigeInfo = (m: unknown) => gestalterAktiv && !!(m as { gestalter?: string }).gestalter;
 import { motive, pdfLink, shopAktiv, shopStart, stoff, kommentareAktiv, kommentarUrl, type Kommentar } from '../data/motive';
 // Anhänge zu Kommentaren (Markdown, z. B. der Prompt eines Motivs), Feld `anhang` in motive.ts
@@ -190,6 +193,7 @@ const karo = (farbe: string) => {
 							data-shop={!motiv.bald && shopAktiv ? (f.shop ?? motiv.shop) : undefined}
 							data-nr={motiv.nr}
 							data-video={i === 0 ? (motiv as { video?: string }).video : undefined}
+							data-ton={i === 0 && tonVon(motiv).length ? JSON.stringify(tonVon(motiv)) : undefined}
 							data-stoff={(f.stoff ?? stoff[f.endung] ?? einzelStoff(motiv)) ? karo((f.stoff ?? stoff[f.endung] ?? einzelStoff(motiv))!) : grundStoff}
 						>
 							<Image
@@ -280,6 +284,15 @@ const karo = (farbe: string) => {
 										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
 									</button>
 								</div>
+							)}
+							{i === 0 && !motiv.bald && (motiv as { video?: string }).video && tonVon(motiv).length > 0 && (
+								<p class="ton-nachweis">
+									Vogelstimmen:{' '}
+									{tonVon(motiv).map((q, k) => (
+										<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
+									))}
+									{' '}· xeno-canto.org · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+								</p>
 							)}
 						</div>
 						{/* Shop-Knopf über die ganze Breite der Karte */}
@@ -377,6 +390,8 @@ const karo = (farbe: string) => {
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
 					</button>
 				</div>
+				<!-- Nennung der Tierstimmen (füllt das Skript aus data-ton) -->
+				<p class="ton-nachweis gross-ton" hidden></p>
 				<a class="shop-knopf gross-shop" target="_blank" rel="noopener" data-umami-event="shop-oeffnen" hidden>Motiv im Non-Profit-Shop ansehen</a>
 			</div>
 			<button type="button" class="pfeil weiter" aria-label="Nächstes Motiv">›</button>
@@ -732,6 +747,7 @@ const karo = (farbe: string) => {
 		const video = fenster.querySelector('video')!;
 		const abspielen = fenster.querySelector<HTMLButtonElement>('.abspielen')!;
 		const videoZeile = fenster.querySelector<HTMLElement>('.gross-video')!;
+		const tonZeile = fenster.querySelector<HTMLElement>('.gross-ton')!;
 		// 🔊: eine Einstellung für alle Ton-Knöpfe der Seite (Liste und Großansicht), Ton an ist Standard
 		let stumm = false;
 		const tonUmschalten = () => {
@@ -760,6 +776,19 @@ const karo = (farbe: string) => {
 		const zeigen = (link: HTMLAnchorElement) => {
 			videoAus();
 			videoZeile.hidden = !link.dataset.video;
+			// Nennung der Tierstimmen (z. B. xeno-canto) unter den Video-Knöpfen
+			tonZeile.replaceChildren();
+			tonZeile.hidden = !link.dataset.ton;
+			if (link.dataset.ton) {
+				const quellen = JSON.parse(link.dataset.ton) as { art: string; name: string; xc: string }[];
+				tonZeile.append('Vogelstimmen: ');
+				quellen.forEach((q, k) => {
+					const a = Object.assign(document.createElement('a'), { href: `https://xeno-canto.org/${q.xc}`, target: '_blank', rel: 'noopener', textContent: `XC${q.xc}` });
+					tonZeile.append(`${k ? ', ' : ''}${q.art} ${q.name} (`, a, ')');
+				});
+				const lizenz = Object.assign(document.createElement('a'), { href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de', target: '_blank', rel: 'noopener', textContent: 'CC BY-NC-SA 4.0' });
+				tonZeile.append(' · xeno-canto.org · Video und Ton ', lizenz);
+			}
 			abspielen.dataset.video = link.dataset.video ?? '';
 			bild.src = link.href;
 			bild.alt = link.querySelector('img')?.alt ?? '';
@@ -826,6 +855,8 @@ const karo = (farbe: string) => {
 			else if (ziel.closest('.abspielen')) abspielen.classList.contains('laeuft') ? videoAus() : spielen();
 			// 🔊: Ton an/aus, sofort und fürs nächste Abspielen; Klicks sonst in der Videozeile schließen nicht
 			else if (ziel.closest('.gross-video') && !ziel.closest('.ton')) {}
+			// Links der Tonnennung öffnen sich im neuen Tab, das Fenster bleibt offen
+			else if (ziel.closest('.gross-ton')) {}
 			else if (ziel.closest('.ton')) tonUmschalten();
 			// Klick aufs Video hält an bzw. spielt weiter, statt das Fenster zu schließen
 			else if (ziel === video) video.paused ? video.play() : video.pause();
@@ -1736,6 +1767,31 @@ const karo = (farbe: string) => {
 
 	.gross-ansicht:has(.gross-video:not([hidden])) {
 		--leiste: calc(6.5em + 44px);
+	}
+
+	/* dazu noch die Zeile mit der Nennung der Tierstimmen */
+	.gross-ansicht:has(.gross-ton:not([hidden])) {
+		--leiste: calc(6.5em + 44px + 2.6em);
+	}
+
+	/* Nennung der Tierstimmen: klein und grau */
+	.ton-nachweis {
+		margin: 0.5em 0 0;
+		color: var(--grau);
+		font-size: 0.72rem;
+		line-height: 1.4;
+	}
+
+	.ton-nachweis a {
+		color: inherit;
+	}
+
+	.ton-nachweis[hidden] {
+		display: none;
+	}
+
+	.gross-ton {
+		margin: 0 1em 0.5em;
 	}
 
 	.gross-ansicht::backdrop {

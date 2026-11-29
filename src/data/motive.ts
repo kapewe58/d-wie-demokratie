@@ -282,6 +282,14 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 17 – Vögel/).
 		nr: 17,
 		name: 'Amsel, Gimpel und Pirol',
+		// Video (10 s, vorwärts singen und zurück in die Motivpose) mit echten Vogelstimmen von xeno-canto; die Lizenz
+		// CC BY-NC-SA verlangt die Nennung (steht unter den Video-Knöpfen) und dieselbe Lizenz für das Video
+		video: '/video/motiv-17.mp4',
+		tonQuellen: [
+			{ art: 'Pirol', name: 'Walter Wallner', xc: '1139998' },
+			{ art: 'Amsel', name: 'Manuel Grosselet', xc: '1005323' },
+			{ art: 'Gimpel', name: 'Stanislas Wroza', xc: '1168160' },
+		],
 		stichwoerter: ['Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft'],
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940172',

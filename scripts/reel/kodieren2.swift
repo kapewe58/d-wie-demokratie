@@ -1,6 +1,6 @@
 // Schreibt eine Bildfolge (r0000.jpg …) und Ton in EIN MP4 mit fester Datenrate (H.264 + AAC).
 // Aufruf: swift kodieren2.swift <bilderordner> <ton.mp4> <ziel.mp4> <breite> <höhe> <videobitrate> <start:länge> [start:länge …]
-// Der Ton wird aus <ton.mp4> zu den Startzeiten eingesetzt und in den letzten 0,5 s ausgeblendet.
+// Der Ton wird aus <ton.mp4> zu den Startzeiten eingesetzt und in den letzten 0,5 s ausgeblendet (außer mit OHNE_AUSBLENDEN=1).
 import AVFoundation
 import AppKit
 
@@ -27,7 +27,10 @@ for (s, l) in starts.sorted(by: { $0.0 < $1.0 }) {
 }
 if ende < CMTimeGetSeconds(dauer) { aTrack.insertEmptyTimeRange(CMTimeRange(start: CMTime(seconds: ende, preferredTimescale: 600), end: dauer)) }
 let p = AVMutableAudioMixInputParameters(track: aTrack)
-p.setVolumeRamp(fromStartVolume: 1, toEndVolume: 0, timeRange: CMTimeRange(start: CMTimeSubtract(dauer, CMTime(seconds: 0.5, preferredTimescale: 600)), end: dauer))
+// OHNE_AUSBLENDEN=1: Ton nicht ausblenden (für Endlosschleifen, z. B. das Vögel-Reel)
+if ProcessInfo.processInfo.environment["OHNE_AUSBLENDEN"] == nil {
+  p.setVolumeRamp(fromStartVolume: 1, toEndVolume: 0, timeRange: CMTimeRange(start: CMTimeSubtract(dauer, CMTime(seconds: 0.5, preferredTimescale: 600)), end: dauer))
+}
 let mix = AVMutableAudioMix(); mix.inputParameters = [p]
 let reader = try! AVAssetReader(asset: comp)
 reader.timeRange = CMTimeRange(start: .zero, duration: dauer)
