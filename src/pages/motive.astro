@@ -286,13 +286,15 @@ const karo = (farbe: string) => {
 								</div>
 							)}
 							{i === 0 && !motiv.bald && (motiv as { video?: string }).video && tonVon(motiv).length > 0 && (
-								<p class="ton-nachweis">
-									Vogelstimmen:{' '}
-									{tonVon(motiv).map((q, k) => (
-										<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
-									))}
-									{' '}· xeno-canto.org · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
-								</p>
+								<details class="ton-nachweis">
+									<summary>Echte Vogelstimmen</summary>
+									<p>
+										{tonVon(motiv).map((q, k) => (
+											<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
+										))}
+										{' '}· xeno-canto.org · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+									</p>
+								</details>
 							)}
 						</div>
 						{/* Shop-Knopf über die ganze Breite der Karte */}
@@ -391,7 +393,7 @@ const karo = (farbe: string) => {
 					</button>
 				</div>
 				<!-- Nennung der Tierstimmen (füllt das Skript aus data-ton) -->
-				<p class="ton-nachweis gross-ton" hidden></p>
+				<details class="ton-nachweis gross-ton" hidden><summary>Echte Vogelstimmen</summary><p class="ton-details"></p></details>
 				<a class="shop-knopf gross-shop" target="_blank" rel="noopener" data-umami-event="shop-oeffnen" hidden>Motiv im Non-Profit-Shop ansehen</a>
 			</div>
 			<button type="button" class="pfeil weiter" aria-label="Nächstes Motiv">›</button>
@@ -747,7 +749,8 @@ const karo = (farbe: string) => {
 		const video = fenster.querySelector('video')!;
 		const abspielen = fenster.querySelector<HTMLButtonElement>('.abspielen')!;
 		const videoZeile = fenster.querySelector<HTMLElement>('.gross-video')!;
-		const tonZeile = fenster.querySelector<HTMLElement>('.gross-ton')!;
+		const tonKasten = fenster.querySelector<HTMLDetailsElement>('.gross-ton')!;
+		const tonZeile = tonKasten.querySelector<HTMLElement>('.ton-details')!;
 		// 🔊: eine Einstellung für alle Ton-Knöpfe der Seite (Liste und Großansicht), Ton an ist Standard
 		let stumm = false;
 		const tonUmschalten = () => {
@@ -778,10 +781,10 @@ const karo = (farbe: string) => {
 			videoZeile.hidden = !link.dataset.video;
 			// Nennung der Tierstimmen (z. B. xeno-canto) unter den Video-Knöpfen
 			tonZeile.replaceChildren();
-			tonZeile.hidden = !link.dataset.ton;
+			tonKasten.hidden = !link.dataset.ton;
+			tonKasten.open = false;
 			if (link.dataset.ton) {
 				const quellen = JSON.parse(link.dataset.ton) as { art: string; name: string; xc: string }[];
-				tonZeile.append('Vogelstimmen: ');
 				quellen.forEach((q, k) => {
 					const a = Object.assign(document.createElement('a'), { href: `https://xeno-canto.org/${q.xc}`, target: '_blank', rel: 'noopener', textContent: `XC${q.xc}` });
 					tonZeile.append(`${k ? ', ' : ''}${q.art} ${q.name} (`, a, ')');
@@ -1771,7 +1774,12 @@ const karo = (farbe: string) => {
 
 	/* dazu noch die Zeile mit der Nennung der Tierstimmen */
 	.gross-ansicht:has(.gross-ton:not([hidden])) {
-		--leiste: calc(6.5em + 44px + 2.6em);
+		--leiste: calc(6.5em + 44px + 1.4em);
+	}
+
+	/* aufgeklappt: Platz für die Einzelheiten, das Bild wird etwas kleiner */
+	.gross-ansicht:has(.gross-ton[open]) {
+		--leiste: calc(6.5em + 44px + 4em);
 	}
 
 	/* Nennung der Tierstimmen: klein und grau */
@@ -1788,6 +1796,43 @@ const karo = (farbe: string) => {
 
 	.ton-nachweis[hidden] {
 		display: none;
+	}
+
+	/* „Echte Vogelstimmen“: schlichte kleine Zeile, Einzelheiten erst nach Klick (nicht im Stil der Fragen oben) */
+	details.ton-nachweis {
+		margin: 0.5em 0 0;
+		padding: 0;
+		background: none;
+	}
+
+	.ton-nachweis summary {
+		display: inline-flex;
+		gap: 0.3em;
+		padding: 0;
+		font-size: inherit;
+		font-weight: normal;
+		text-decoration: underline;
+		text-decoration-color: #bbbbbb;
+		text-underline-offset: 2px;
+	}
+
+	.ton-nachweis summary::after {
+		content: '▸';
+		font-size: inherit;
+		line-height: inherit;
+	}
+
+	.ton-nachweis[open] summary::after {
+		content: '▾';
+	}
+
+	.ton-nachweis > p {
+		margin: 0.3em 0 0;
+		padding: 0;
+	}
+
+	.gross-ton {
+		text-align: center;
 	}
 
 	.gross-ton {
