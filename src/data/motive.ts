@@ -309,6 +309,21 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940149', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-11-30, für die PRÜF-Demo in München am 12.12.2026 (Sticker); Schilder als Vektorgrafik von ChatGPT,
+		// Pfeile und Text entfernt, Schrift „Prüfen!“ in Knewave (hellblau mit schwarzem Rand, bewusst wie das Blau der AfD)
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 18 – Prüfen/)
+		nr: 18,
+		name: 'Keine Prüfungsangst!',
+		stichwoerter: ['Prüfen', 'Prüfung', 'Prüfungsangst', 'Demo', 'Demonstration', 'Protest', 'Schilder', 'Plakate', 'Grundgesetz', 'Verfassung', 'Bundesverfassungsgericht', 'Rechtsstaat', 'Wehrhafte Demokratie', 'Mut', 'Haltung', 'Engagement'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die drei Schilder hat ChatGPT nach meinen Vorgaben als Vektorgrafik gezeichnet. Die Schrift auf den Schildern, Ring und Bogenschrift habe ich in Affinity gestaltet.',
+		alt: 'Drei Demo-Schilder in Schwarz, Rot und Gold an Holzstäben, auf jedem steht in hellblauer Pinselschrift mit schwarzem Rand „Prüfen!“. Oben im Bogen „Keine Prüfungsangst!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
