@@ -101,3 +101,12 @@ Sechs neue Designs mit voller Produktliste nach den Regeln oben, Polos „Oben l
 Alte Designs von 15 (360899839, 360899887) und 16 (360934726, 360934678) mit schwarzem Rand depubliziert, nicht gelöscht.
 
 Motiv 17 hat als erstes Motiv 25 Stichwörter (das Maximum bei Spreadshirt): Klaus will künftig mehr, aber passende Stichwörter, damit man Motive bei vielen Motiven noch findet.
+
+## Motiv 18 „Keine Prüfungsangst!“ (30.11.2026)
+
+Zwei Designs mit voller Produktliste nach den Regeln oben, Polos „Oben links“, Kinder- und Teenager-Hoodie „Vollformat vorn“:
+
+- **Für alle Produkte** (weiße Scheibe), Design 360968384: 44 Produkte, alle Farben
+- **Für helle Produkte** (transparent), Design 360968383: 40 Produkte in hellen Farben
+
+Die ersten beiden Uploads (erste Fassung, nur Entwurf ohne Produkte) wurden gelöscht.

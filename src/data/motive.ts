@@ -317,11 +317,12 @@ const liste = [
 		name: 'Keine Prüfungsangst!',
 		stichwoerter: ['Prüfen', 'Prüfung', 'Prüfungsangst', 'Demo', 'Demonstration', 'Protest', 'Schilder', 'Plakate', 'Grundgesetz', 'Verfassung', 'Bundesverfassungsgericht', 'Rechtsstaat', 'Wehrhafte Demokratie', 'Mut', 'Haltung', 'Engagement'],
 		gestalter: 'klaus-p-wolf',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968384',
 		entstehung: 'Die drei Schilder hat ChatGPT nach meinen Vorgaben als Vektorgrafik gezeichnet. Die Schrift auf den Schildern, Ring und Bogenschrift habe ich in Affinity gestaltet.',
 		alt: 'Drei Demo-Schilder in Schwarz, Rot und Gold an Holzstäben, auf jedem steht in hellblauer Pinselschrift mit schwarzem Rand „Prüfen!“. Oben im Bogen „Keine Prüfungsangst!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968383', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
