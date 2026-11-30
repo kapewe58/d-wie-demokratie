@@ -292,7 +292,7 @@ const karo = (farbe: string) => {
 										{tonVon(motiv).map((q, k) => (
 											<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
 										))}
-										{' '}· xeno-canto.org · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+										{' '}· xeno-canto.org, geschnitten und gemischt · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
 									</p>
 								</details>
 							)}
@@ -790,7 +790,7 @@ const karo = (farbe: string) => {
 					tonZeile.append(`${k ? ', ' : ''}${q.art} ${q.name} (`, a, ')');
 				});
 				const lizenz = Object.assign(document.createElement('a'), { href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de', target: '_blank', rel: 'noopener', textContent: 'CC BY-NC-SA 4.0' });
-				tonZeile.append(' · xeno-canto.org · Video und Ton ', lizenz);
+				tonZeile.append(' · xeno-canto.org, geschnitten und gemischt · Video und Ton ', lizenz);
 			}
 			abspielen.dataset.video = link.dataset.video ?? '';
 			bild.src = link.href;
