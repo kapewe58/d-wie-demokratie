@@ -326,19 +326,59 @@ const liste = [
 		],
 	},
 	{
-		// OFFLINE seit 2026-12-01 auf Wunsch von Klaus (beide Fassungen versteckt; zum Zurückholen die beiden versteckt: true löschen).
-		// 2026-12-01, erstes Text-Motiv im neuen Layout: gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur),
-		// Arial Fett, ohne KI; Adresse unten nach rechts gedreht, damit die Schrift groß bleibt
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Text – Drei Zeilen/, Vorlage text-drei-zeilen-vorlage.af)
+		// 2026-12-01, Reihe „… sind Demokraten“ aus vier Text-Motiven, immer in dieser Reihenfolge: 19 Demokraten, 20 Starke Frauen,
+		// 21 Echte Männer, 22 Kluge Kinder. Gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur), Arial Fett, ohne KI;
+		// Adresse unten nach rechts gedreht, damit die Schrift groß bleibt. Bis zum selben Tag war 19 „Echte Männer sind Demokraten“.
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 19 – sind Demokraten/, Vorlagen vorlage-1-demokraten.af
+		// bis vorlage-4-kinder.af in …/Motive/Text – Drei Zeilen/)
 		nr: 19,
+		name: 'Demokraten sind Demokraten',
+		stichwoerter: ['Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Gemeinschaft', 'Zusammenhalt'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
+		alt: '„Demokraten sind Demokraten“ in großer, gerader Schrift: „Demo-kraten“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// Reihe „… sind Demokraten“ (siehe 19)
+		nr: 20,
+		name: 'Starke Frauen sind Demokraten',
+		stichwoerter: ['Starke Frauen', 'Frauen', 'Frau', 'Demokraten', 'Demokratin', 'Demokratinnen', 'Spruch', 'Schriftzug', 'Text', 'Stärke', 'Gleichberechtigung', 'Haltung', 'Mut', 'Zivilcourage'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
+		alt: '„Starke Frauen sind Demokraten“ in großer, gerader Schrift: „Starke Frauen“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// Reihe „… sind Demokraten“ (siehe 19)
+		nr: 21,
 		name: 'Echte Männer sind Demokraten',
 		stichwoerter: ['Echte Männer', 'Männer', 'Mann', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Männlichkeit', 'Stärke', 'Haltung', 'Mut', 'Zivilcourage'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
-		alt: '„Echte Männer sind Demokraten“ in großer, gerader Schrift auf fünf Zeilen: „Echte Männer“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: '„Echte Männer sind Demokraten“ in großer, gerader Schrift: „Echte Männer“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', versteckt: true, text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// Reihe „… sind Demokraten“ (siehe 19)
+		nr: 22,
+		name: 'Kluge Kinder sind Demokraten',
+		stichwoerter: ['Kluge Kinder', 'Kinder', 'Kind', 'Kinderrechte', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Schule', 'Bildung', 'Haltung', 'Mut', 'Zukunft'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
+		alt: '„Kluge Kinder sind Demokraten“ in großer, gerader Schrift: „Kluge Kinder“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
