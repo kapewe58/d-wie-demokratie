@@ -386,7 +386,7 @@ const liste = [
 	{
 		// 2026-12-01; gebogene Überschrift oben (Vorlage – Ring Schwarz-Rot-Gold), Frage in Knewave hellblau, Fragezeichen von
 		// ChatGPT (wehende Flagge, freigestellt als fragezeichen-sauber.png); bewusst nur mit weißer Scheibe, ohne Umrandungen
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv Wähle nicht blau/)
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 23 – Wähle nicht blau/)
 		nr: 23,
 		name: 'Wähle nicht blauäugig!',
 		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Fragezeichen', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
@@ -404,6 +404,16 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: 'Oben im Bogen „Endlösung / Remigration“. In der Mitte in hellblauer Pinselschrift „Was klingt moderner“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-01 spätabends; gleicher Aufbau wie 23 und 24 (gebogene Überschrift, Frage in Knewave hellblau, Fragezeichen
+		// fragezeichen-sauber.png), nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 25 – Demokratisch gewählt/)
+		nr: 25,
+		name: 'Demokratisch gewählt / Undemokratische Ziele – kann das sein?',
+		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben im Bogen „Demokratisch gewählt / Undemokratische Ziele“. In der Mitte in hellblauer Pinselschrift „kann das sein“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
