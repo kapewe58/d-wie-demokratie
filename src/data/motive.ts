@@ -385,6 +385,17 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976346', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-12-01; gebogene Überschrift oben (Vorlage – Ring Schwarz-Rot-Gold), Frage in Knewave hellblau, Fragezeichen von
+		// ChatGPT (wehende Flagge, freigestellt als fragezeichen-sauber.png); bewusst nur mit weißer Scheibe, ohne Umrandungen
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv Wähle nicht blau/)
+		nr: 23,
+		name: 'Wähle nicht blauäugig!',
+		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Fragezeichen', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben im Bogen „Wähle nicht blauäugig!“, das Wort „blau“ in Hellblau. In der Mitte in hellblauer Pinselschrift „Was war beim letzten Mal“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
