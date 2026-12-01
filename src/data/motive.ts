@@ -415,6 +415,16 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: 'Oben im Bogen „Demokratisch gewählt / Undemokratische Ziele“. In der Mitte in hellblauer Pinselschrift „kann das sein“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02; gleicher Aufbau wie 23–25, zusätzlich ein QR-Code rechts; nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 26 – Abreissen/)
+		nr: 26,
+		name: 'Abreissen / Aufbauen – Was willst Du?',
+		stichwoerter: ['Abreißen', 'Abreissen', 'Aufbauen', 'Zukunft', 'Zusammenhalt', 'Gestalten', 'Mitmachen', 'Wählen', 'QR-Code', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben im Bogen „Abreissen / Aufbauen“. In der Mitte in hellblauer Pinselschrift „Was willst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist, rechts daneben ein QR-Code. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
