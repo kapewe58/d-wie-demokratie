@@ -329,19 +329,16 @@ const liste = [
 		// 2026-12-01, Reihe „… sind Demokraten“ aus vier Text-Motiven, immer in dieser Reihenfolge: 19 Demokraten, 20 Starke Frauen,
 		// 21 Echte Männer, 22 Kluge Kinder. Gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur), Arial Fett, ohne KI;
 		// Adresse unten nach rechts gedreht, damit die Schrift groß bleibt. Bis zum selben Tag war 19 „Echte Männer sind Demokraten“.
+		// Seit 2026-12-01 abends ist 19 „Demokraten bleiben Demokraten“ (nur weiße Fassung, Gold ohne Kontur; Export 19-demokraten-v3.png);
+		// Shop-Design folgt, die alten „sind Demokraten“-Designs 360976429/360976385 werden depubliziert.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 19 – sind Demokraten/, Vorlagen vorlage-1-demokraten.af
 		// bis vorlage-4-kinder.af in …/Motive/Text – Drei Zeilen/)
 		nr: 19,
-		name: 'Demokraten sind Demokraten',
-		stichwoerter: ['Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Gemeinschaft', 'Zusammenhalt'],
+		name: 'Demokraten bleiben Demokraten',
+		stichwoerter: ['Demokraten', 'Demokrat', 'bleiben', 'Standhaft', 'Treue', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt'],
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976429',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
-		alt: '„Demokraten sind Demokraten“ in großer, gerader Schrift: „Demo-kraten“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976385', text: 'Motiv mit transparentem Hintergrund.' },
-		],
+		alt: '„Demokraten bleiben Demokraten“ in großer, gerader Schrift auf drei Zeilen: „Demokraten“ in Schwarz, „bleiben“ in Rot, „Demokraten“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// Reihe „… sind Demokraten“ (siehe 19); seit 2026-12-01 abends Fassung v3 „… sind Demokratinnen“ (Arbeitsdatei-Exporte
