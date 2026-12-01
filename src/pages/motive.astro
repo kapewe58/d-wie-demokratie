@@ -45,6 +45,9 @@ const karo = (farbe: string) => {
 	const hell = '#' + [1, 3, 5].map((i) => Math.min(255, parseInt(farbe.slice(i, i + 2), 16) + 14).toString(16).padStart(2, '0')).join('');
 	return `repeating-conic-gradient(${farbe} 0% 25%, ${hell} 0% 50%) 0 0 / 16px 16px`;
 };
+// Satz zur Entstehung („Den Spruch habe ich mir ausgedacht …“, Feld entstehung in motive.ts) nach „Idee und Gestaltung“:
+// seit 2026-12-01 auf Wunsch von Klaus ausgeblendet; die Texte bleiben in motive.ts, true holt sie zurück
+const entstehungZeigen = false;
 ---
 
 <Layout
@@ -233,7 +236,7 @@ const karo = (farbe: string) => {
 										<p>
 											<strong>Idee und Gestaltung:</strong>{' '}
 											<a href={`/gestalter/${(motiv as { gestalter?: string }).gestalter}/`}>{gestalterVon((motiv as { gestalter?: string }).gestalter)!.name}</a>.
-											{' '}{(motiv as { entstehung?: string }).entstehung}
+											{entstehungZeigen && <>{' '}{(motiv as { entstehung?: string }).entstehung}</>}
 										</p>
 									)}
 								</div>
