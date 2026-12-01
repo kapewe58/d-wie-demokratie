@@ -80,6 +80,9 @@ const zitate = [
 ];
 const zitatSekunden = 8;
 
+// Motive, die nicht rund oder oval sind, bekommen in der Vorschau keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
+// neue runde Motive bekommen ihn automatisch
+const ohneSchatten = [2, 13, 14];
 ---
 
 <Layout
@@ -210,8 +213,8 @@ const zitatSekunden = 8;
 		{motive.filter((motiv) => !motiv.bald).sort((a, b) => b.nr - a.nr).map((motiv) => (
 			<li>
 				<a href={`/motive/#motiv-${motiv.nr}`}>
-					<Image src={motiv.fassungen[0].bild!} alt={motiv.alt} width={300} widths={[300, 600]} sizes="(max-width: 540px) 45vw, 300px" />
-					<span>{motiv.name}</span>
+					<Image src={motiv.fassungen[0].bild!} alt={motiv.alt} width={300} widths={[300, 600]} sizes="(max-width: 540px) 45vw, 300px" class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'} />
+					<span>Motiv {motiv.nr}</span>
 				</a>
 			</li>
 		))}
@@ -1043,22 +1046,30 @@ const zitatSekunden = 8;
 		text-decoration: none;
 	}
 
+	/* Motive so groß wie möglich direkt auf dem Weiß der Seite (seit 2026-12-01; vorher kleiner in grauem 3:2-Kästchen);
+	   quadratisch, damit runde Motive die ganze Breite füllen und die Titel in einer Reihe auf gleicher Höhe stehen */
 	.vorschau img {
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 1 / 1;
 		object-fit: contain;
-		padding: 0.8em;
-		box-sizing: border-box;
-		border-radius: 6px;
-		background: #f2f2f2;
 	}
 
+	/* runde und ovale Motive wirken mit einem weichen Schatten darunter wie ein Abzeichen, das auf der Seite liegt;
+	   drop-shadow folgt der Form (Transparenz), nicht dem quadratischen Bildrahmen */
+	.vorschau img.schatten {
+		filter: drop-shadow(0 0.35em 0.35em rgba(0, 0, 0, 0.28));
+	}
+
+	/* unter jedem Motiv nur die Nummer, klein und grau (seit 2026-12-01; der Titel steht meist schon im Motiv selbst,
+	   für Screenreader und Suchmaschinen gibt es den Alt-Text) */
 	.vorschau span {
 		display: block;
-		margin-top: 0.4em;
-		font-weight: bold;
+		margin-top: 0.5em;
+		text-align: center;
+		font-size: 0.85em;
+		color: #6b6b6b;
 	}
 
 	.vorschau a:hover span {
