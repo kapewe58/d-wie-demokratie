@@ -335,24 +335,26 @@ const liste = [
 		name: 'Demokraten sind Demokraten',
 		stichwoerter: ['Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Gemeinschaft', 'Zusammenhalt'],
 		gestalter: 'klaus-p-wolf',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976429',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„Demokraten sind Demokraten“ in großer, gerader Schrift: „Demo-kraten“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976385', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
-		// Reihe „… sind Demokraten“ (siehe 19)
+		// Reihe „… sind Demokraten“ (siehe 19). OFFLINE seit 2026-12-01 auf Wunsch von Klaus (beide Fassungen versteckt)
 		nr: 20,
 		name: 'Starke Frauen sind Demokraten',
 		stichwoerter: ['Starke Frauen', 'Frauen', 'Frau', 'Demokraten', 'Demokratin', 'Demokratinnen', 'Spruch', 'Schriftzug', 'Text', 'Stärke', 'Gleichberechtigung', 'Haltung', 'Mut', 'Zivilcourage'],
 		gestalter: 'klaus-p-wolf',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976432',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„Starke Frauen sind Demokraten“ in großer, gerader Schrift: „Starke Frauen“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', versteckt: true, text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976345', versteckt: true, text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -361,11 +363,12 @@ const liste = [
 		name: 'Echte Männer sind Demokraten',
 		stichwoerter: ['Echte Männer', 'Männer', 'Mann', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Männlichkeit', 'Stärke', 'Haltung', 'Mut', 'Zivilcourage'],
 		gestalter: 'klaus-p-wolf',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976386',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„Echte Männer sind Demokraten“ in großer, gerader Schrift: „Echte Männer“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976430', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -374,11 +377,12 @@ const liste = [
 		name: 'Kluge Kinder sind Demokraten',
 		stichwoerter: ['Kluge Kinder', 'Kinder', 'Kind', 'Kinderrechte', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Schule', 'Bildung', 'Haltung', 'Mut', 'Zukunft'],
 		gestalter: 'klaus-p-wolf',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976431',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„Kluge Kinder sind Demokraten“ in großer, gerader Schrift: „Kluge Kinder“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976346', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.

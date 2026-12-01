@@ -110,3 +110,14 @@ Zwei Designs mit voller Produktliste nach den Regeln oben, Polos „Oben links�
 - **Für helle Produkte** (transparent), Design 360968383: 40 Produkte in hellen Farben
 
 Die ersten beiden Uploads (erste Fassung, nur Entwurf ohne Produkte) wurden gelöscht.
+
+## Motive 19–22 „… sind Demokraten“ (01.12.2026)
+
+Je zwei Designs mit derselben Produktliste wie Motiv 18 („für alle“ 44 Produkte, „hell“ 40 Produkte ohne Hundeshirt und die drei Mützen), alle veröffentlicht:
+
+| Motiv | für alle | hell |
+|---|---|---|
+| 19 Demokraten sind Demokraten | 360976429 | 360976385 |
+| 20 Starke Frauen sind Demokraten | 360976432 | 360976345 |
+| 21 Echte Männer sind Demokraten | 360976386 | 360976430 |
+| 22 Kluge Kinder sind Demokraten | 360976431 | 360976346 |
