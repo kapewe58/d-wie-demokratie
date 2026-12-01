@@ -325,6 +325,21 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968383', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-12-01, erstes Text-Motiv im neuen Layout: gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur),
+		// Arial Fett, ohne KI; Adresse unten nach rechts gedreht, damit die Schrift groß bleibt
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Text – Drei Zeilen/, Vorlage text-drei-zeilen-vorlage.af)
+		nr: 19,
+		name: 'Echte Männer sind Demokraten',
+		stichwoerter: ['Echte Männer', 'Männer', 'Mann', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Männlichkeit', 'Stärke', 'Haltung', 'Mut', 'Zivilcourage'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
+		alt: '„Echte Männer sind Demokraten“ in großer, gerader Schrift auf fünf Zeilen: „Echte Männer“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
