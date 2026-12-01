@@ -326,6 +326,7 @@ const liste = [
 		],
 	},
 	{
+		// OFFLINE seit 2026-12-01 auf Wunsch von Klaus (beide Fassungen versteckt; zum Zurückholen die beiden versteckt: true löschen).
 		// 2026-12-01, erstes Text-Motiv im neuen Layout: gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur),
 		// Arial Fett, ohne KI; Adresse unten nach rechts gedreht, damit die Schrift groß bleibt
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Text – Drei Zeilen/, Vorlage text-drei-zeilen-vorlage.af)
@@ -336,8 +337,8 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„Echte Männer sind Demokraten“ in großer, gerader Schrift auf fünf Zeilen: „Echte Männer“ in Schwarz, „sind“ in Rot, „Demo-kraten“ in Gold mit schwarzem Rand. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', versteckt: true, text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
