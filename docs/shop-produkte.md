@@ -125,3 +125,5 @@ Je zwei Designs mit derselben Produktliste wie Motiv 18 („für alle“ 44 Prod
 **Motiv 20 neu (01.12.2026 abends):** „Starke Frauen sind Demokratinnen“, für alle 360981577 (44 Produkte), hell 360981578 (40 Produkte), beide veröffentlicht. Die alten „Demokraten“-Designs 360976432 und 360976345 sind depubliziert (Entwurf, nicht gelöscht).
 
 **Motiv 23 „Wähle nicht blauäugig!“:** nur eine Fassung (weiße Scheibe); Upload am 01.12. am täglichen Upload-Limit von Spreadshirt gescheitert, folgt.
+
+**Motiv 19 (01.12.2026 spätabends):** Die alten „Demokraten sind Demokraten“-Designs 360976429 und 360976385 sind depubliziert (Entwurf). Neues Design „Demokraten bleiben Demokraten“ (nur weiße Fassung) folgt am 02.12. wegen Upload-Limit, ebenso Motiv 23 und 24.
