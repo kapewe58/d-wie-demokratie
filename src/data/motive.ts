@@ -455,6 +455,46 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: '„Halten Demokraten zusammen?“ in Pinselschrift auf drei Zeilen: „Halten“ in Schwarz, „Demokraten“ in Rot, „zusammen“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28/29); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 30 – Haben Demokraten Humor/)
+		nr: 30,
+		name: 'Haben Demokraten Humor?',
+		stichwoerter: ['Humor', 'Lachen', 'Witz', 'Spaß', 'Demokraten', 'Gelassenheit', 'Fröhlich', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Haben Demokraten Humor?“ in Pinselschrift auf drei Zeilen: „Haben“ in Schwarz, „Demokraten“ in Rot, „Humor“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28/29); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 31 – Können Demokraten kämpfen/)
+		nr: 31,
+		name: 'Können Demokraten kämpfen?',
+		stichwoerter: ['Kämpfen', 'Einsatz', 'Engagement', 'Mut', 'Standhaft', 'Demokraten', 'Zivilcourage', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Können Demokraten kämpfen?“ in Pinselschrift auf drei Zeilen: „Können“ in Schwarz, „Demokraten“ in Rot, „kämpfen“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28/29); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 32 – Können Demokraten lieben/)
+		nr: 32,
+		name: 'Können Demokraten lieben?',
+		stichwoerter: ['Lieben', 'Liebe', 'Herz', 'Zuneigung', 'Miteinander', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Können Demokraten lieben?“ in Pinselschrift auf drei Zeilen: „Können“ in Schwarz, „Demokraten“ in Rot, „lieben“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28/29); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 33 – Brauchen Demokraten Dich/)
+		nr: 33,
+		name: 'Brauchen Demokraten Dich?',
+		stichwoerter: ['Brauchen', 'Dich', 'Mitmachen', 'Engagement', 'Ehrenamt', 'Gemeinschaft', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Brauchen Demokraten Dich?“ in Pinselschrift auf drei Zeilen: „Brauchen“ in Schwarz, „Demokraten“ in Rot, „Dich“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
