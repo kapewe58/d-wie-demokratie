@@ -541,7 +541,8 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: '„Brauchen Demokraten Dich?“ in Pinselschrift auf drei Zeilen: „Brauchen“ in Schwarz, „Demokraten“ in Rot, „Dich“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},	{
+	},
+	{
 		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 34 – Denken Demokraten nach/)
 		nr: 34,
@@ -619,16 +620,18 @@ const liste = [
 		alt: '„Schützen Demokraten die Natur?“ in Pinselschrift auf drei Zeilen: „Schützen“ in Schwarz, „Demokraten“ in Rot, „die Natur“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-02; Aufbau wie 25 (Spruch im Bogen, Frage in hellblauer Pinselschrift); nur weiße Fassung
+		// 2026-12-02; Aufbau wie 25 (Spruch im Bogen, Frage in hellblauer Pinselschrift); nur weiße Fassung; seit 20:30 Fassung v2
+		// „Klimawahn / Klimaerwärmung“ statt „… / Klimakrise“, Adresse gerade (v1 in Alte Fassungen)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 41 – Klimawahn I/)
 		nr: 41,
-		name: 'Klimawahn / Klimakrise – Was spürst Du?',
+		name: 'Klimawahn / Klimaerwärmung – Was spürst Du?',
 		themen: ['klare-kante', 'natur'],
-		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
+		stichwoerter: ['Klimawahn', 'Klimaerwärmung', 'Klimakrise', 'Klimawandel', 'Klima', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Klimawahn / Klimakrise“. In der Mitte in hellblauer Pinselschrift „Was spürst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},	{
+		alt: 'Oben im Bogen „Klimawahn / Klimaerwärmung“. In der Mitte in hellblauer Pinselschrift „Was spürst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-02 abends, Fassung ohne Parteinamen (erste Fassung mit „AfD:“ im Bogen hat Klaus verworfen);
 		// Aufbau wie 25/41, Adresse unten gerade; nur weiße Fassung
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 42 – Klimawahn II/)
@@ -640,6 +643,19 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: 'Oben im Bogen „Klimawahn“ in Anführungszeichen. In der Mitte in hellblauer Pinselschrift „Genie oder Wahnsinn“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02 abends; der Wahlspruch „Endlich frei sein“ in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
+		// (seit 20:36 Fassung V2 ohne Sprechblase; V1 mit Sprechblase in Alte Fassungen)
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 43 – Endlich frei sein/)
+		nr: 43,
+		name: '„Endlich frei sein“ – Zu Straftaten?',
+		themen: ['klare-kante', 'fragen'],
+		stichwoerter: ['Endlich frei sein', 'Freiheit', 'Frei sein', 'Straftaten', 'Recht', 'Gesetz', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben „Endlich frei sein“ in Anführungszeichen, in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Zu Straftaten“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+
 
 
 
