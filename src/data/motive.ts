@@ -635,18 +635,7 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: 'Oben im Bogen „Klimawahn / Klimaerwärmung“. In der Mitte in hellblauer Pinselschrift „Was spürst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
-	{
-		// 2026-12-02 abends, Fassung ohne Parteinamen (erste Fassung mit „AfD:“ im Bogen hat Klaus verworfen);
-		// Aufbau wie 25/41, Adresse unten gerade; nur weiße Fassung
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 42 – Klimawahn II/)
-		nr: 42,
-		name: '„Klimawahn“ – Genie oder Wahnsinn?',
-		themen: ['klare-kante', 'natur'],
-		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Genie', 'Wahnsinn', 'Umwelt', 'Fragezeichen', 'Haltung'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Klimawahn“ in Anführungszeichen. In der Mitte in hellblauer Pinselschrift „Genie oder Wahnsinn“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
+
 	{
 		// 2026-12-02 abends; der Wahlspruch „Endlich frei sein“ in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
 		// (seit 20:36 Fassung V2 ohne Sprechblase; V1 mit Sprechblase in Alte Fassungen)

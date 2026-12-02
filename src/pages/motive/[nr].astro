@@ -73,10 +73,10 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			<div class="bild" style={`background: ${grund(f)}`}>
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
-			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 von 33 ›, auch mit den Pfeiltasten ← → */}
+			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können) */}
 			<nav class="motiv-pfeile" aria-label="Motive blättern">
 				<a class="pfeil" href={`/motive/${zurueckRund}/`} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${zurueckRund})`}>‹</a>
-				<span>Motiv {motiv.nr} von {anzahl}</span>
+				<span>Motiv {motiv.nr}</span>
 				<a class="pfeil" href={`/motive/${weiterRund}/`} rel="next" aria-label={`Nächstes Motiv (Motiv ${weiterRund})`}>›</a>
 			</nav>
 			{/* Fassungen umschalten, mittig unter „‹ Motiv N von M ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript) */}
