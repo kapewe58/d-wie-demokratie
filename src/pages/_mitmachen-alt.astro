@@ -1,0 +1,405 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Offene Stellen. Neue Ausschreibung = neuer Eintrag, erledigte Stelle = Eintrag löschen.
+// Ist die Liste leer, zeigt die Seite automatisch den Hinweis „Gerade ist keine Stelle ausgeschrieben“.
+// „id“ ist die Sprungmarke zum Teilen einer einzelnen Stelle: d-wie-demokratie.de/mitmachen/#<id>
+// „kurz“ erscheint in der Übersicht oben auf der Seite.
+// „interesse“ darf einen Link enthalten (HTML).
+// „aufgaben“ ist in Gruppen eingeteilt; „rolle“ ist nur nötig, wenn eine Stelle mehrere Rollen hat. Ohne „aufgaben“ entfällt der Abschnitt.
+type Stelle = {
+	id: string;
+	titel: string;
+	kurz: string;
+	eckdaten: string[];
+	einleitung: string[];
+	aufgaben?: { rolle?: string; punkte: string[] }[];
+	wichtig: string[];
+	// true: „Was wichtig ist“ als Aufzählung statt als Absätze
+	wichtigListe?: boolean;
+	// Absatz unter der Aufzählung „Was wichtig ist“ (nur mit wichtigListe)
+	wichtigZusatz?: string;
+	bieten: string[];
+	interesse?: string;
+	betreff: string;
+	// true: nur lokal mit „npm run dev“ sichtbar, nicht auf der veröffentlichten Website
+	entwurf?: boolean;
+};
+
+const alleStellen: Stelle[] = [
+	{
+		id: 'design',
+		// pausiert seit 2026-11-20 (nur lokal sichtbar), Künstler werden gezielt angesprochen; zum Wiederveröffentlichen die nächste Zeile löschen
+		entwurf: true,
+		titel: 'Wir suchen kreative Köpfe, die Spaß daran haben, neue Motive zu entwerfen!',
+		kurz: 'kreative Köpfe, die Spaß daran haben, neue Motive zu entwerfen',
+		eckdaten: ['Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Regelmäßig neue Motive für unsere Demokratie: Dafür suchen wir Menschen, die mit Ideen, Witz und Gespür für Gestaltung Motive entwerfen, in denen die Farben Schwarz-Rot-Gold vorherrschen.',
+		],
+		wichtig: [
+			'Du gestaltest gern und stehst aus Überzeugung hinter unserer freiheitlichen Demokratie. Ausbildung oder Berufserfahrung im Design sind keine Voraussetzung.',
+		],
+		bieten: [
+			'Deine Motive auf Aufklebern, T-Shirts und Tassen in ganz Deutschland. Eine Profilseite auf unserer Website.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig.',
+		],
+		interesse: 'Gerne gleich mit einem ersten Entwurf. Bitte beachte dazu unsere <a href="/motiv-einreichen/#vorgaben">Vorgaben für Designs</a>.',
+		betreff: 'Ehrenamt: Design',
+	},
+	{
+		id: 'druck',
+		titel: 'Wir suchen jemanden, der unsere Motive druckreif macht!',
+		kurz: 'jemanden, der unsere Motive druckreif macht',
+		eckdaten: ['Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Unsere Motive gibt es als Aufkleber, auf T-Shirts und Hoodies und zum kostenlosen Herunterladen. Damit sie überall gut aussehen, auf dem Bildschirm, auf dem Stoff und aus der Druckerei, braucht jedes Motiv saubere Druckvorlagen.',
+			'Die Motive entstehen bei uns selbst oder werden uns geschickt, mal als fertige Grafik, mal als Bild, das noch Arbeit braucht. Bisher machen wir die Druckvorlagen selbst. Jetzt suchen wir jemanden, der das wirklich beherrscht.',
+		],
+		aufgaben: [
+			{
+				punkte: [
+					'Aus unseren Motiven druckfertige Dateien machen, vor allem PNG mit transparentem Hintergrund für Shop und Web, bei Bedarf auch PDF für die Druckerei',
+					'Bilder freistellen, aufbereiten und wo nötig vektorisieren, damit sie auch groß gedruckt scharf bleiben',
+					'Dafür sorgen, dass Schwarz, Rot und Gold in jedem Motiv genau stimmen',
+					'Fassungen für verschiedene Untergründe anlegen, etwa mit weißer Kontur für dunkle Stoffe',
+					'Eigene Ideen einbringen, wie wir unsere Druckvorlagen noch besser machen',
+				],
+			},
+		],
+		wichtig: [
+			'Du kennst dich mit Druckvorlagen aus: Farbräume, Auflösung, Beschnitt und PDF/X sind für dich keine Fremdwörter.',
+			'Du arbeitest sicher mit einem Grafikprogramm wie Affinity, Illustrator oder Photoshop.',
+			'Du arbeitest genau und hast Freude daran, wenn am Ende alles stimmt.',
+			'Du stehst aus Überzeugung hinter unserer freiheitlichen Demokratie.',
+		],
+		wichtigListe: true,
+		wichtigZusatz: 'Ob du das beruflich machst oder es dir selbst beigebracht hast, ist uns egal. Entscheidend ist, dass du es kannst.',
+		bieten: [
+			'Deine Arbeit landet sichtbar auf Aufklebern und T-Shirts in ganz Deutschland. Ohne dich kommt kein neues Motiv in die Welt.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig.',
+		],
+		interesse: 'Schreib uns kurz, womit du arbeitest und was du schon gemacht hast. Ein Beispiel deiner Arbeit freut uns besonders.',
+		betreff: 'Ehrenamt: Druckvorlagen',
+	},
+	{
+		id: 'shop',
+		titel: 'Wir suchen eine Kuratorin oder einen Kurator für unseren Shop!',
+		kurz: 'jemanden, der aus unseren Motiven schöne Produkte macht',
+		eckdaten: ['Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Am schönsten gelingt das, wenn man unsere Motive auf der Straße sieht: auf einem T-Shirt in der Bahn, einem Hoodie im Hörsaal oder einer Tasche auf dem Wochenmarkt. Dafür haben wir einen eigenen Shop bei Spreadshirt, mit Kleidung aus Bio-Baumwolle. Gedruckt wird erst, wenn jemand bestellt, und wir verdienen daran keinen Cent.',
+			'Regelmäßig bekommen wir neue Motive, von Designerinnen und Designern, von Künstlern, manchmal auch von Kindern. Wir suchen jemanden, der aus diesen Motiven Produkte macht, die man gern trägt.',
+		],
+		aufgaben: [
+			{
+				punkte: [
+					'Neue Motive von uns bekommen und im Spreadshop daraus Produkte erstellen: T-Shirts, Hoodies, Taschen und was sonst passt',
+					'Für jedes Motiv die passenden Produkte, Stofffarben und Druckpositionen auswählen',
+					'Eigene Ideen einbringen, wie unsere Motive noch besser zur Geltung kommen',
+				],
+			},
+		],
+		wichtig: [
+			'Du hast Spaß am Stöbern, Kombinieren und Ausprobieren und freust dich, wenn aus einem Motiv ein Lieblingsstück wird.',
+			'Du magst den Gedanken, dass bald Menschen in ganz Deutschland mit deinen Produkten Flagge zeigen.',
+			'Du stehst aus Überzeugung hinter unserer freiheitlichen Demokratie.',
+		],
+		wichtigListe: true,
+		wichtigZusatz: 'Erfahrung mit Onlineshops oder Mode ist willkommen, aber keine Voraussetzung. Spreadshirt ist einfach zu bedienen, und wir helfen dir beim Einstieg.',
+		bieten: [
+			'Freie Hand bei der Gestaltung unseres Shops. Du entscheidest, wie unsere Motive in die Welt kommen, und siehst sie hinterher vielleicht auf der Straße wieder.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig.',
+		],
+		interesse: 'Schreib uns, was dir an unserem <a href="https://d-wie-demokratie.myspreadshop.de/" target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="mitmachen">Shop</a> gefällt und was du anders machen würdest.',
+		betreff: 'Ehrenamt: Shop',
+	},
+	{
+		id: 'instagram',
+		titel: 'Wir suchen ein Social-Media-Team für Instagram, TikTok und YouTube!',
+		kurz: 'ein Social-Media-Team für Instagram, TikTok und YouTube',
+		eckdaten: ['Content Creator und Social-Media-Manager', 'Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Auf Instagram, TikTok und YouTube sind wir noch gar nicht vertreten. Das wollen wir ändern! Mit kreativen Ideen, witzigen Motiven und kurzen Videos möchten wir besonders auch junge Menschen erreichen und zum Mitmachen begeistern.',
+			'Dafür suchen wir ein Team, das unseren Social-Media-Auftritt von Grund auf aufbaut und mit Leben füllt.',
+		],
+		aufgaben: [
+			{
+				rolle: 'Als Content Creator',
+				punkte: [
+					'Kreative Beiträge, Stories, Reels und Shorts gestalten',
+					'Unsere Motive in originellen Kurzvideos präsentieren',
+					'Eigene Ideen und Designs entwickeln',
+					'Andere zum Mitmachen und zum Einschicken eigener Designs motivieren',
+				],
+			},
+			{
+				rolle: 'Als Social-Media-Manager',
+				punkte: [
+					'Unsere Auftritte auf Instagram, TikTok und YouTube aufbauen und betreuen',
+					'Eingeschickte Designs sichten und gemeinsam mit uns auswählen',
+					'Die Veröffentlichungen planen und koordinieren',
+					'Mit Followern, kreativen Menschen und anderen demokratischen Initiativen in Kontakt treten',
+				],
+			},
+		],
+		wichtig: [
+			'Du kennst dich mit mindestens einer der Plattformen aus, hast Spaß an kreativen Ideen und stehst aus Überzeugung hinter unserer freiheitlichen Demokratie.',
+			'Eine Ausbildung oder Berufserfahrung im Social-Media-Bereich brauchst du nicht. Begeisterung, Eigeninitiative und ein Gespür dafür, was Menschen anspricht, sind uns wichtiger.',
+		],
+		bieten: [
+			'Die seltene Chance, einen Social-Media-Auftritt ganz neu aufzubauen, eigene Ideen zu verwirklichen und gemeinsam mit anderen etwas für unsere Demokratie zu bewegen.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig. Du musst nicht alle drei Plattformen beherrschen. Wir teilen die Aufgaben im Team auf, und du bestimmst selbst, wie viel Zeit du einbringst.',
+		],
+		interesse: 'Schreib uns, welche Aufgaben und Plattformen dich besonders interessieren.',
+		betreff: 'Ehrenamt: Social Media',
+	},
+	{
+		id: 'vertrieb',
+		titel: 'Wir suchen ein Vertriebsgenie und Organisationstalent!',
+		kurz: 'ein Vertriebsgenie und Organisationstalent',
+		eckdaten: ['Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Dafür suchen wir jemanden, der hilft, die Initiative bekannt zu machen und weiterzuentwickeln.',
+		],
+		aufgaben: [
+			{
+				punkte: [
+					'Unternehmen, Medien und Organisationen als Unterstützer gewinnen',
+					'Neue Wege zur Verbreitung unserer Demokratie-Motive entwickeln',
+					'Kontakte und Kooperationen aufbauen',
+					'Die organisatorische Weiterentwicklung unserer Initiative mitgestalten',
+					'Eigene Ideen einbringen und selbstständig umsetzen',
+				],
+			},
+		],
+		wichtig: [
+			'Du kannst Menschen begeistern, denkst unternehmerisch, organisierst gerne und stehst aus Überzeugung hinter unserer freiheitlichen Demokratie.',
+			'Berufserfahrung in Vertrieb, Marketing, Kommunikation oder Projektmanagement wäre hilfreich, ist aber keine Voraussetzung.',
+		],
+		bieten: [
+			'Die Möglichkeit, eine Initiative von Anfang an mitzugestalten, eigene Ideen zu verwirklichen und gesellschaftlich etwas zu bewegen.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig.',
+		],
+		betreff: 'Ehrenamt: Vertrieb und Organisation',
+	},
+	{
+		id: 'produktion',
+		// pausiert seit 2026-11-18 (nur lokal sichtbar); zum Wiederveröffentlichen die nächste Zeile löschen
+		entwurf: true,
+		titel: 'Wir suchen ein Produktionstalent für nachhaltige Demokratie-Produkte!',
+		kurz: 'ein Produktionstalent für nachhaltige Demokratie-Produkte',
+		eckdaten: ['Ehrenamtlich', 'Zeitlich flexibel', 'Ortsunabhängig'],
+		einleitung: [
+			'd-wie-demokratie.de ist eine junge, unabhängige Initiative. Wir möchten möglichst viele Menschen ermutigen, sich sichtbar zu unserer Demokratie und ihren Werten zu bekennen.',
+			'Unsere Motive sollen nicht nur auf Bildschirmen zu sehen sein, sondern im Alltag: auf T-Shirts, Taschen, Autos und Laptops. Dafür suchen wir jemanden, der sich um unsere Produkte kümmert, so umweltfreundlich und fair wie möglich.',
+			'Für Textilien haben wir einen eigenen Shop bei Spreadshirt, mit T-Shirts und Hoodies aus Bio-Baumwolle. Gedruckt wird erst, wenn jemand bestellt, und wir verdienen daran nichts. Der Shop steht noch am Anfang und braucht jemanden, der ihn mit Leben füllt.',
+		],
+		aufgaben: [
+			{
+				rolle: 'Unser Shop für Textilien',
+				punkte: [
+					'Unseren Shop bei Spreadshirt pflegen: Produkte aus Bio-Baumwolle auswählen, unsere Motive einstellen, passende Farben festlegen',
+					'Texte und Produktbilder erstellen und aktuell halten',
+					'Neue Motive zügig auf passende Produkte bringen, in Abstimmung mit unserem Gestaltungsteam',
+					'Muster bestellen und die Druckqualität prüfen',
+					'Im Blick behalten, was gefragt ist, und das Angebot weiterentwickeln',
+				],
+			},
+			{
+				rolle: 'Alles, was keine Textilien sind',
+				punkte: [
+					'Umweltfreundliche Hersteller und Druckereien finden, vergleichen und auswählen, etwa für Aufkleber und Autoaufkleber, Postkarten, Flyer und Plakate, Buttons, Tassen und Fahnen',
+					'Auf Nachhaltigkeit achten: Recyclingpapier mit Blauem Engel oder FSC-Siegel, Aufkleber ohne PVC, Farben auf Wasserbasis, kurze Transportwege',
+					'Lösungen ohne Überproduktion finden: Druck auf Bestellung (Print on Demand) oder kleine Auflagen statt großer Lager',
+					'Angebote einholen, Muster bestellen und die Qualität prüfen',
+					'Eigene Ideen einbringen und selbstständig umsetzen',
+				],
+			},
+		],
+		wichtig: [
+			'Du hast Freude an schönen Produkten, arbeitest gern genau und behältst den Überblick. Du stehst aus Überzeugung hinter unserer freiheitlichen Demokratie.',
+			'Erfahrung mit Onlineshops, Druck, Textilveredelung oder Merchandising ist hilfreich, aber keine Voraussetzung. Wichtiger ist uns, dass dir Umwelt und faire Herstellung am Herzen liegen.',
+		],
+		bieten: [
+			'Die Chance, von Anfang an mitzubestimmen, wie und wo unsere Produkte entstehen, und zu zeigen, dass Demokratie-Produkte umweltfreundlich und fair sein können.',
+			'Die Tätigkeit ist ehrenamtlich, zeitlich flexibel und vollständig ortsunabhängig.',
+		],
+		betreff: 'Ehrenamt: Produktion',
+	},
+];
+
+// Entwürfe nur lokal zeigen (import.meta.env.DEV ist nur bei „npm run dev“ wahr)
+const stellen = alleStellen.filter((stelle) => !stelle.entwurf || import.meta.env.DEV);
+
+const mailto = (betreff: string) => `mailto:info@d-wie-demokratie.de?subject=${encodeURIComponent(betreff)}`;
+---
+
+<Layout
+	title="Mitmachen – D wie Demokratie"
+	description="Ehrenamtlich bei d-wie-demokratie.de mitmachen: offene Aufgaben, zeitlich flexibel und ortsunabhängig."
+>
+	<!-- die Vorgaben für Designs stehen jetzt auf einer eigenen Seite; alte Links dorthin weiterleiten -->
+	<script is:inline>
+		if (location.hash === '#vorgaben') location.replace('/motiv-einreichen/#vorgaben');
+	</script>
+
+	<h1>Wir suchen Mit-Macher</h1>
+
+	<p class="lead">
+		Alle Aufgaben sind ehrenamtlich, zeitlich flexibel und ortsunabhängig.
+	</p>
+
+	{stellen.length > 0 && (
+		<>
+			<p class="uebersicht-titel">Im Moment suchen wir:</p>
+			<ul class="uebersicht">
+				{stellen.map((stelle) => <li><a href={`#${stelle.id}`}>{stelle.kurz}</a></li>)}
+				<li>
+					und dich, wenn du irgendetwas machen kannst, das unsere Initiative voranbringt. Schreib  einfach an
+					<a href={mailto('Ehrenamt: Initiativ')} data-umami-event="email-job" data-umami-event-stelle="initiativ">info@d-wie-demokratie.de</a>
+					und erzähl uns, was du gerne machen würdest. Gerne telefonieren wir auch, schick uns dazu einfach deine Nummer.
+				</li>
+			</ul>
+		</>
+	)}
+
+	{stellen.length === 0 && (
+		<p>
+			Gerade ist keine Stelle ausgeschrieben. Wenn du mitmachen möchtest, schreib uns trotzdem gerne an
+			<a href={mailto('Ehrenamt')} data-umami-event="email-job" data-umami-event-stelle="initiativ">info@d-wie-demokratie.de</a>.
+		</p>
+	)}
+
+	{stellen.map((stelle) => (
+		<section class="stelle" id={stelle.id} aria-labelledby={`${stelle.id}-titel`}>
+			{stelle.entwurf && <p class="entwurf">Entwurf, nur lokal sichtbar</p>}
+			<h2 id={`${stelle.id}-titel`}>{stelle.titel}</h2>
+			<p class="eckdaten">{stelle.eckdaten.join(' · ')}</p>
+
+			{stelle.einleitung.map((absatz) => <p>{absatz}</p>)}
+
+			{stelle.aufgaben && <h3>Deine möglichen Aufgaben</h3>}
+			{stelle.aufgaben?.map((gruppe) => (
+				<>
+					{gruppe.rolle && <h4>{gruppe.rolle}</h4>}
+					<ul>
+						{gruppe.punkte.map((punkt) => <li>{punkt}</li>)}
+					</ul>
+				</>
+			))}
+
+			<h3>Was wichtig ist</h3>
+			{stelle.wichtigListe ? (
+				<>
+					<ul>
+						{stelle.wichtig.map((punkt) => <li>{punkt}</li>)}
+					</ul>
+					{stelle.wichtigZusatz && <p>{stelle.wichtigZusatz}</p>}
+				</>
+			) : (
+				stelle.wichtig.map((absatz) => <p>{absatz}</p>)
+			)}
+
+			<h3>Was wir bieten</h3>
+			{stelle.bieten.map((absatz) => <p>{absatz}</p>)}
+			<p>
+				Unsere Zusammenarbeit organisieren wir über ein gemeinsames Intranet. Dort tauschen wir Ideen aus, stimmen uns
+				ab und koordinieren unsere Aufgaben, egal wann und wo du Zeit hast.
+			</p>
+
+			<h3>Interesse?</h3>
+			<p>
+				Dann freuen wir uns über eine Nachricht an
+				<a href={mailto(stelle.betreff)} data-umami-event="email-job" data-umami-event-stelle={stelle.id}>info@d-wie-demokratie.de</a>.
+				{stelle.interesse && <Fragment set:html={stelle.interesse} />}
+				Mehr über uns erfährst du unter <a href="/haeufige-fragen/">„Fragen“</a>.
+			</p>
+		</section>
+	))}
+</Layout>
+
+<style>
+	.entwurf {
+		display: inline-block;
+		margin: 0 0 0.5em;
+		padding: 0.2em 0.6em;
+		background: var(--rot);
+		color: #ffffff;
+		font-size: 0.8rem;
+		font-weight: bold;
+	}
+
+	.lead {
+		font-size: 1.3rem;
+	}
+
+	/* jede Stelle als Kasten mit Schwarz-Rot-Gold links, wie der Kasten „Bitte weitersagen“ unten auf jeder Seite */
+	.stelle {
+		margin-top: 2.5em;
+		padding: 0.2em 1.5em 0.5em;
+		padding-left: calc(1.5em + 12px);
+		background:
+			linear-gradient(
+				to right,
+				var(--schwarz) 0 33.33%,
+				var(--rot) 33.33% 66.66%,
+				var(--gold) 66.66% 100%
+			) left / 12px 100% no-repeat,
+			#fafafa;
+	}
+
+	/* auf dem Handy weniger Innenabstand, damit der Text nicht zu schmal wird */
+	@media (max-width: 480px) {
+		.stelle {
+			padding-right: 1em;
+			padding-left: calc(1em + 12px);
+		}
+	}
+
+	.eckdaten {
+		margin-top: -0.4em;
+		color: var(--grau);
+		font-weight: bold;
+	}
+
+	h3 {
+		margin: 1.6em 0 0.4em;
+		font-size: 1.1rem;
+	}
+
+	h3 + p,
+	h3 + ul,
+	h4 + ul {
+		margin-top: 0;
+	}
+
+	/* Rollen innerhalb einer Stelle, z. B. „Als Content Creator“ */
+	h4 {
+		margin: 0.8em 0 0.2em;
+		font-size: 1rem;
+	}
+
+	h3 + h4 {
+		margin-top: 0;
+	}
+
+	/* Übersicht oben, direkt unter „Im Moment suchen wir:“ */
+	.uebersicht-titel {
+		margin-bottom: 0;
+		font-weight: bold;
+	}
+
+	.uebersicht {
+		margin-top: 0.3em;
+	}
+
+	.uebersicht li + li {
+		margin-top: 0.3em;
+	}
+</style>
