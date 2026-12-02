@@ -80,6 +80,8 @@ const zitate = [
 ];
 const zitatSekunden = 8;
 
+// fertige Motive, neueste zuerst (Vorschau unten zeigt die ersten 8)
+const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 ---
 
 <Layout
@@ -204,18 +206,24 @@ const zitatSekunden = 8;
 
 	<!-- Vorschau: alle Motive als kleine Bilder, neueste zuerst (wie der Standard auf /motive/; später nur die neuesten),
 	     alles Weitere auf /motive/ -->
-	<h2>Unsere Motive</h2>
-	<p class="vorschau-text">Ernst, frech, lustig oder einfach niedlich: Such dir dein Motiv aus. Laufend kommen neue Motive und weitere Produkte im {shopAktiv ? <a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Non-Profit-Shop</a> : 'Non-Profit-Shop'} dazu.</p>
+	{/* nur die neuesten Motive; alle stehen auf /motive/ */}
+	<h2>Neue Motive</h2>
+	<p class="vorschau-text">Fast jede Woche kommt ein neues Motiv dazu. Alle kannst du kostenlos herunterladen oder im Non-Profit-Shop als T-Shirt &amp; Co. bestellen.</p>
 	<ul class="vorschau">
-		{motive.filter((motiv) => !motiv.bald).sort((a, b) => b.nr - a.nr).map((motiv) => (
+		{fertigeMotive.slice(0, 8).map((motiv) => (
 			<li>
 				<a href={`/motive/${motiv.nr}/`}>
 					<Image src={motiv.fassungen[0].bild!} alt={motiv.alt} width={300} widths={[300, 600]} sizes="(max-width: 540px) 45vw, 300px" class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'} />
-					<span>Motiv {motiv.nr}</span>
+					<span>
+						Motiv {motiv.nr}
+						{(motiv as { video?: string }).video && <i class="zeichen" title="Mit Video und Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
+						{((motiv as { stichwoerter?: string[] }).stichwoerter ?? []).includes('QR-Code') && <i class="zeichen" title="Mit QR-Code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
+					</span>
 				</a>
 			</li>
 		))}
 	</ul>
+	<p class="alle-motive"><a href="/motive/">Alle {fertigeMotive.length} Motive ansehen →</a></p>
 </Layout>
 
 <!-- alte Links auf Motive und Fragen von der Startseite (z. B. /#motiv-2, /#shop) gehen jetzt auf /motive/ -->
@@ -1067,6 +1075,40 @@ const zitatSekunden = 8;
 		text-align: center;
 		font-size: 0.85em;
 		color: #6b6b6b;
+	}
+
+	/* kleine Zeichen hinter der Nummer wie auf /motive/: ▶ = Video mit Ton, QR = QR-Code */
+	.zeichen {
+		display: inline-block;
+		margin-left: 0.3em;
+		vertical-align: -0.12em;
+		color: var(--rot);
+	}
+
+	.zeichen svg {
+		display: block;
+		width: 1em;
+		height: 1em;
+	}
+
+	/* Knopf zu allen Motiven unter der Vorschau */
+	.alle-motive {
+		margin: 1.5em 0 0;
+		text-align: center;
+	}
+
+	.alle-motive a {
+		display: inline-block;
+		padding: 0.6em 1.4em;
+		border-radius: 999px;
+		background: var(--schwarz);
+		color: #fff;
+		font-weight: bold;
+		text-decoration: none;
+	}
+
+	.alle-motive a:hover {
+		background: #333;
 	}
 
 	.vorschau a:hover span {

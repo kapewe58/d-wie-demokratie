@@ -12,11 +12,19 @@ export async function getStaticPaths() {
 	const fertig = motive.filter((m) => !m.bald).sort((a, b) => a.nr - b.nr);
 	return fertig.map((motiv, i) => ({
 		params: { nr: String(motiv.nr) },
-		props: { motiv, vorher: fertig[i - 1]?.nr, nachher: fertig[i + 1]?.nr },
+		props: {
+			motiv,
+			vorher: fertig[i - 1]?.nr,
+			nachher: fertig[i + 1]?.nr,
+			// zum Blättern oben (‹ ›): nach dem letzten Motiv geht es beim ersten weiter und umgekehrt
+			zurueckRund: fertig[(i - 1 + fertig.length) % fertig.length].nr,
+			weiterRund: fertig[(i + 1) % fertig.length].nr,
+			anzahl: fertig.length,
+		},
 	}));
 }
 
-const { motiv, vorher, nachher } = Astro.props;
+const { motiv, vorher, nachher, zurueckRund, weiterRund, anzahl } = Astro.props;
 
 type Ton = { art: string; name: string; xc: string };
 const m = motiv as typeof motiv & { video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
@@ -56,17 +64,8 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 >
 	<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
 
-	<p class="nummer">Motiv {motiv.nr}</p>
-	<h1>{motiv.name}</h1>
-	{gestalter && (
-		<p class="gestalter">Idee und Gestaltung: <a href={`/gestalter/${m.gestalter}/`}>{gestalter.name}</a></p>
-	)}
-
-	{meineThemen.length > 0 && (
-		<p class="themen">
-			{meineThemen.map((t) => <a href={`/motive/?thema=${t.id}`}>{t.name}</a>)}
-		</p>
-	)}
+	{/* Titel nur für Suchmaschinen und Vorleseprogramme; sichtbar steht er im Motiv selbst */}
+	<h1 class="sr-only">{motiv.name}</h1>
 
 	{motiv.fassungen.length > 1 && (
 		<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
@@ -82,6 +81,12 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			<div class="bild" style={`background: ${grund(f)}`}>
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
+			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 von 33 ›, auch mit den Pfeiltasten ← → */}
+			<nav class="motiv-pfeile" aria-label="Motive blättern">
+				<a class="pfeil" href={`/motive/${zurueckRund}/`} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${zurueckRund})`}>‹</a>
+				<span>Motiv {motiv.nr} von {anzahl}</span>
+				<a class="pfeil" href={`/motive/${weiterRund}/`} rel="next" aria-label={`Nächstes Motiv (Motiv ${weiterRund})`}>›</a>
+			</nav>
 			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
 			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 			{m.video && (
@@ -129,6 +134,19 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		</section>
 	))}
 
+	{/* unten: wer das Motiv gemacht hat und zu welchen Themen es gehört (Links auf /motive/?thema=) */}
+	{(gestalter || meineThemen.length > 0) && (
+		<div class="angaben">
+			{gestalter && <p>Idee und Gestaltung: <a href={`/gestalter/${m.gestalter}/`}>{gestalter.name}</a></p>}
+			{meineThemen.length > 0 && (
+				<p>
+					{meineThemen.length > 1 ? 'Themen' : 'Thema'}:{' '}
+					{meineThemen.map((t, k) => <>{k > 0 && ', '}<a href={`/motive/?thema=${t.id}`}>{t.name}</a></>)}
+				</p>
+			)}
+		</div>
+	)}
+
 	{kommentareAktiv && <Kommentare nr={motiv.nr} name={motiv.name} kommentare={kommentare} />}
 
 	{verwandte.length > 0 && (
@@ -156,6 +174,14 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 </Layout>
 
 <script is:inline>
+	// Pfeiltasten ← → blättern zum vorherigen/nächsten Motiv (nicht beim Tippen, nicht mit Zusatztasten)
+	document.addEventListener('keydown', (e) => {
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+		if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+		const ziel = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '';
+		const link = ziel && document.querySelector(`.motiv-pfeile a[rel="${ziel}"]`);
+		if (link) location.href = link.href;
+	});
 	(() => {
 		// Video wie auf der Startseite: ▶ spielt an Stelle des Bildes, der Knopf wird zu „■ Video stoppen“; am Ende bleibt
 		// das letzte Bild (= das Motiv) stehen; Klick aufs laufende Video hält an bzw. spielt weiter; 🔊 gilt für alle
@@ -245,41 +271,68 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		color: inherit;
 	}
 
-	.nummer {
-		margin: 0;
+
+	.angaben {
+		margin: 1.5em 0 0;
 		color: #6b6b6b;
 		font-size: 0.9em;
+	}
+
+	.angaben p {
+		margin: 0.2em 0;
+	}
+
+	.angaben a {
+		color: inherit;
+	}
+
+	.motiv-pfeile {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.8em;
+		margin-top: 10px;
+		color: #6b6b6b;
+		font-size: 0.9em;
+	}
+
+	/* runde graue Pfeile wie im Slider der Startseite */
+	.pfeil {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		padding-bottom: 4px;
+		box-sizing: border-box;
+		border-radius: 50%;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font-size: 1.9rem;
+		font-weight: bold;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.pfeil:hover {
+		background: #e0e0e0;
+	}
+
+	/* unsichtbar größere Trefferfläche */
+	.pfeil::before {
+		content: '';
+		position: absolute;
+		inset: -8px;
 	}
 
 	h1 {
 		margin-top: 0.1em;
 	}
 
-	.gestalter {
-		margin-top: -0.4em;
-		color: #444;
-	}
 
-	.themen {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4em;
-		margin: 0.2em 0 0.8em;
-	}
 
-	.themen a {
-		padding: 0.2em 0.7em;
-		border: 1px solid #ccc;
-		border-radius: 999px;
-		color: #444;
-		font-size: 0.85em;
-		text-decoration: none;
-	}
 
-	.themen a:hover {
-		border-color: var(--schwarz);
-		color: var(--schwarz);
-	}
 
 	.verwandte ul {
 		display: grid;
