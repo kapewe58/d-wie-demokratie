@@ -445,6 +445,16 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: '„Handeln Demokraten jetzt?“ in Pinselschrift auf drei Zeilen: „Handeln“ in Schwarz, „Demokraten“ in Rot, „jetzt“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02; Gegenstück zu 28, gleicher Aufbau; nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 29 – Halten Demokraten zusammen/)
+		nr: 29,
+		name: 'Halten Demokraten zusammen?',
+		stichwoerter: ['Zusammenhalten', 'Zusammenhalt', 'Demokraten', 'Gemeinschaft', 'Solidarität', 'Miteinander', 'Haltung', 'Mut', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Halten Demokraten zusammen?“ in Pinselschrift auf drei Zeilen: „Halten“ in Schwarz, „Demokraten“ in Rot, „zusammen“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
