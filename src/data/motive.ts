@@ -416,14 +416,24 @@ const liste = [
 		alt: 'Oben im Bogen „Demokratisch gewählt / Undemokratische Ziele“. In der Mitte in hellblauer Pinselschrift „kann das sein“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-02; gleicher Aufbau wie 23–25, zusätzlich ein QR-Code rechts; nur weiße Fassung
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 26 – Abreissen/)
+		// 2026-12-02; seit 7 Uhr Fassung v2: blaue Sprechblase mit QR-Code, darunter das Fragezeichen (v1 „Abreissen / Aufbauen – Was willst Du?“
+		// liegt in Alte Fassungen); nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 26 – Abreissen/)
 		nr: 26,
-		name: 'Abreissen / Aufbauen – Was willst Du?',
-		stichwoerter: ['Abreißen', 'Abreissen', 'Aufbauen', 'Zukunft', 'Zusammenhalt', 'Gestalten', 'Mitmachen', 'Wählen', 'QR-Code', 'Fragezeichen', 'Haltung'],
+		name: 'Ist das sinnvoll?',
+		stichwoerter: ['Ist das sinnvoll', 'Sinnvoll', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Abreissen / Aufbauen“. In der Mitte in hellblauer Pinselschrift „Was willst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist, rechts daneben ein QR-Code. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Oben im Bogen „Ist das sinnvoll“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Aufbau wie 26 (Sprechblase mit QR-Code, Fragezeichen); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 27 – Abreissen II/)
+		nr: 27,
+		name: 'Macht hassen dumm?',
+		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben im Bogen „Macht hassen dumm“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
