@@ -207,8 +207,11 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	<!-- Vorschau: alle Motive als kleine Bilder, neueste zuerst (wie der Standard auf /motive/; später nur die neuesten),
 	     alles Weitere auf /motive/ -->
 	{/* nur die neuesten Motive; alle stehen auf /motive/ */}
-	<h2>Neue Motive</h2>
-	<p class="vorschau-text">Fast jede Woche kommt ein neues Motiv dazu. Alle kannst du kostenlos herunterladen oder im Non-Profit-Shop als T-Shirt &amp; Co. bestellen.</p>
+	<h2>Neueste Motive</h2>
+	<p class="vorschau-text">Laufend kommen neue Motive dazu. Alle kannst du kostenlos herunterladen oder Produkte mit den Motiven im Non-Profit-Shop als T-Shirt &amp; Co. bestellen.</p>
+	<p class="aufkleber-kasten">
+		<strong>Für Organisationen und Initiativen:</strong> Wir schenken euch Aufkleber mit unseren Motiven. <a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="startseite">Mehr erfahren →</a>
+	</p>
 	<ul class="vorschau">
 		{fertigeMotive.slice(0, 8).map((motiv) => (
 			<li>
@@ -1051,6 +1054,22 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	/* Satz direkt unter der Überschrift, mit Abstand zu den Bildern */
 	.vorschau-text {
 		margin: -0.3em 0 1em;
+	}
+
+	/* Angebot an Organisationen, wie auf /motive/: Kasten mit goldenem Rand über den Motiven */
+	.aufkleber-kasten {
+		margin: 0 0 1em;
+		padding: 0.7em 1em;
+		border: 2px solid var(--gold);
+		border-radius: 10px;
+		background: #fffbea;
+		line-height: 1.45;
+	}
+
+	.aufkleber-kasten a {
+		color: inherit;
+		font-weight: bold;
+		white-space: nowrap;
 	}
 
 	.vorschau {

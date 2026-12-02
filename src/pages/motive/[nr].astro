@@ -143,6 +143,12 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		</section>
 	))}
 
+	{/* Angebot an Organisationen, direkt bei den Downloads; führt zur Frage /haeufige-fragen/#aufkleber */}
+	<p class="aufkleber-zeile">
+		Ihr wollt unsere Motive als Aufkleber verteilen?
+		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motivseite" data-umami-event-motiv={motiv.nr}>Wir schenken sie euch →</a>
+	</p>
+
 	{/* unten: wer das Motiv gemacht hat und zu welchen Themen es gehört (Links auf /motive/?thema=) */}
 	{(gestalter || meineThemen.length > 0) && (
 		<div class="angaben">
@@ -299,6 +305,21 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		color: inherit;
 	}
 
+
+	.aufkleber-zeile {
+		margin: 1.2em 0 0;
+		padding: 0.6em 1em;
+		border: 2px solid var(--gold);
+		border-radius: 10px;
+		background: #fffbea;
+		text-align: center;
+	}
+
+	.aufkleber-zeile a {
+		color: inherit;
+		font-weight: bold;
+		white-space: nowrap;
+	}
 
 	.angaben {
 		margin: 1.5em 0 0;

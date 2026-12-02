@@ -27,6 +27,27 @@ const kategorien = [
 	</nav>
 
 	<div class="fragen">
+		{/* seit 2026-12-02 ganz oben: Aufkleber verteilen ist gerade das Wichtigste; Link /haeufige-fragen/#aufkleber */}
+		<details data-kategorie="motive" id="aufkleber" open>
+			<summary><h2>Bekommen Organisationen und Initiativen Aufkleber geschenkt?</h2></summary>
+			<p>
+				Ihr seid ein Verein, eine Initiative oder eine andere Organisation und teilt unsere
+				<button type="button" class="aufklappen" aria-expanded="false" aria-controls="werte-ziele-aufkleber" hidden>Werte und Ziele</button><span class="aufklappen-text">Werte und Ziele</span>?
+			</p>
+			<!-- ohne JavaScript gleich offen -->
+			<div class="werte-ziele" id="werte-ziele-aufkleber">
+				<div class="werte-ziele-innen">
+					<p><strong>Unsere Werte</strong> sind die zentralen Werte unseres Grundgesetzes:</p>
+					<Werte />
+					<p><strong>Unsere Ziele:</strong></p>
+					<Ziele />
+				</div>
+			</div>
+			<p>
+				Wir schenken euch Aufkleber mit unseren Motiven, in der Anzahl, die ihr braucht. Zum Auslegen in euren Räumen, zum Verteilen bei Demos, Infoständen und Festen oder als Beilage in eurer Zeitschrift. Abdrucken dürft ihr die Motive natürlich sowieso.
+				Bitte <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%20f%C3%BCr%20unsere%20Organisation" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">Kontakt aufnehmen</a>.
+			</p>
+		</details>
 		<details data-kategorie="allgemein" id="warum" open>
 			<summary><h2>Was ist d-wie-demokratie.de?</h2></summary>
 
@@ -339,10 +360,12 @@ const kategorien = [
 		function aufklappen() {
 			const ziel = location.hash && document.querySelector(location.hash);
 			const frage = ziel && ziel.closest('details');
-			if (frage && !frage.open) {
-				frage.open = true;
-				ziel.scrollIntoView();
-			}
+			if (!frage) return;
+			// Link auf eine andere Frage (z. B. #aufkleber): die sonst offene Frage „Was ist d-wie-demokratie.de?“ zuklappen
+			const warum = document.getElementById('warum');
+			if (warum && frage !== warum) warum.open = false;
+			frage.open = true;
+			ziel.scrollIntoView();
 		}
 		addEventListener('hashchange', () => { zeigeKategorie(''); aufklappen(); });
 		// Safari holt Seiten beim Zurückgehen aus dem Speicher, ohne das Skript neu auszuführen
@@ -370,14 +393,13 @@ const kategorien = [
 		if (start && !location.hash && knoepfe.some((k) => k.dataset.kategorie === start)) zeigeKategorie(start);
 		aufklappen();
 
-		// „Werten und Zielen“ in der Frage zum Beisteuern: klappt auf wie auf /verbuendete/
-		{
-			const knopf = document.querySelector<HTMLButtonElement>('.aufklappen');
-			const bereich = document.getElementById('werte-ziele');
+		// „Werte und Ziele“ in den Fragen #aufkleber und #beisteuern: klappt auf wie auf /verbuendete/
+		document.querySelectorAll<HTMLButtonElement>('.aufklappen').forEach((knopf) => {
+			const bereich = document.getElementById(knopf.getAttribute('aria-controls') ?? '');
 			const innen = bereich?.firstElementChild as HTMLElement | null;
 			if (knopf && bereich && innen) {
 				knopf.hidden = false;
-				document.querySelector('.aufklappen-text')?.remove();
+				if (knopf.nextElementSibling?.classList.contains('aufklappen-text')) knopf.nextElementSibling.remove();
 				bereich.classList.add('zu');
 				innen.setAttribute('hidden', 'until-found');
 				const oeffnen = () => {
@@ -397,7 +419,7 @@ const kategorien = [
 				});
 				innen.addEventListener('beforematch', oeffnen);
 			}
-		}
+		});
 	</script>
 
 	
