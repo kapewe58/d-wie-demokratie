@@ -1163,14 +1163,14 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		display: inline-block;
 		padding: 0.6em 1.4em;
 		border-radius: 999px;
-		background: var(--schwarz);
-		color: #fff;
+		background: var(--gold);
+		color: var(--schwarz);
 		font-weight: bold;
 		text-decoration: none;
 	}
 
 	.alle-motive a:hover {
-		background: #333;
+		filter: brightness(0.95);
 	}
 
 	.vorschau a:hover span {

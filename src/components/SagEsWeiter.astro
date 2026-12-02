@@ -63,7 +63,7 @@ const mailtoHref = `mailto:?subject=${encodeURIComponent('D wie Demokratie')}&bo
 		<label for="neuigkeiten-email">Deine E-Mail-Adresse</label>
 		<div class="eingabe">
 			<input id="neuigkeiten-email" type="email" name="email" autocomplete="email" required />
-			<button class="knopf schwarz textur" data-umami-event="neuigkeiten-anmelden" type="submit">Anmelden</button>
+			<button class="knopf gold textur textur-links" data-umami-event="neuigkeiten-anmelden" type="submit">Anmelden</button>
 		</div>
 	</form>
 	<!-- zweiter Weg, dranzubleiben; nur ein Link, nichts von Instagram eingebettet -->
@@ -328,6 +328,11 @@ const mailtoHref = `mailto:?subject=${encodeURIComponent('D wie Demokratie')}&bo
 		opacity: 0.25;
 		mix-blend-mode: luminosity;
 		pointer-events: none;
+	}
+
+	/* „Anmelden“: der Ausschnitt ganz links aus dem Foto */
+	.textur-links::before {
+		background-position: left 85%;
 	}
 
 	/* auf Schwarz goldene Schrift, wie in den Flaggen-Kästen */
