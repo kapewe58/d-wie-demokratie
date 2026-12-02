@@ -81,15 +81,6 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			{motiv.fassungen.length > 1 && <h2 class="ohne-js">{f.name}</h2>}
 			<div class="bild" style={`background: ${grund(f)}`}>
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
-				{(m.tonQuellen ?? []).length > 0 && (
-					<p class="ton-nachweis">
-						Vogelstimmen:{' '}
-						{m.tonQuellen!.map((q, k) => (
-							<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
-						))}
-						{' '}· xeno-canto.org, geschnitten und gemischt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
-					</p>
-				)}
 			</div>
 			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
 			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
@@ -102,6 +93,18 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
 					</button>
 				</div>
+			)}
+			{/* Nennung der echten Tierstimmen (Lizenz verlangt Name, Quelle, Lizenz, Hinweis auf Änderung), klein und zum Aufklappen */}
+			{m.video && (m.tonQuellen ?? []).length > 0 && (
+				<details class="ton-nachweis">
+					<summary>Echte Vogelstimmen</summary>
+					<p>
+						{m.tonQuellen!.map((q, k) => (
+							<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
+						))}
+						{' '}· xeno-canto.org, geschnitten und gemischt · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+					</p>
+				</details>
 			)}
 			{f.text && <p class="fassung-text">{f.text}</p>}
 			<ul class="links">
@@ -412,26 +415,40 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		background: #fff !important;
 	}
 
-	/* Nennung der Tierstimmen links unten im Bild, nur solange das Video läuft */
+	/* Nennung der Tierstimmen unter den Video-Knöpfen, zugeklappt */
 	.ton-nachweis {
-		display: none;
-		position: absolute;
-		left: 6px;
-		bottom: 4px;
-		z-index: 1;
-		max-width: 22em;
-		margin: 0;
+		margin: 6px 0 0;
+		text-align: center;
 		color: #6b6b6b;
-		font-size: 0.68rem;
-		line-height: 1.3;
+		font-size: 0.75rem;
+		line-height: 1.4;
+	}
+
+	.ton-nachweis summary {
+		display: inline;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.ton-nachweis summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.ton-nachweis summary::after {
+		content: ' ▸';
+	}
+
+	.ton-nachweis[open] summary::after {
+		content: ' ▾';
+	}
+
+	.ton-nachweis p {
+		max-width: 32em;
+		margin: 0.3em auto 0;
 	}
 
 	.ton-nachweis a {
 		color: inherit;
-	}
-
-	.bild.spielt .ton-nachweis {
-		display: block;
 	}
 
 	.video-knoepfe {
