@@ -18,6 +18,8 @@ const liste = [
 		name: 'D wie Demokratie',
 		themen: ['klassiker'],
 		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto', 'QR-Code'],
+		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
+		qr: 'https://d-wie-demokratie.de',
 		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
 		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
 		gestalter: 'klaus-p-wolf',
@@ -450,6 +452,8 @@ const liste = [
 		name: 'Ist das sinnvoll?',
 		themen: ['fragen'],
 		stichwoerter: ['Ist das sinnvoll', 'Sinnvoll', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
+		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
+		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989437',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -462,6 +466,8 @@ const liste = [
 		name: 'Macht hassen dumm?',
 		themen: ['fragen'],
 		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
+		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
+		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989435',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',

@@ -216,8 +216,8 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 					<Image src={motiv.fassungen[0].bild!} alt={motiv.alt} width={300} widths={[300, 600]} sizes="(max-width: 540px) 45vw, 300px" class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'} />
 					<span>
 						Motiv {motiv.nr}
-						{(motiv as { video?: string }).video && <i class="zeichen" title="Mit Video und Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
-						{((motiv as { stichwoerter?: string[] }).stichwoerter ?? []).includes('QR-Code') && <i class="zeichen" title="Mit QR-Code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
+						{(motiv as { video?: string }).video && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
+						{(motiv as { qr?: string }).qr && <i class="zeichen qr" data-qr={(motiv as { qr?: string }).qr} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
 					</span>
 				</a>
 			</li>
@@ -225,6 +225,23 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	</ul>
 	<p class="alle-motive"><a href="/motive/">Alle {fertigeMotive.length} Motive ansehen →</a></p>
 </Layout>
+
+<script is:inline>
+	// Klick auf das runde ▶ unter einem Motiv: Motivseite öffnen und das Video gleich abspielen
+	document.addEventListener('click', (e) => {
+		const z = e.target.closest('.zeichen.video');
+		if (!z) return;
+		e.preventDefault();
+		location.href = `/motive/${z.dataset.nr}/#abspielen`;
+	});
+	// Klick auf das QR-Zeichen: den Link aus dem QR-Code in einem neuen Tab öffnen
+	document.addEventListener('click', (e) => {
+		const q = e.target.closest('.zeichen.qr');
+		if (!q) return;
+		e.preventDefault();
+		window.open(q.dataset.qr, '_blank', 'noopener');
+	});
+</script>
 
 <!-- alte Links auf Motive und Fragen von der Startseite (z. B. /#motiv-2, /#shop) gehen jetzt auf /motive/ -->
 <script is:inline>
@@ -1089,6 +1106,32 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		display: block;
 		width: 1em;
 		height: 1em;
+	}
+
+	/* ▶ in einem runden Knopf: ein Klick öffnet die Motivseite und spielt das Video sofort (/motive/<nr>/#abspielen) */
+	.zeichen.video {
+		width: 1.7em;
+		height: 1.7em;
+		margin-left: 0.4em;
+		padding: 0.3em;
+		box-sizing: border-box;
+		border-radius: 50%;
+		background: #f0f0f0;
+		vertical-align: -0.45em;
+		cursor: pointer;
+	}
+
+	.zeichen.video svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.zeichen.video:hover {
+		background: #e0e0e0;
+	}
+
+	.zeichen.qr {
+		cursor: pointer;
 	}
 
 	/* Knopf zu allen Motiven unter der Vorschau */

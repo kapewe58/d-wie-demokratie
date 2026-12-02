@@ -16,7 +16,7 @@ const einfach = (t: string) =>
 const anzahl = (id: string) => fertig.filter((m) => themenVon(m).includes(id)).length;
 // Motive mit Video findet auch die Suche nach „Video“ oder „Ton“
 const mitVideo = (m: (typeof motive)[number]) => Boolean((m as { video?: string }).video);
-const mitQr = (m: (typeof motive)[number]) => ((m as { stichwoerter?: string[] }).stichwoerter ?? []).includes('QR-Code');
+const qrLink = (m: (typeof motive)[number]) => (m as { qr?: string }).qr;
 const suchtext = (m: (typeof motive)[number]) =>
 	einfach([m.name, m.alt, ...((m as { stichwoerter?: string[] }).stichwoerter ?? []), mitVideo(m) ? 'Video Ton' : ''].join(' '));
 ---
@@ -27,6 +27,23 @@ const suchtext = (m: (typeof motive)[number]) =>
 >
 	<!-- alte Sprungmarken der früheren Sammelseite: Motive auf ihre eigene Seite, Fragen auf /haeufige-fragen/ -->
 	<script is:inline>
+	// Klick auf das runde ▶ unter einem Motiv: Motivseite öffnen und das Video gleich abspielen
+	document.addEventListener('click', (e) => {
+		const z = e.target.closest('.zeichen.video');
+		if (!z) return;
+		e.preventDefault();
+		location.href = `/motive/${z.dataset.nr}/#abspielen`;
+	});
+	// Klick auf das QR-Zeichen: den Link aus dem QR-Code in einem neuen Tab öffnen
+	document.addEventListener('click', (e) => {
+		const q = e.target.closest('.zeichen.qr');
+		if (!q) return;
+		e.preventDefault();
+		window.open(q.dataset.qr, '_blank', 'noopener');
+	});
+</script>
+
+<script is:inline>
 		(() => {
 			const h = location.hash;
 			const m = h.match(/^#motiv-(\d+)(?:-kommentar-(\d+)|-(kommentare))?$/);
@@ -74,8 +91,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 					/>
 					<span>
 						Motiv {motiv.nr}
-						{mitVideo(motiv) && <i class="zeichen" title="Mit Video und Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
-						{mitQr(motiv) && <i class="zeichen" title="Mit QR-Code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
+						{mitVideo(motiv) && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
+						{qrLink(motiv) && <i class="zeichen qr" data-qr={qrLink(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
 					</span>
 				</a>
 			</li>
@@ -406,6 +423,32 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 	.raster .zeichen + .zeichen {
 		margin-left: 0.2em;
+	}
+
+	/* ▶ in einem runden Knopf: ein Klick öffnet die Motivseite und spielt das Video sofort (/motive/<nr>/#abspielen) */
+	.zeichen.video {
+		width: 1.7em;
+		height: 1.7em;
+		margin-left: 0.4em;
+		padding: 0.3em;
+		box-sizing: border-box;
+		border-radius: 50%;
+		background: #f0f0f0;
+		vertical-align: -0.45em;
+		cursor: pointer;
+	}
+
+	.zeichen.video svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.zeichen.video:hover {
+		background: #e0e0e0;
+	}
+
+	.zeichen.qr {
+		cursor: pointer;
 	}
 
 	.raster a:hover span {

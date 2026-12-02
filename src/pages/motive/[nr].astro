@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { motiv, vorher, nachher, zurueckRund, weiterRund, anzahl } = Astro.props;
 
 type Ton = { art: string; name: string; xc: string };
-const m = motiv as typeof motiv & { video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
+const m = motiv as typeof motiv & { qr?: string; video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
 const gestalter = gestalterAktiv && m.gestalter ? gestalterVon(m.gestalter) : undefined;
 // lokal zeigt Motiv 1 einen Beispiel-Kommentar, damit man die Darstellung sieht
 const kommentare: (Kommentar & { beispiel?: boolean })[] =
@@ -67,14 +67,6 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 	{/* Titel nur für Suchmaschinen und Vorleseprogramme; sichtbar steht er im Motiv selbst */}
 	<h1 class="sr-only">{motiv.name}</h1>
 
-	{motiv.fassungen.length > 1 && (
-		<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
-			{motiv.fassungen.map((f, i) => (
-				<button type="button" data-zu={i} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name}</button>
-			))}
-		</div>
-	)}
-
 	{motiv.fassungen.map((f, i) => (
 		<section class="fassung" data-fassung={i} aria-label={f.name ?? motiv.name}>
 			{motiv.fassungen.length > 1 && <h2 class="ohne-js">{f.name}</h2>}
@@ -87,6 +79,23 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				<span>Motiv {motiv.nr} von {anzahl}</span>
 				<a class="pfeil" href={`/motive/${weiterRund}/`} rel="next" aria-label={`Nächstes Motiv (Motiv ${weiterRund})`}>›</a>
 			</nav>
+			{/* Fassungen umschalten, mittig unter „‹ Motiv N von M ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript) */}
+			{motiv.fassungen.length > 1 && (
+				<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
+					{motiv.fassungen.map((g, k) => (
+						<button type="button" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{g.name}</button>
+					))}
+				</div>
+			)}
+			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
+			{m.qr && (
+				<p class="qr-zeile">
+					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.nr}>
+						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
+						Link im QR-Code öffnen
+					</a>
+				</p>
+			)}
 			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
 			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 			{m.video && (
@@ -238,25 +247,44 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				feld.classList.add('spielt');
 				video = v;
 				laeuft(knopf, true);
-				v.play();
+				// spielt der Browser ohne eigenen Klick auf dieser Seite nicht mit Ton ab, dann stumm (🔊 zeigt das an)
+				v.play().catch(() => {
+					stumm = true;
+					v.muted = true;
+					document.querySelectorAll('.ton').forEach((t) => {
+						t.setAttribute('aria-pressed', 'true');
+						t.setAttribute('aria-label', 'Ton an');
+					});
+					v.play().catch(() => videoWeg());
+				});
 			}),
 		);
+		// /motive/<nr>/#abspielen (vom runden ▶ in der Übersicht): Video sofort starten
+		if (location.hash === '#abspielen') {
+			history.replaceState(null, '', location.pathname + location.search);
+			// erst nach dem Einrichten der Fassungen (das schaltet sonst ein laufendes Video wieder ab)
+			setTimeout(() => document.querySelector('.fassung:not([hidden]) .abspielen')?.click(), 0);
+		}
 
 		// Fassungen umschalten: nur die gewählte zeigen (ohne JavaScript stehen alle untereinander)
-		const knoepfe = document.querySelector('.fassung-knoepfe');
-		if (!knoepfe) return;
+		const gruppen = [...document.querySelectorAll('.fassung-knoepfe')];
+		if (!gruppen.length) return;
 		const fassungen = [...document.querySelectorAll('.fassung')];
-		const zeige = (i) => {
+		const zeige = (i, fokus) => {
 			videoWeg();
 			fassungen.forEach((f, k) => (f.hidden = k !== i));
-			knoepfe.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.zu) === i)));
+			gruppen.forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.zu) === i))));
+			// Tastatur: der Fokus bleibt auf demselben Knopf in der jetzt sichtbaren Fassung
+			if (fokus) fassungen[i].querySelector(`.fassung-knoepfe button[data-zu="${i}"]`)?.focus();
 		};
-		knoepfe.hidden = false;
-		document.querySelectorAll('.ohne-js').forEach((e) => (e.hidden = true));
-		knoepfe.addEventListener('click', (e) => {
-			const b = e.target.closest('button');
-			if (b) zeige(Number(b.dataset.zu));
+		gruppen.forEach((g) => {
+			g.hidden = false;
+			g.addEventListener('click', (e) => {
+				const b = e.target.closest('button');
+				if (b) zeige(Number(b.dataset.zu), true);
+			});
 		});
+		document.querySelectorAll('.ohne-js').forEach((e) => (e.hidden = true));
 		zeige(0);
 	})();
 </script>
@@ -376,8 +404,13 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 	.fassung-knoepfe {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.4em;
-		margin: 0.8em 0;
+		margin: 12px 0 0;
+	}
+
+	.fassung-knoepfe[hidden] {
+		display: none;
 	}
 
 	.fassung-knoepfe button {
@@ -509,6 +542,38 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		justify-content: center;
 		gap: 8px;
 		margin-top: 8px;
+	}
+
+	/* QR-Link als graue Pille wie „Video abspielen“, mittig unter dem Bild */
+	.qr-zeile {
+		display: flex;
+		justify-content: center;
+		margin: 12px 0 0;
+	}
+
+	.qr-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		height: 40px;
+		padding: 0 1em 0 0.8em;
+		border-radius: 20px;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font-weight: bold;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.qr-link:hover,
+	.qr-link:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.qr-link svg {
+		width: 1.2em;
+		height: 1.2em;
+		color: var(--rot);
 	}
 
 	.abspielen {
