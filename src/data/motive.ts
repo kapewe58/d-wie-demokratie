@@ -541,7 +541,96 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: '„Brauchen Demokraten Dich?“ in Pinselschrift auf drei Zeilen: „Brauchen“ in Schwarz, „Demokraten“ in Rot, „Dich“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 34 – Denken Demokraten nach/)
+		nr: 34,
+		name: 'Denken Demokraten nach?',
+		themen: ['fragen'],
+		stichwoerter: ['Nachdenken', 'Denken', 'Überlegen', 'Verstand', 'Vernunft', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Denken Demokraten nach?“ in Pinselschrift auf drei Zeilen: „Denken“ in Schwarz, „Demokraten“ in Rot, „nach“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 35 – Denken Demokraten voraus/)
+		nr: 35,
+		name: 'Denken Demokraten voraus?',
+		themen: ['fragen'],
+		stichwoerter: ['Vorausdenken', 'Zukunft', 'Weitsicht', 'Planen', 'Verantwortung', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Denken Demokraten voraus?“ in Pinselschrift auf drei Zeilen: „Denken“ in Schwarz, „Demokraten“ in Rot, „voraus“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 36 – Wissen Demokraten was war/)
+		nr: 36,
+		name: 'Wissen Demokraten, was war?',
+		themen: ['fragen'],
+		stichwoerter: ['Geschichte', 'Erinnern', 'Wissen', 'Vergangenheit', 'Nie wieder', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Wissen Demokraten, was war?“ in Pinselschrift auf drei Zeilen: „Wissen“ in Schwarz, „Demokraten“ in Rot, „was war“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 37 – Können Demokraten überzeugen/)
+		nr: 37,
+		name: 'Können Demokraten überzeugen?',
+		themen: ['fragen'],
+		stichwoerter: ['Überzeugen', 'Argumente', 'Reden', 'Diskutieren', 'Gespräch', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Können Demokraten überzeugen?“ in Pinselschrift auf drei Zeilen: „Können“ in Schwarz, „Demokraten“ in Rot, „überzeugen“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 38 – Wollen Demokraten frei leben/)
+		nr: 38,
+		name: 'Wollen Demokraten frei leben?',
+		themen: ['fragen'],
+		stichwoerter: ['Freiheit', 'Frei leben', 'Grundrechte', 'Selbstbestimmung', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Wollen Demokraten frei leben?“ in Pinselschrift auf drei Zeilen: „Wollen“ in Schwarz, „Demokraten“ in Rot, „frei leben“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 39 – Lieben Demokraten die Natur/)
+		nr: 39,
+		name: 'Lieben Demokraten die Natur?',
+		themen: ['fragen', 'natur'],
+		stichwoerter: ['Natur', 'Lieben', 'Umwelt', 'Heimat', 'Landschaft', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Lieben Demokraten die Natur?“ in Pinselschrift auf drei Zeilen: „Lieben“ in Schwarz, „Demokraten“ in Rot, „die Natur“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Reihe der Demokraten-Fragen (wie 28–33); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 40 – Schützen Demokraten die Natur/)
+		nr: 40,
+		name: 'Schützen Demokraten die Natur?',
+		themen: ['fragen', 'natur'],
+		stichwoerter: ['Naturschutz', 'Umweltschutz', 'Natur', 'Klima', 'Nachhaltigkeit', 'Demokraten', 'Fragezeichen'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: '„Schützen Demokraten die Natur?“ in Pinselschrift auf drei Zeilen: „Schützen“ in Schwarz, „Demokraten“ in Rot, „die Natur“ in Gold, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-02; Aufbau wie 25 (Spruch im Bogen, Frage in hellblauer Pinselschrift); nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 41 – Klimawahn I/)
+		nr: 41,
+		name: 'Klimawahn / Klimakrise – Was spürst Du?',
+		themen: ['klare-kante', 'natur'],
+		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben im Bogen „Klimawahn / Klimakrise“. In der Mitte in hellblauer Pinselschrift „Was spürst Du“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+
+
 	// Entwürfe („Kommt bald“): noch ohne Nummer, Download und Shop; stehen unter den fertigen Motiven.
 	// id = Sprungmarke (/motive/#<id>), Vorschaubild src/assets/motive/bald/<id>.png.
 	// Regel: Eine Nummer bekommt ein Motiv erst, wenn es fertig ist (Druck-PNG da), und zwar die nächste freie,
