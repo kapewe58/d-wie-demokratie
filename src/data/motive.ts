@@ -655,6 +655,17 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
 		alt: 'Oben „Endlich frei sein“ in Anführungszeichen, in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Zu Straftaten“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-02 abends; Aufbau wie 43: Spruch in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 44 – Endlich wieder sagen/)
+		nr: 44,
+		name: '„Endlich wieder sagen dürfen, was man will“ – Ungestrafte Beleidigungen?',
+		themen: ['klare-kante', 'fragen'],
+		stichwoerter: ['Meinungsfreiheit', 'Sagen dürfen', 'Beleidigung', 'Beleidigungen', 'Hetze', 'Respekt', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben „Endlich wieder sagen dürfen, was man will“ in Anführungszeichen, in hellblauer Pinselschrift auf drei Zeilen. Darunter in schwarzer Schrift „Ungestrafte Beleidigungen“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten gerade d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 
 
 
