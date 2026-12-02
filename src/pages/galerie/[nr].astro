@@ -1,0 +1,9 @@
+---
+// /galerie/<nr>/ war am 02.12.2026 kurz die Testadresse der Motivseiten; leitet auf /motive/<nr>/ weiter
+import { motive } from '../../data/motive';
+
+export function getStaticPaths() {
+	return motive.filter((m) => !m.bald).map((m) => ({ params: { nr: String(m.nr) } }));
+}
+return Astro.redirect(`/motive/${Astro.params.nr}/`);
+---

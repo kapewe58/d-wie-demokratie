@@ -31,7 +31,7 @@ const host = g.url ? new URL(g.url).host.replace(/^www\./, '') : '';
 	<ul class="motive">
 		{seineMotive.map((m) => (
 			<li>
-				<a href={`/motive/#${m.anker}`}>
+				<a href={`/motive/${m.nr}/`}>
 					<Image src={m.fassungen[0].bild!} alt={m.alt} width={240} widths={[240, 480]} sizes="200px" />
 					<span>Motiv {m.nr}: {m.name}</span>
 				</a>

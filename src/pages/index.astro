@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { motive, shopAktiv, shopStart } from '../data/motive';
+import { motive, ohneSchatten, shopAktiv, shopStart } from '../data/motive';
 import Werte from '../components/Werte.astro';
 import Layout from '../layouts/Layout.astro';
 // Wasserzeichen im Zitat-Kasten (Nachweis unter dem Kasten)
@@ -80,9 +80,6 @@ const zitate = [
 ];
 const zitatSekunden = 8;
 
-// Motive, die nicht rund oder oval sind, bekommen in der Vorschau keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
-// neue runde Motive bekommen ihn automatisch
-const ohneSchatten = [2, 13, 14];
 ---
 
 <Layout
@@ -96,7 +93,7 @@ const ohneSchatten = [2, 13, 14];
 			<div class:list={['folie', { sichtbar: i === 0 }]} data-foto={bild.foto ? '' : undefined} data-breit={bild.breit ? '' : undefined}>
 				{/* nur das Bild ist ein Link; die Zeile darunter nicht, damit man neben den Pfeilen nicht versehentlich zu den Motiven springt */}
 				<div class="bildfeld">
-					<a href={`/motive/#motiv-${bild.motiv}`} tabindex={i === 0 ? undefined : -1}>
+					<a href={`/motive/${bild.motiv}/`} tabindex={i === 0 ? undefined : -1}>
 						<Image
 						src={bild.src}
 						alt={bild.alt}
@@ -105,7 +102,7 @@ const ohneSchatten = [2, 13, 14];
 							loading={i === 0 ? 'eager' : 'lazy'}
 						/>
 					</a>
-					{bild.tonQuellen && <a class="ton-nachweis" href={`/motive/#motiv-${bild.motiv}`}>Vogelstimmen: xeno-canto.org, CC BY-NC-SA</a>}
+					{bild.tonQuellen && <a class="ton-nachweis" href={`/motive/${bild.motiv}/`}>Vogelstimmen: xeno-canto.org, CC BY-NC-SA</a>}
 				</div>
 				<p class="folie-text">{bild.text}</p>
 				{/* „▶ Video abspielen“ und daneben 🔊 (Ton an/aus, an ist Standard) unter „Motiv 16 von 17“ (nur bei Motiven mit
@@ -212,7 +209,7 @@ const ohneSchatten = [2, 13, 14];
 	<ul class="vorschau">
 		{motive.filter((motiv) => !motiv.bald).sort((a, b) => b.nr - a.nr).map((motiv) => (
 			<li>
-				<a href={`/motive/#motiv-${motiv.nr}`}>
+				<a href={`/motive/${motiv.nr}/`}>
 					<Image src={motiv.fassungen[0].bild!} alt={motiv.alt} width={300} widths={[300, 600]} sizes="(max-width: 540px) 45vw, 300px" class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'} />
 					<span>Motiv {motiv.nr}</span>
 				</a>

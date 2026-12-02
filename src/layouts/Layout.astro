@@ -11,12 +11,14 @@ interface Props {
 	noindex?: boolean;
 	// Kasten „Bitte weitersagen“ unten; auf Rechts- und Einstellungsseiten abgeschaltet
 	teilen?: boolean;
+	// eigenes Vorschaubild für WhatsApp, Instagram usw. (Pfad, Breite, Höhe), z. B. das Motiv auf /motive/<nr>/
+	vorschau?: { src: string; width: number; height: number };
 }
 
-const { title, description, noindex = false, teilen = true } = Astro.props;
+const { title, description, noindex = false, teilen = true, vorschau } = Astro.props;
 const pfad = Astro.url.pathname;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/aufkleber-d-wie-demokratie.png', Astro.site);
+const ogImage = new URL(vorschau?.src ?? '/aufkleber-d-wie-demokratie.png', Astro.site);
 // Reihenfolge der Reiter, für das Wischen auf dem Handy und die Richtung der Animation
 const reiter = ['/', '/haeufige-fragen/', '/verbuendete/', '/motive/'];
 // Menü ☰ oben rechts: alle Seiten, auch die ohne eigenen Reiter. Neue Seite = neuer Eintrag hier.
@@ -24,7 +26,7 @@ const menue = [
 	{ href: '/', text: 'Startseite' },
 	{ href: '/haeufige-fragen/', text: 'Fragen' },
 	{ href: '/verbuendete/', text: 'Verbündete' },
-	{ href: '/motive/', text: 'Motive & Shop' },
+	{ href: '/motive/', text: 'Motive' },
 	{ href: '/mitmachen/', text: 'Mitmachen' },
 	{ href: '/unterstuetzen/', text: 'Unterstützen' },
 	// entwurf: nur lokal mit „npm run dev“ im Menü (Motiv einreichen pausiert seit 2026-11-20)
@@ -73,8 +75,8 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={ogImage} />
-		<meta property="og:image:width" content={String(aufkleber.width)} />
-		<meta property="og:image:height" content={String(aufkleber.height)} />
+		<meta property="og:image:width" content={String(vorschau?.width ?? aufkleber.width)} />
+		<meta property="og:image:height" content={String(vorschau?.height ?? aufkleber.height)} />
 		<meta name="twitter:card" content="summary_large_image" />
 
 		<!-- Besucherstatistik mit Umami (selbst betrieben, ohne Cookies); zählt nur auf der echten Domain, nicht lokal -->
@@ -159,8 +161,8 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 					<a href="/haeufige-fragen/" aria-current={pfad.startsWith('/haeufige-fragen') ? 'page' : undefined}><span class="frage-lang">Fragen</span><span class="frage-kurz">FAQ</span></a>
 					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}>Verbündete</a>
 					<a href="/motive/" class:list={{ 'nicht-am-handy': aktuell }} aria-current={pfad.startsWith('/motive') ? 'page' : undefined}>
-						{/* „Motive & Shop“, nur unter 340 px „Motive“; wird es eng, heißt „Fragen“ „FAQ“ (siehe Stil .frage-kurz) */}
-						<span class="motive-lang">Motive &amp; Shop</span><span class="motive-kurz">Motive</span>
+						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“); wird es eng, heißt „Fragen“ „FAQ“ (siehe Stil .frage-kurz) */}
+						<span class="motive-lang">Motive</span><span class="motive-kurz">Motive</span>
 					</a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">

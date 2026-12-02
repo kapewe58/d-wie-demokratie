@@ -4,7 +4,7 @@
 //   PNG (4000 px breit, transparent): src/assets/motive/d-wie-demokratie-motiv-<nr>.png  (Vorschaubild und Download)
 //   PDF (CMYK, Druckgröße):           public/download/d-wie-demokratie-motiv-<nr>.pdf
 // Ein Motiv erscheint erst, wenn sein PNG da ist; fehlen PDF oder Shop-Link, wird nur dieser Link weggelassen.
-// Jedes Motiv ist verlinkbar: /motive/#motiv-<nr> (alte Links /#motiv-<nr> leitet die Startseite weiter)
+// Jedes Motiv hat eine eigene Seite /motive/<nr>/ (alte Links /motive/#motiv-<nr> und /#motiv-<nr> werden weitergeleitet)
 // stichwoerter: für die Suche auf /motive/ (zusätzlich zu Titel, Bildbeschreibung und Nummer). Nur Besonderes, nichts,
 // was bei fast allen passt (Demokratie, Schwarz-Rot-Gold, Grundgesetz …). Dieselben Wörter dienen als Tags im Spreadshop
 // (dort zusätzlich die allgemeinen); übernommen am 2026-11-28 aus den Spreadshop-Tags, „Tiere“/„Vogel“ ergänzt.
@@ -16,6 +16,7 @@ const liste = [
 	{
 		nr: 1,
 		name: 'D wie Demokratie',
+		themen: ['klassiker'],
 		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto', 'QR-Code'],
 		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
 		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
@@ -58,6 +59,7 @@ const liste = [
 	{
 		nr: 2,
 		name: 'Drei Entchen für die Demokratie',
+		themen: ['tiere', 'kinder'],
 		stichwoerter: ['Entchen', 'Enten', 'Badeenten', 'Tiere', 'Humor', 'lustig'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Umriss der Entchen habe ich nach meinen Vorgaben mit KI (ChatGPT) entwerfen lassen und das Motiv dann als Vektorgrafik in Affinity ausgearbeitet.',
@@ -86,6 +88,7 @@ const liste = [
 	{
 		nr: 3,
 		name: 'Gesunde Vielfalt',
+		themen: ['natur'],
 		stichwoerter: ['Früchte', 'Obst', 'Erdbeeren', 'Aprikosen', 'Johannisbeeren', 'Vielfalt'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -95,6 +98,7 @@ const liste = [
 	{
 		nr: 4,
 		name: 'Demokratie braucht Schutz',
+		themen: ['tiere', 'klassiker'],
 		stichwoerter: ['Schildkröte', 'Schutz', 'wehrhafte Demokratie', 'Tiere', 'Natur', 'Kupferstich', 'Vintage'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -104,6 +108,7 @@ const liste = [
 	{
 		nr: 5,
 		name: 'Demokratie braucht Stacheln',
+		themen: ['tiere', 'klassiker'],
 		stichwoerter: ['Igel', 'Stacheln', 'wehrhafte Demokratie', 'Tiere', 'Natur', 'Kupferstich', 'Vintage', 'niedlich'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -121,6 +126,7 @@ const liste = [
 	{
 		nr: 6,
 		name: 'Demokratie braucht Schärfe',
+		themen: ['natur', 'klassiker'],
 		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -138,6 +144,7 @@ const liste = [
 	{
 		nr: 7,
 		name: 'Dackel lieben Demokratie',
+		themen: ['tiere', 'kinder'],
 		stichwoerter: ['Dackel', 'Hund', 'Hunde', 'Teckel', 'Dackelliebe', 'Hundeliebhaber', 'Tiere', 'niedlich', 'lustig', 'Kupferstich'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -155,6 +162,7 @@ const liste = [
 	{
 		nr: 8,
 		name: 'Farbe bekennen!',
+		themen: ['tiere', 'humor'],
 		stichwoerter: ['Dackel', 'Hund', 'Teckel', 'Farbeimer', 'Farbe bekennen', 'Hundeliebhaber', 'Tiere', 'lustig', 'Comic'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -164,6 +172,7 @@ const liste = [
 	{
 		nr: 9,
 		name: 'Alles wird Hut',
+		themen: ['humor'],
 		stichwoerter: ['Hut', 'Hüte', 'Zylinder', 'Baskenmütze', 'Strohhut', 'Alles wird gut', 'Zuversicht', 'Wortspiel', 'lustig'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -181,6 +190,7 @@ const liste = [
 	{
 		nr: 10,
 		name: 'Keine Angst, Hasen!',
+		themen: ['tiere', 'kinder', 'humor'],
 		stichwoerter: ['Hasen', 'Hase', 'Kaninchen', 'Keine Angst', 'Mut', 'Freundschaft', 'Tiere', 'niedlich', 'lustig'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -190,6 +200,7 @@ const liste = [
 	{
 		nr: 11,
 		name: 'Entchen gut, alles gut',
+		themen: ['tiere', 'kinder', 'humor'],
 		stichwoerter: ['Entchen', 'Enten', 'Küken', 'Entenküken', 'Ende gut, alles gut', 'Zuversicht', 'Wortspiel', 'Tiere', 'niedlich', 'Kupferstich'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -199,6 +210,7 @@ const liste = [
 	{
 		nr: 12,
 		name: 'Hinschauen. Zuhören. Mund aufmachen.',
+		themen: ['tiere'],
 		stichwoerter: ['Zivilcourage', 'drei Affen', 'Affen', 'Schimpansen', 'Meinungsfreiheit', 'Mitreden', 'drei Weisheiten', 'Tiere', 'Kupferstich'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
@@ -208,6 +220,7 @@ const liste = [
 	{
 		nr: 13,
 		name: 'DEMO',
+		themen: ['klare-kante'],
 		stichwoerter: ['Demo', 'Demonstration', 'Banner', 'Megafon', 'Mitmachen', 'Humor', 'lustig'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und weißen Hintergrund habe ich in Affinity gestaltet.',
@@ -221,6 +234,7 @@ const liste = [
 	{
 		nr: 14,
 		name: 'Schnurren war gestern',
+		themen: ['tiere', 'humor'],
 		stichwoerter: ['Tiger', 'Raubkatze', 'wehrhafte Demokratie', 'Biss', 'Mut', 'Haltung', 'Tiere', 'Holzschnitt'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Tiger habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Die Schrift habe ich in Affinity gesetzt.',
@@ -234,6 +248,7 @@ const liste = [
 	{
 		nr: 15,
 		name: 'Freie Fahrt für freie Kinder',
+		themen: ['kinder'],
 		stichwoerter: ['Kinder', 'Fahrrad', 'Radfahren', 'Mädchen', 'Kinderrechte', 'Freiheit', 'Mut', 'Zukunft', 'Kindheit', 'Spielzeug', 'Zöpfe', 'Bewegung', 'Familie'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Mädchen auf dem Fahrrad habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und weißen Hintergrund habe ich in Affinity gestaltet.',
@@ -257,6 +272,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 16 – Hahn/).
 		nr: 16,
 		name: 'Aufwachen, Demokraten!',
+		themen: ['tiere', 'klare-kante'],
 		// Video mit Ton (1200 × 800 wie das Startseiten-Bild, Ende = Motivpose): ▶ auf der Startseite und in der Großansicht
 		video: '/video/motiv-16.mp4',
 		stichwoerter: ['Hahn', 'Gockel', 'Vogel', 'Weckruf', 'Aufwachen', 'Krähen', 'Wachsam', 'Engagement', 'Freiheit', 'Mut', 'Haltung', 'Tiere', 'Bauernhof', 'Illustration'],
@@ -282,6 +298,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 17 – Vögel/).
 		nr: 17,
 		name: 'Amsel, Gimpel und Pirol',
+		themen: ['tiere', 'natur'],
 		// Video (10 s, vorwärts singen und zurück in die Motivpose) mit echten Vogelstimmen von xeno-canto; die Lizenz
 		// CC BY-NC-SA verlangt die Nennung (steht unter den Video-Knöpfen) und dieselbe Lizenz für das Video
 		video: '/video/motiv-17.mp4',
@@ -315,6 +332,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 18 – Prüfen/)
 		nr: 18,
 		name: 'Keine Prüfungsangst!',
+		themen: ['klare-kante'],
 		stichwoerter: ['Prüfen', 'Prüfung', 'Prüfungsangst', 'Demo', 'Demonstration', 'Protest', 'Schilder', 'Plakate', 'Grundgesetz', 'Verfassung', 'Bundesverfassungsgericht', 'Rechtsstaat', 'Wehrhafte Demokratie', 'Mut', 'Haltung', 'Engagement'],
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968384',
@@ -335,6 +353,7 @@ const liste = [
 		// bis vorlage-4-kinder.af in …/Motive/Text – Drei Zeilen/)
 		nr: 19,
 		name: 'Demokraten bleiben Demokraten',
+		themen: ['wer-ist-demokrat'],
 		stichwoerter: ['Demokraten', 'Demokrat', 'bleiben', 'Standhaft', 'Treue', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
@@ -345,6 +364,7 @@ const liste = [
 		// 19-frauen-v3*.png); Shop-Designs 360981577/360981578; die alten „Demokraten“-Designs 360976432/360976345 sind depubliziert
 		nr: 20,
 		name: 'Starke Frauen sind Demokratinnen',
+		themen: ['wer-ist-demokrat'],
 		stichwoerter: ['Starke Frauen', 'Frauen', 'Frau', 'Demokratinnen', 'Demokratin', 'Demokraten', 'Spruch', 'Schriftzug', 'Text', 'Stärke', 'Gleichberechtigung', 'Haltung', 'Mut', 'Zivilcourage'],
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360981577',
@@ -359,6 +379,7 @@ const liste = [
 		// Reihe „… sind Demokraten“ (siehe 19)
 		nr: 21,
 		name: 'Echte Männer sind Demokraten',
+		themen: ['wer-ist-demokrat'],
 		stichwoerter: ['Echte Männer', 'Männer', 'Mann', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Männlichkeit', 'Stärke', 'Haltung', 'Mut', 'Zivilcourage'],
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976386',
@@ -373,6 +394,7 @@ const liste = [
 		// Reihe „… sind Demokraten“ (siehe 19)
 		nr: 22,
 		name: 'Kluge Kinder sind Demokraten',
+		themen: ['wer-ist-demokrat', 'kinder'],
 		stichwoerter: ['Kluge Kinder', 'Kinder', 'Kind', 'Kinderrechte', 'Demokraten', 'Demokrat', 'Spruch', 'Schriftzug', 'Text', 'Schule', 'Bildung', 'Haltung', 'Mut', 'Zukunft'],
 		gestalter: 'klaus-p-wolf',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360976431',
@@ -389,6 +411,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 23 – Wähle nicht blau/)
 		nr: 23,
 		name: 'Wähle nicht blauäugig!',
+		themen: ['klare-kante'],
 		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Fragezeichen', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -400,6 +423,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 24 – Remigration/)
 		nr: 24,
 		name: 'Endlösung / Remigration – Was klingt moderner?',
+		themen: ['klare-kante'],
 		stichwoerter: ['Remigration', 'Endlösung', 'Sprache', 'Begriffe', 'Wörter', 'Geschichte', 'Erinnern', 'Nie wieder', 'Menschenwürde', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -410,6 +434,7 @@ const liste = [
 		// fragezeichen-sauber.png), nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 25 – Demokratisch gewählt/)
 		nr: 25,
 		name: 'Demokratisch gewählt / Undemokratische Ziele – kann das sein?',
+		themen: ['klare-kante'],
 		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -420,6 +445,7 @@ const liste = [
 		// liegt in Alte Fassungen); nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 26 – Abreissen/)
 		nr: 26,
 		name: 'Ist das sinnvoll?',
+		themen: ['fragen'],
 		stichwoerter: ['Ist das sinnvoll', 'Sinnvoll', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -430,6 +456,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 27 – Abreissen II/)
 		nr: 27,
 		name: 'Macht hassen dumm?',
+		themen: ['fragen'],
 		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -440,6 +467,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 28 – Handeln Demokraten jetzt/)
 		nr: 28,
 		name: 'Handeln Demokraten jetzt?',
+		themen: ['fragen'],
 		stichwoerter: ['Handeln', 'Demokraten', 'Jetzt', 'Handeln jetzt', 'Mut', 'Zivilcourage', 'Engagement', 'Mitmachen', 'Fragezeichen', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -450,6 +478,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 29 – Halten Demokraten zusammen/)
 		nr: 29,
 		name: 'Halten Demokraten zusammen?',
+		themen: ['fragen'],
 		stichwoerter: ['Zusammenhalten', 'Zusammenhalt', 'Demokraten', 'Gemeinschaft', 'Solidarität', 'Miteinander', 'Haltung', 'Mut', 'Fragezeichen'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -460,6 +489,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 30 – Haben Demokraten Humor/)
 		nr: 30,
 		name: 'Haben Demokraten Humor?',
+		themen: ['fragen', 'humor'],
 		stichwoerter: ['Humor', 'Lachen', 'Witz', 'Spaß', 'Demokraten', 'Gelassenheit', 'Fröhlich', 'Fragezeichen'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -470,6 +500,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 31 – Können Demokraten kämpfen/)
 		nr: 31,
 		name: 'Können Demokraten kämpfen?',
+		themen: ['fragen'],
 		stichwoerter: ['Kämpfen', 'Einsatz', 'Engagement', 'Mut', 'Standhaft', 'Demokraten', 'Zivilcourage', 'Fragezeichen'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -480,6 +511,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 32 – Können Demokraten lieben/)
 		nr: 32,
 		name: 'Können Demokraten lieben?',
+		themen: ['fragen'],
 		stichwoerter: ['Lieben', 'Liebe', 'Herz', 'Zuneigung', 'Miteinander', 'Demokraten', 'Fragezeichen'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -490,6 +522,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 33 – Brauchen Demokraten Dich/)
 		nr: 33,
 		name: 'Brauchen Demokraten Dich?',
+		themen: ['fragen'],
 		stichwoerter: ['Brauchen', 'Dich', 'Mitmachen', 'Engagement', 'Ehrenamt', 'Gemeinschaft', 'Demokraten', 'Fragezeichen'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
@@ -554,3 +587,21 @@ export const kommentarUrl = 'https://intranet.d-wie-demokratie.de/api/v1/LeadCap
 // Kommentare über 10 Zeilen zeigt /motive/ gekürzt mit „Mehr anzeigen“ (gemessen im Browser).
 export type Kommentar = { name: string; zusatz?: string; text: string; seit: string; anhang?: string };
 export const shopStart = 'https://d-wie-demokratie.myspreadshop.de/';
+
+// Themen für die Motive-Seite (Knöpfe über dem Raster, /motive/?thema=<id>); jedes Motiv hat 1–3 davon im Feld `themen`.
+// Reihenfolge hier = Reihenfolge der Knöpfe. Neues Motiv: beim Einbauen gleich die passenden Themen eintragen.
+export const themen = [
+	{ id: 'tiere', name: 'Tiere' },
+	{ id: 'natur', name: 'Natur und Genuss' },
+	{ id: 'kinder', name: 'Für Kinder' },
+	{ id: 'humor', name: 'Humor' },
+	{ id: 'wer-ist-demokrat', name: 'Demokraten' },
+	{ id: 'fragen', name: 'Fragen' },
+	{ id: 'klare-kante', name: 'Klare Kante' },
+	{ id: 'klassiker', name: 'Klassiker' },
+] as const;
+export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
+
+// Motive, die nicht rund oder oval sind, bekommen in Vorschauen keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
+// neue runde Motive bekommen ihn automatisch (Startseite, Galerie)
+export const ohneSchatten = [2, 13, 14];

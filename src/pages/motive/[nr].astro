@@ -1,0 +1,542 @@
+---
+// Eigene Seite je Motiv /motive/<nr>/ (seit 2026-12-02): großes Bild, Fassungen, Download, Shop, Video wie auf der
+// Startseite, Kommentare mit Formular (src/components/Kommentare.astro), Themen, „Mehr aus dem Thema“, vor/zurück;
+// eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { motive, ohneSchatten, pdfLink, shopAktiv, stoff, themen, themenVon, kommentareAktiv, type Kommentar } from '../../data/motive';
+import Kommentare from '../../components/Kommentare.astro';
+import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
+
+export async function getStaticPaths() {
+	const fertig = motive.filter((m) => !m.bald).sort((a, b) => a.nr - b.nr);
+	return fertig.map((motiv, i) => ({
+		params: { nr: String(motiv.nr) },
+		props: { motiv, vorher: fertig[i - 1]?.nr, nachher: fertig[i + 1]?.nr },
+	}));
+}
+
+const { motiv, vorher, nachher } = Astro.props;
+
+type Ton = { art: string; name: string; xc: string };
+const m = motiv as typeof motiv & { video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
+const gestalter = gestalterAktiv && m.gestalter ? gestalterVon(m.gestalter) : undefined;
+// lokal zeigt Motiv 1 einen Beispiel-Kommentar, damit man die Darstellung sieht
+const kommentare: (Kommentar & { beispiel?: boolean })[] =
+	import.meta.env.DEV && motiv.nr === 1 && !(m.kommentare ?? []).length
+		? [{ name: 'Erika Beispiel', zusatz: 'Lehrerin, Köln', text: 'So ein Kommentar würde hier stehen: kurz und persönlich.', seit: '2026-11-25', beispiel: true }]
+		: (m.kommentare ?? []);
+
+// Vorschaubild beim Teilen: das Querformat der Startseite (Motiv auf Weiß), sonst das PNG selbst
+const querformate = import.meta.glob<{ default: ImageMetadata }>('../../assets/slider/motiv-*.jpg', { eager: true });
+const quer = querformate[`../../assets/slider/motiv-${motiv.nr}.jpg`]?.default;
+const vorschauBild = await getImage({ src: quer ?? motiv.fassungen[0].bild!, width: 1200, format: 'jpg' });
+
+// Hintergrund hinter dem großen Bild, wie auf /motive/: helle Fassungen Schachbrett, dunkle im Stoffton
+const grundStoff = 'repeating-conic-gradient(#eeeeee 0% 25%, #ffffff 0% 50%) 0 0 / 16px 16px';
+const karo = (farbe: string) => {
+	const hell = '#' + [1, 3, 5].map((i) => Math.min(255, parseInt(farbe.slice(i, i + 2), 16) + 14).toString(16).padStart(2, '0')).join('');
+	return `repeating-conic-gradient(${farbe} 0% 25%, ${hell} 0% 50%) 0 0 / 16px 16px`;
+};
+const grund = (f: (typeof motiv.fassungen)[number]) =>
+	f.stoff ? karo(f.stoff) : stoff[f.endung] ? karo(stoff[f.endung]) : motiv.fassungen.length === 1 ? '#ffffff' : grundStoff;
+// Themen dieses Motivs und bis zu 8 weitere Motive aus dem ersten Thema (neueste zuerst)
+const meineThemen = themen.filter((t) => themenVon(motiv).includes(t.id));
+const erstesThema = meineThemen[0];
+const verwandte = erstesThema
+	? motive.filter((x) => !x.bald && x.nr !== motiv.nr && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.nr - x.nr).slice(0, 8)
+	: [];
+const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` : '');
+---
+
+<Layout
+	title={`${motiv.name} – Motiv ${motiv.nr} – D wie Demokratie`}
+	description={`Motiv ${motiv.nr} „${motiv.name}“ von D wie Demokratie: kostenlos herunterladen, selbst drucken oder im Non-Profit-Shop bestellen.`}
+	vorschau={{ src: vorschauBild.src, width: Number(vorschauBild.attributes.width ?? 1200), height: Number(vorschauBild.attributes.height ?? 800) }}
+>
+	<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
+
+	<p class="nummer">Motiv {motiv.nr}</p>
+	<h1>{motiv.name}</h1>
+	{gestalter && (
+		<p class="gestalter">Idee und Gestaltung: <a href={`/gestalter/${m.gestalter}/`}>{gestalter.name}</a></p>
+	)}
+
+	{meineThemen.length > 0 && (
+		<p class="themen">
+			{meineThemen.map((t) => <a href={`/motive/?thema=${t.id}`}>{t.name}</a>)}
+		</p>
+	)}
+
+	{motiv.fassungen.length > 1 && (
+		<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
+			{motiv.fassungen.map((f, i) => (
+				<button type="button" data-zu={i} aria-pressed={i === 0 ? 'true' : 'false'}>{f.name}</button>
+			))}
+		</div>
+	)}
+
+	{motiv.fassungen.map((f, i) => (
+		<section class="fassung" data-fassung={i} aria-label={f.name ?? motiv.name}>
+			{motiv.fassungen.length > 1 && <h2 class="ohne-js">{f.name}</h2>}
+			<div class="bild" style={`background: ${grund(f)}`}>
+				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
+				{(m.tonQuellen ?? []).length > 0 && (
+					<p class="ton-nachweis">
+						Vogelstimmen:{' '}
+						{m.tonQuellen!.map((q, k) => (
+							<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
+						))}
+						{' '}· xeno-canto.org, geschnitten und gemischt · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+					</p>
+				)}
+			</div>
+			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
+			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
+			{m.video && (
+				<div class="video-knoepfe" hidden>
+					<button type="button" class="abspielen" data-video={m.video} aria-label={`Video abspielen: Motiv ${motiv.nr}`}>
+						<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
+					</button>
+					<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+					</button>
+				</div>
+			)}
+			{f.text && <p class="fassung-text">{f.text}</p>}
+			<ul class="links">
+				<li>
+					<a href={f.bild!.src} download={`d-wie-demokratie-motiv-${motiv.nr}${f.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.nr}${f.endung}`}>
+						PNG{klein(f.name) || ' herunterladen'} <span aria-hidden="true">↓</span>
+					</a>
+				</li>
+				{pdfLink(motiv.nr, f.endung) && (
+					<li>
+						<a href={pdfLink(motiv.nr, f.endung)} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}${f.endung}`}>
+							PDF{klein(f.name) || ' für Druckereien'} <span aria-hidden="true">↓</span>
+						</a>
+					</li>
+				)}
+			</ul>
+			{shopAktiv && (f.shop ?? m.shop) && (
+				<a class="shop-knopf" href={f.shop ?? m.shop} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr}>
+					Motiv im Non-Profit-Shop ansehen
+				</a>
+			)}
+		</section>
+	))}
+
+	{kommentareAktiv && <Kommentare nr={motiv.nr} name={motiv.name} kommentare={kommentare} />}
+
+	{verwandte.length > 0 && (
+		<section class="verwandte" aria-label={`Mehr aus dem Thema ${erstesThema!.name}`}>
+			<h2>Mehr aus dem Thema „{erstesThema!.name}“</h2>
+			<ul>
+				{verwandte.map((x) => (
+					<li>
+						<a href={`/motive/${x.nr}/`}>
+							<Image src={x.fassungen[0].bild!} alt={x.alt} width={160} widths={[160, 320]} sizes="120px" loading="lazy" class={ohneSchatten.includes(x.nr) ? undefined : 'schatten'} />
+							<span>Motiv {x.nr}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="alle-im-thema"><a href={`/motive/?thema=${erstesThema!.id}`}>Alle Motive im Thema „{erstesThema!.name}“ →</a></p>
+		</section>
+	)}
+
+	<nav class="blaettern" aria-label="Weitere Motive">
+		{vorher ? <a href={`/motive/${vorher}/`}>← Motiv {vorher}</a> : <span></span>}
+		<a href="/motive/">Alle Motive</a>
+		{nachher ? <a href={`/motive/${nachher}/`}>Motiv {nachher} →</a> : <span></span>}
+	</nav>
+</Layout>
+
+<script is:inline>
+	(() => {
+		// Video wie auf der Startseite: ▶ spielt an Stelle des Bildes, der Knopf wird zu „■ Video stoppen“; am Ende bleibt
+		// das letzte Bild (= das Motiv) stehen; Klick aufs laufende Video hält an bzw. spielt weiter; 🔊 gilt für alle
+		let video = null;
+		let stumm = false;
+		const laeuft = (knopf, ja) => {
+			knopf.classList.toggle('laeuft', ja);
+			knopf.querySelector('.play-wort').textContent = ja ? 'Video stoppen' : 'Video abspielen';
+		};
+		const videoWeg = () => {
+			if (video) { video.pause(); video.remove(); video = null; }
+			document.querySelectorAll('.bild.spielt').forEach((f) => f.classList.remove('spielt'));
+			document.querySelectorAll('.abspielen').forEach((k) => laeuft(k, false));
+		};
+		document.querySelectorAll('.video-knoepfe').forEach((z) => (z.hidden = false));
+		document.querySelectorAll('.ton').forEach((ton) =>
+			ton.addEventListener('click', () => {
+				stumm = !stumm;
+				document.querySelectorAll('.ton').forEach((t) => {
+					t.setAttribute('aria-pressed', String(stumm));
+					t.setAttribute('aria-label', stumm ? 'Ton an' : 'Ton aus');
+				});
+				if (video) video.muted = stumm;
+			}),
+		);
+		// Video genau aufs Abzeichen legen wie in der Großansicht auf /motive/: im PNG reicht der Ring bis an den Rand
+		// (Radius = halbe Bildseite), im Video (1200 × 800) ist er 47,5 % der Videohöhe; außen auf den Kreis beschnitten
+		const aufsBild = (v, img) => {
+			const seite = Math.min(img.offsetWidth, img.offsetHeight);
+			const hoehe = seite / 0.95;
+			v.style.width = `${hoehe * 1.5}px`;
+			v.style.height = `${hoehe}px`;
+			v.style.left = `${img.offsetLeft + img.offsetWidth / 2 - hoehe * 0.75}px`;
+			v.style.top = `${img.offsetTop + img.offsetHeight / 2 - hoehe / 2}px`;
+			v.style.clipPath = `circle(${seite / 2 + 1}px at 50% 50%)`;
+		};
+		addEventListener('resize', () => {
+			if (video) aufsBild(video, video.parentElement.querySelector('img'));
+		});
+		document.querySelectorAll('.abspielen').forEach((knopf) =>
+			knopf.addEventListener('click', () => {
+				if (knopf.classList.contains('laeuft')) return videoWeg();
+				videoWeg();
+				const v = document.createElement('video');
+				v.src = knopf.dataset.video;
+				v.playsInline = true;
+				v.muted = stumm;
+				v.setAttribute('aria-label', knopf.getAttribute('aria-label') || '');
+				v.addEventListener('ended', () => laeuft(knopf, false));
+				v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
+				const feld = knopf.closest('.fassung').querySelector('.bild');
+				feld.append(v);
+				aufsBild(v, feld.querySelector('img'));
+				feld.classList.add('spielt');
+				video = v;
+				laeuft(knopf, true);
+				v.play();
+			}),
+		);
+
+		// Fassungen umschalten: nur die gewählte zeigen (ohne JavaScript stehen alle untereinander)
+		const knoepfe = document.querySelector('.fassung-knoepfe');
+		if (!knoepfe) return;
+		const fassungen = [...document.querySelectorAll('.fassung')];
+		const zeige = (i) => {
+			videoWeg();
+			fassungen.forEach((f, k) => (f.hidden = k !== i));
+			knoepfe.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.zu) === i)));
+		};
+		knoepfe.hidden = false;
+		document.querySelectorAll('.ohne-js').forEach((e) => (e.hidden = true));
+		knoepfe.addEventListener('click', (e) => {
+			const b = e.target.closest('button');
+			if (b) zeige(Number(b.dataset.zu));
+		});
+		zeige(0);
+	})();
+</script>
+
+<style>
+	.zurueck {
+		margin: 0 0 0.6em;
+	}
+
+	.zurueck a,
+	.blaettern a {
+		color: inherit;
+	}
+
+	.nummer {
+		margin: 0;
+		color: #6b6b6b;
+		font-size: 0.9em;
+	}
+
+	h1 {
+		margin-top: 0.1em;
+	}
+
+	.gestalter {
+		margin-top: -0.4em;
+		color: #444;
+	}
+
+	.themen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		margin: 0.2em 0 0.8em;
+	}
+
+	.themen a {
+		padding: 0.2em 0.7em;
+		border: 1px solid #ccc;
+		border-radius: 999px;
+		color: #444;
+		font-size: 0.85em;
+		text-decoration: none;
+	}
+
+	.themen a:hover {
+		border-color: var(--schwarz);
+		color: var(--schwarz);
+	}
+
+	.verwandte ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+		gap: 1em 0.8em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.verwandte a {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.verwandte img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		object-fit: contain;
+	}
+
+	.verwandte img.schatten {
+		filter: drop-shadow(0 0.25em 0.25em rgba(0, 0, 0, 0.25));
+	}
+
+	.verwandte span {
+		display: block;
+		margin-top: 0.3em;
+		text-align: center;
+		font-size: 0.8em;
+		color: #6b6b6b;
+	}
+
+	.alle-im-thema a {
+		color: inherit;
+	}
+
+	.fassung-knoepfe {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		margin: 0.8em 0;
+	}
+
+	.fassung-knoepfe button {
+		padding: 0.35em 0.9em;
+		border: 1px solid #bbb;
+		border-radius: 999px;
+		background: #fff;
+		font: inherit;
+		font-size: 0.9em;
+		cursor: pointer;
+	}
+
+	.fassung-knoepfe button[aria-pressed='true'] {
+		border-color: var(--schwarz);
+		background: var(--schwarz);
+		color: #fff;
+	}
+
+	.bild {
+		border-radius: 8px;
+		padding: 4%;
+	}
+
+	.bild img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.fassung-text {
+		margin: 0.6em 0 0;
+		color: #444;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em 1.4em;
+		margin: 0.8em 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.links a {
+		color: inherit;
+		font-weight: bold;
+	}
+
+	.shop-knopf {
+		display: block;
+		margin: 0.6em 0 0;
+		padding: 0.75em 1em;
+		border-radius: 8px;
+		background: var(--gold);
+		color: var(--schwarz);
+		font-weight: bold;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.shop-knopf:hover {
+		filter: brightness(0.95);
+	}
+
+	/* Video wie auf der Startseite (Stile von dort übernommen) */
+	.bild {
+		position: relative;
+	}
+
+	.bild :global(video) {
+		position: absolute;
+		max-width: none;
+		object-fit: fill;
+		background: #fff;
+		cursor: pointer;
+		/* Videoweiß ist nach der Komprimierung minimal grau; so verschmilzt es mit dem Weiß der Seite */
+		mix-blend-mode: multiply;
+		/* Chrome zeigt Videoweiß etwas dunkler als Seitenweiß an; leicht aufhellen, damit kein grauer Kasten bleibt */
+		filter: brightness(1.04);
+	}
+
+	/* solange das Video da ist, das starre Bild darunter ausblenden und Weiß dahinter */
+	.bild.spielt img {
+		visibility: hidden;
+	}
+
+	.bild.spielt {
+		background: #fff !important;
+	}
+
+	/* Nennung der Tierstimmen links unten im Bild, nur solange das Video läuft */
+	.ton-nachweis {
+		display: none;
+		position: absolute;
+		left: 6px;
+		bottom: 4px;
+		z-index: 1;
+		max-width: 22em;
+		margin: 0;
+		color: #6b6b6b;
+		font-size: 0.68rem;
+		line-height: 1.3;
+	}
+
+	.ton-nachweis a {
+		color: inherit;
+	}
+
+	.bild.spielt .ton-nachweis {
+		display: block;
+	}
+
+	.video-knoepfe {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin-top: 8px;
+	}
+
+	.abspielen {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.45em;
+		height: 40px;
+		padding: 0 0.95em 0 0.5em;
+		border: none;
+		border-radius: 20px;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font: inherit;
+		font-weight: bold;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.abspielen:hover,
+	.abspielen:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.play-wort {
+		font-size: 0.82em;
+	}
+
+	.ton {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		cursor: pointer;
+	}
+
+	.ton:hover,
+	.ton:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.ton svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.ton svg path:not(:first-child) {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.ton[aria-pressed='true'] .welle,
+	.ton[aria-pressed='false'] .kreuz {
+		display: none;
+	}
+
+	/* rotes Dreieck in weißem Kreis */
+	.play {
+		position: relative;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	.play::after {
+		content: '';
+		position: absolute;
+		left: 11px;
+		top: 8px;
+		border-style: solid;
+		border-width: 6px 0 6px 10px;
+		border-color: transparent transparent transparent var(--rot);
+	}
+
+	/* während das Video läuft: rotes Quadrat (Stopp) */
+	.laeuft .play::after {
+		left: 9px;
+		top: 9px;
+		width: 10px;
+		height: 10px;
+		border: none;
+		background: var(--rot);
+	}
+
+	.blaettern {
+		display: flex;
+		justify-content: space-between;
+		gap: 1em;
+		margin: 2.4em 0 1em;
+		padding-top: 1em;
+		border-top: 1px solid #ddd;
+	}
+</style>

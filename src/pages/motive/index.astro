@@ -1,0 +1,426 @@
+---
+// Reiter „Motive & Shop“ (seit 2026-12-02 als Galerie, vorher eine lange Liste, die jetzt als
+// src/pages/_motive-alt.astro beiseite liegt): alle Motive als dichtes Raster mit Suche, Sortierung und Themen-Knöpfen;
+// ein Klick führt zur eigenen Seite des Motivs (/motive/<nr>/). Die Motive stehen in src/data/motive.ts.
+// Alte Links /motive/#motiv-<nr> (auch …-kommentar-<n>) leitet das Skript unten auf /motive/<nr>/ weiter,
+// #beisteuern, #herunterladen und #shop auf /haeufige-fragen/.
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { motive, ohneSchatten, themen, themenVon } from '../../data/motive';
+
+const fertig = motive.filter((m) => !m.bald);
+const entwuerfe = motive.filter((m) => m.bald);
+// Suchtext je Motiv: Titel, Beschreibung, Stichwörter, Nummer; Umlaute wie im Skript unten vereinfacht
+const einfach = (t: string) =>
+	t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+const anzahl = (id: string) => fertig.filter((m) => themenVon(m).includes(id)).length;
+// Motive mit Video findet auch die Suche nach „Video“ oder „Ton“
+const mitVideo = (m: (typeof motive)[number]) => Boolean((m as { video?: string }).video);
+const mitQr = (m: (typeof motive)[number]) => ((m as { stichwoerter?: string[] }).stichwoerter ?? []).includes('QR-Code');
+const suchtext = (m: (typeof motive)[number]) =>
+	einfach([m.name, m.alt, ...((m as { stichwoerter?: string[] }).stichwoerter ?? []), mitVideo(m) ? 'Video Ton' : ''].join(' '));
+---
+
+<Layout
+	title="Unsere Motive – D wie Demokratie"
+	description="Motive für Demokratie und Grundgesetz in Schwarz-Rot-Gold: kostenlos herunterladen, selbst drucken oder fertig bedruckt im Shop bestellen."
+>
+	<!-- alte Sprungmarken der früheren Sammelseite: Motive auf ihre eigene Seite, Fragen auf /haeufige-fragen/ -->
+	<script is:inline>
+		(() => {
+			const h = location.hash;
+			const m = h.match(/^#motiv-(\d+)(?:-kommentar-(\d+)|-(kommentare))?$/);
+			if (m) location.replace(`/motive/${m[1]}/` + (m[2] ? `#kommentar-${m[2]}` : m[3] ? '#kommentare' : ''));
+			else if (['#beisteuern', '#herunterladen', '#shop'].includes(h)) location.replace('/haeufige-fragen/' + h);
+		})();
+	</script>
+	<h1>Unsere Motive</h1>
+	<p class="lead links">
+		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
+		<a href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
+		<a href="/haeufige-fragen/#beisteuern">Selbst Motive liefern</a>
+	</p>
+
+	<label class="suche">
+		<span class="sr-only">Motive durchsuchen</span>
+		<input type="search" placeholder={`${fertig.length} Motive durchsuchen …`} autocomplete="off" />
+		<button type="button" class="leeren" aria-label="Suche löschen" title="Suche löschen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+	</label>
+	<!-- Themen: ein Klick zeigt nur dieses Thema (zusammen mit der Suche); ohne JavaScript Links mit ?thema=.
+	     Rechts daneben ein Knopf für die Reihenfolge (↓ Neueste / ↑ Älteste), nur mit JavaScript -->
+	<div class="leiste">
+		<nav class="themen" aria-label="Themen">
+			<a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>
+			{themen.filter((t) => anzahl(t.id) > 0).map((t) => (
+				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
+			))}
+		</nav>
+		<button type="button" class="sortierung" data-richtung="neu" aria-label="Reihenfolge: neueste zuerst" title="Reihenfolge umkehren" hidden>↓ Neueste</button>
+	</div>
+	<p class="zaehler" aria-live="polite" hidden></p>
+
+	<ul class="raster">
+		{[...fertig].sort((a, b) => b.nr - a.nr).map((motiv) => (
+			<li data-nr={motiv.nr} data-such={suchtext(motiv)} data-themen={themenVon(motiv).join(' ')}>
+				<a href={`/motive/${motiv.nr}/`}>
+					<Image
+						src={motiv.fassungen[0].bild!}
+						alt={motiv.alt}
+						width={240}
+						widths={[240, 480]}
+						sizes="(max-width: 540px) 30vw, 180px"
+						class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'}
+						loading="lazy"
+					/>
+					<span>
+						Motiv {motiv.nr}
+						{mitVideo(motiv) && <i class="zeichen" title="Mit Video und Ton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
+						{mitQr(motiv) && <i class="zeichen" title="Mit QR-Code"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
+					</span>
+				</a>
+			</li>
+		))}
+		{entwuerfe.map((m) => (
+			<li class="bald" data-nr="0" data-such={suchtext(m)} data-themen={themenVon(m).join(' ')} id={(m as { id?: string }).id}>
+				<div>
+					<Image src={m.fassungen[0].bild!} alt={m.alt} width={240} widths={[240, 480]} sizes="(max-width: 540px) 30vw, 180px" loading="lazy" />
+					<span class="bald-marke">Kommt bald</span>
+				</div>
+			</li>
+		))}
+	</ul>
+	<p class="nichts" hidden>Kein Motiv gefunden.</p>
+</Layout>
+
+<script is:inline>
+	(() => {
+		const liste = document.querySelector('.raster');
+		const kacheln = [...liste.children];
+		const alleFertig = kacheln.filter((k) => k.dataset.nr !== '0').length;
+		const feld = document.querySelector('.suche input');
+		const zaehler = document.querySelector('.zaehler');
+		const nichts = document.querySelector('.nichts');
+		const sortierung = document.querySelector('.sortierung');
+		const einfach = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+		const merken = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+		const lesen = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+		// Thema (Knöpfe) und Suche wirken zusammen: alle Wörter müssen vorkommen; eine reine Zahl findet genau dieses Motiv
+		const themenLinks = [...document.querySelectorAll('.themen a')];
+		let thema = '';
+		const filtern = () => {
+			const q = einfach(feld.value.trim());
+			let n = 0;
+			for (const k of kacheln) {
+				const imThema = !thema || k.dataset.themen.split(' ').includes(thema);
+				const treffer = imThema && (!q || (/^\d+$/.test(q) ? k.dataset.nr === q : q.split(/\s+/).every((w) => k.dataset.such.includes(w))));
+				k.hidden = !treffer;
+				if (treffer) n++;
+			}
+			const gesamt = thema ? kacheln.filter((k) => k.dataset.nr !== '0' && k.dataset.themen.split(' ').includes(thema)).length : alleFertig;
+			zaehler.textContent = q ? `${n} von ${gesamt} Motiven` : `${gesamt} Motive`;
+			zaehler.hidden = !q && !thema;
+			const themaName = thema ? themenLinks.find((a) => a.dataset.thema === thema).textContent.trim() : '';
+			feld.placeholder = thema ? `${gesamt} Motive in „${themaName}“ durchsuchen …` : `${gesamt} Motive durchsuchen …`;
+			nichts.hidden = n > 0;
+			themenLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.thema === thema)));
+			const url = new URL(location.href);
+			if (q) url.searchParams.set('suche', feld.value.trim()); else url.searchParams.delete('suche');
+			if (thema) url.searchParams.set('thema', thema); else url.searchParams.delete('thema');
+			history.replaceState(null, '', url);
+		};
+		document.querySelector('.themen').addEventListener('click', (e) => {
+			const a = e.target.closest('a');
+			if (!a) return;
+			e.preventDefault();
+			thema = a.dataset.thema;
+			filtern();
+			if (thema && window.umami) window.umami.track('motive-thema', { thema });
+		});
+		const startThema = new URL(location.href).searchParams.get('thema');
+		if (startThema && themenLinks.some((a) => a.dataset.thema === startThema)) { thema = startThema; filtern(); }
+		// × rechts im Suchfeld, sobald etwas drinsteht: leert die Suche
+		const leeren = document.querySelector('.leeren');
+		const kreuz = () => (leeren.hidden = !feld.value);
+		leeren.addEventListener('click', () => {
+			feld.value = '';
+			kreuz();
+			filtern();
+			feld.focus();
+		});
+		let gezaehlt = false;
+		feld.addEventListener('input', () => {
+			kreuz();
+			filtern();
+			if (!gezaehlt && feld.value.trim() && window.umami) { window.umami.track('motive-suche'); gezaehlt = true; }
+		});
+		const start = new URL(location.href).searchParams.get('suche');
+		if (start) { feld.value = start; kreuz(); filtern(); }
+
+		// Reihenfolge: ein Knopf wechselt zwischen „↓ Neueste“ und „↑ Älteste“, Wahl bleibt im Browser gespeichert
+		const sortieren = (richtung) => {
+			const s = [...kacheln].sort((a, b) => (a.dataset.nr === '0') - (b.dataset.nr === '0') || (richtung === 'alt' ? a.dataset.nr - b.dataset.nr : b.dataset.nr - a.dataset.nr));
+			s.forEach((k) => liste.appendChild(k));
+			sortierung.dataset.richtung = richtung;
+			sortierung.textContent = richtung === 'alt' ? '↑ Älteste' : '↓ Neueste';
+			sortierung.setAttribute('aria-label', richtung === 'alt' ? 'Reihenfolge: älteste zuerst' : 'Reihenfolge: neueste zuerst');
+		};
+		sortierung.hidden = false;
+		sortierung.addEventListener('click', () => {
+			const richtung = sortierung.dataset.richtung === 'alt' ? 'neu' : 'alt';
+			sortieren(richtung);
+			merken('motive-sortierung', richtung);
+		});
+		if (lesen('motive-sortierung') === 'alt') sortieren('alt');
+	})();
+</script>
+
+<style>
+	.lead {
+		margin-top: -0.3em;
+	}
+
+
+
+
+	/* Entwurf („Kommt bald“): ohne Link, gelbes Etikett */
+	.raster .bald {
+		opacity: 0.85;
+	}
+
+	.raster .bald-marke {
+		display: block;
+		width: fit-content;
+		margin: 0.4em auto 0;
+		padding: 0.1em 0.6em;
+		border-radius: 999px;
+		background: var(--gold);
+		color: var(--schwarz);
+		font-size: 0.75em;
+		font-weight: bold;
+	}
+
+
+	.suche {
+		position: relative;
+		display: block;
+		margin-top: 1em;
+	}
+
+	/* eigenes × statt des Browser-Kreuzes (das gibt es nicht überall und ist winzig) */
+	.suche input::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+	}
+
+	/* großes, feines graues Kreuz ohne Kreis */
+	.leeren {
+		position: absolute;
+		right: 0.6em;
+		top: 50%;
+		transform: translateY(-50%);
+		display: grid;
+		place-items: center;
+		width: 2.4em;
+		height: 2.4em;
+		padding: 0;
+		border: none;
+		background: none;
+		color: #9a9a9a;
+		cursor: pointer;
+	}
+
+	.leeren svg {
+		width: 1.8em;
+		height: 1.8em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+	}
+
+	.leeren:hover {
+		color: var(--schwarz);
+	}
+
+	/* „display: grid“ oben würde das hidden-Attribut überstimmen: bei leerem Feld kein Kreuz */
+	.leeren[hidden] {
+		display: none;
+	}
+
+	.suche input {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.55em 3.45em 0.55em 0.9em;
+		border: 1px solid #bbb;
+		border-radius: 999px;
+		font: inherit;
+	}
+
+	/* Themen links, Reihenfolge-Knopf rechts in derselben Zeile */
+	.leiste {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6em;
+		margin: 0.7em 0 1em;
+	}
+
+	.leiste .themen {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+	}
+
+	.sortierung {
+		flex-shrink: 0;
+		padding: 0.15em 0.65em;
+		border: 1px solid #ccc;
+		border-radius: 999px;
+		background: #fff;
+		color: var(--schwarz);
+		font: inherit;
+		font-size: 0.8em;
+		line-height: 1.6;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.sortierung:hover {
+		border-color: var(--schwarz);
+	}
+
+	.sortierung[hidden] {
+		display: none;
+	}
+
+	.lead a {
+		color: inherit;
+	}
+
+	/* drei Links in einer Zeile, Trennstriche grau */
+	.links span {
+		color: #aaa;
+	}
+
+
+
+
+	/* Themen-Knöpfe: eine Zeile zum Wischen auf dem Handy, umbrechend am Computer */
+	/* Themen als kleine Knöpfe; auf dem Handy eine Zeile zum Wischen */
+	.themen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35em;
+		margin: 0.4em 0 0.8em;
+	}
+
+	.themen a {
+		padding: 0.15em 0.65em;
+		border: 1px solid #ccc;
+		border-radius: 999px;
+		color: var(--schwarz);
+		font-size: 0.8em;
+		line-height: 1.6;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.themen a:hover {
+		border-color: var(--schwarz);
+	}
+
+	.themen a[aria-current='true'] {
+		border-color: var(--schwarz);
+		background: var(--schwarz);
+		color: #fff;
+	}
+
+	@media (max-width: 539px) {
+		.themen {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			padding-bottom: 0.3em;
+			scrollbar-width: none;
+		}
+	}
+
+	.zaehler {
+		margin: 0 0 1em;
+		color: #6b6b6b;
+		font-size: 0.9em;
+	}
+
+	/* dichtes Raster: am Computer 4–5, am Handy 3 Motive pro Reihe */
+	.raster {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+		gap: 1.2em 0.9em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.raster a {
+		display: block;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.raster img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		object-fit: contain;
+		transition: transform 0.15s ease;
+	}
+
+	.raster img.schatten {
+		filter: drop-shadow(0 0.3em 0.3em rgba(0, 0, 0, 0.25));
+	}
+
+	.raster a:hover img {
+		transform: scale(1.04);
+	}
+
+	.raster span {
+		display: block;
+		margin-top: 0.4em;
+		text-align: center;
+		font-size: 0.8em;
+		color: #6b6b6b;
+	}
+
+	/* kleine Zeichen hinter der Nummer: ▶ = Video mit Ton, QR = QR-Code */
+	.zeichen {
+		display: inline-block;
+		margin-left: 0.3em;
+		vertical-align: -0.12em;
+		color: var(--rot);
+	}
+
+	.zeichen svg {
+		display: block;
+		width: 1em;
+		height: 1em;
+	}
+
+	.raster .zeichen + .zeichen {
+		margin-left: 0.2em;
+	}
+
+	.raster a:hover span {
+		color: var(--rot);
+	}
+
+	.nichts {
+		color: #6b6b6b;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+</style>

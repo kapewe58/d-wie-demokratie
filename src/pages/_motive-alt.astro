@@ -4,15 +4,13 @@
 // /#motiv-<nr>, /#herunterladen und /#shop von früher leitet die Startseite hierher weiter.
 import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Werte from '../components/Werte.astro';
-import Ziele from '../components/Ziele.astro';
 import { gestalterAktiv, gestalterVon } from '../data/gestalter';
 // „Über dieses Motiv“ (kleines i am Titel): sobald ein Gestalter eingetragen ist und gestalterAktiv (vorerst nur lokal);
 // echte Tierstimmen im Video (z. B. von xeno-canto, CC BY-NC-SA): Nennung unter den Video-Knöpfen
 type TonQuelle = { art: string; name: string; xc: string };
 const tonVon = (m: unknown): TonQuelle[] => (m as { tonQuellen?: TonQuelle[] }).tonQuellen ?? [];
 const zeigeInfo = (m: unknown) => gestalterAktiv && !!(m as { gestalter?: string }).gestalter;
-import { motive, pdfLink, shopAktiv, shopStart, stoff, kommentareAktiv, kommentarUrl, type Kommentar } from '../data/motive';
+import { motive, pdfLink, shopAktiv, stoff, kommentareAktiv, kommentarUrl, type Kommentar } from '../data/motive';
 // Anhänge zu Kommentaren (Markdown, z. B. der Prompt eines Motivs), Feld `anhang` in motive.ts
 const anhaenge = import.meta.glob<{ Content: (props: Record<string, never>) => unknown }>('../data/kommentare/*.md', { eager: true });
 const Anhang = (name: string) => anhaenge[`../data/kommentare/${name}.md`]?.Content;
@@ -60,101 +58,6 @@ const entstehungZeigen = false;
 		Ernst, frech, lustig oder einfach niedlich: Such dir dein Motiv aus. Laufend kommen neue Motive und weitere Produkte im Non-Profit-Shop dazu.
 	</p>
 
-	<div class="fragen">
-		<details id="beisteuern">
-			<summary>Kann ich selbst Motive beisteuern?</summary>
-			<p>
-				<strong>Ja!</strong> Wir wünschen uns viele Motive von kleinen und großen Künstlern. Gemalt,
-				gezeichnet, fotografiert oder am Computer entworfen, alles ist erlaubt.
-			</p>
-			<p>
-				Es muss nicht perfekt sein. Eine gute Idee oder eine Skizze genügt für den Anfang. Gemeinsam machen wir daraus
-				ein Motiv, das sich gut drucken lässt.
-			</p>
-			<p>
-				Wichtig ist nur: Dein Motiv passt zu unseren
-				<button type="button" class="aufklappen" aria-expanded="false" aria-controls="werte-ziele" hidden>Werten und Zielen</button><span class="aufklappen-text">Werten und Zielen</span>
-				und stammt von dir.
-			</p>
-			<!-- wie auf /verbuendete/: ohne JavaScript gleich offen -->
-			<div class="werte-ziele" id="werte-ziele">
-				<div class="werte-ziele-innen">
-					<p><strong>Unsere Werte</strong> sind die zentralen Werte unseres Grundgesetzes:</p>
-					<Werte />
-					<p><strong>Unsere Ziele:</strong></p>
-					<Ziele />
-				</div>
-			</div>
-			<p>
-				Wenn wir dein Motiv aufnehmen, erscheint daneben ein kleines <span class="info-zeichen" aria-hidden="true">i</span>.
-				Ein Klick darauf zeigt Infos zu dir und deinem Motiv.
-			</p>
-			<p>
-				Wie alle unsere Motive darf es dann jeder kostenlos drucken und teilen. Die Einzelheiten besprechen wir gemeinsam
-				mit dir.
-			</p>
-			<p>
-				Nimm einfach Kontakt auf: Schreib uns an
-				<a href="mailto:info@d-wie-demokratie.de?subject=Mein%20Motiv%20f%C3%BCr%20D%20wie%20Demokratie" data-umami-event="email-design" data-umami-event-seite="motive">info@d-wie-demokratie.de</a>
-				und erzähl uns von deiner Idee, gern mit einem Foto oder einer Skizze.
-			</p>
-		</details>
-
-		<details id="herunterladen">
-			<summary>Kann ich die Motive herunterladen und selbst drucken (lassen)?</summary>
-			<p>
-				Ja. Alle unsere Motive stehen dir kostenlos zur Verfügung. Druck sie selbst oder lass sie
-				von einer Druckerei oder einem Textildrucker oder Dienstleister deiner Wahl drucken.
-			</p>
-			<p>
-				Unten findest du zu jedem Motiv eine <strong>PNG-Datei</strong> (4000 Pixel, Hintergrund transparent). Sie eignet
-				sich zum Drucken zu Hause, im Copyshop, für Online-Druckereien, Textildruck und Social Media. Bei einigen Motiven
-				gibt es zusätzlich ein <strong>PDF</strong> in CMYK für Druckereien.
-			</p>
-			<p>
-				Brauchst du mehrere Stück, etwa für deinen Verein, deine Firma oder deine Nachbarschaft? Dann ist das meist der
-				günstigste Weg. Online-Druckereien, Textildrucker und Dienstleister stellen Aufkleber, Plakate, T-Shirts, Tassen und alle möglichen Dinge schon in
-				kleinen Auflagen günstig her.
-			</p>
-			<p>
-				Lade dazu die Datei herunter und gib die Produktion bei einem Anbieter deiner Wahl in Auftrag. So entscheidest
-				du auch selbst, worauf gedruckt wird: zum Beispiel auf Recyclingpapier oder auf Textilien aus Bio-Baumwolle.
-			</p>
-			<p>
-				Du planst eine kleinere oder größere Auflage? Wir helfen dir gerne dabei. Schreib uns an
-				<a href="mailto:info@d-wie-demokratie.de?subject=Auflage%20D%20wie%20Demokratie" data-umami-event="email-unterstuetzung" data-umami-event-seite="motive">info@d-wie-demokratie.de</a>.
-			</p>
-			<p>
-				Du darfst unsere Motive kostenlos drucken und verteilen. Die Nutzungsrechte dazu erhältst du. Verändern darfst du die Motive jedoch nicht.
-			</p>
-		</details>
-
-		<details id="shop">
-			<summary>Kann ich fertige Produkte mit den Motiven kaufen?</summary>
-			<p>
-				<strong>Ja.</strong> In unserem Shop bei Spreadshirt gibt es T-Shirts, Hoodies, Mützen, Taschen, Tassen, Trinkflaschen, Sticker, Magnete, Poster und
-				mehr mit unseren Motiven; die Kleidung ist fast ganz von Stanley/Stella, aus Bio-Baumwolle oder recyceltem Material. Bei jedem Motiv weiter unten führt „Motiv im Non-Profit-Shop ansehen“ direkt zu den passenden
-				Produkten.
-			</p>
-			<p>
-				Spreadshirt aus Leipzig druckt erst, wenn du bestellst, verschickt und rechnet ab und ist dein
-				Vertragspartner. Passt etwas nicht, kannst du es innerhalb von 30 Tagen zurückschicken oder umtauschen. Bei
-				Fragen zu Bestellung oder Lieferung hilft dir der Kundenservice von Spreadshirt.
-				<a href="/haeufige-fragen/#umwelt">Wie umweltfreundlich sind die Produkte?</a>
-			</p>
-			<p>
-				<strong>Wir verdienen daran nichts.</strong> Unser Shop ist als Non-Profit-Shop eingerichtet: Du zahlst nur
-				den Preis von Spreadshirt, ohne Aufschlag für uns.
-			</p>
-			<p>
-				Unabhängig davon kannst du alle Motive jederzeit <a href="#herunterladen">kostenlos herunterladen</a> und
-				selbst drucken oder drucken lassen.
-			</p>
-			<p>
-				<a class="knopf-schwarz" href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="frage">Zum Shop</a>
-			</p>
-		</details>
-	</div>
 
 	{/* Reihenfolge: Standard „Neueste zuerst“ (per JavaScript umsortiert, Wahl im Browser gemerkt);
 	    ohne JavaScript stehen die Motive von 1 aufwärts. Entwürfe („Kommt bald“) bleiben immer unten. */}
@@ -504,13 +407,8 @@ const entstehungZeigen = false;
 		}
 	}
 
-	// Links wie /motive/#herunterladen oder /motive/#shop klappen die passende Frage gleich auf.
-	function aufklappen() {
-		const ziel = location.hash && document.querySelector(location.hash);
-		if (ziel instanceof HTMLDetailsElement) ziel.open = true;
-	}
-	addEventListener('hashchange', aufklappen);
-	aufklappen();
+	// Die Fragen zum Beisteuern, Herunterladen und zum Shop stehen seit 2026-12-02 auf /haeufige-fragen/; alte Links dorthin
+	if (['#beisteuern', '#herunterladen', '#shop'].includes(location.hash)) location.replace('/haeufige-fragen/' + location.hash);
 
 	// „Werten und Zielen“ in der Frage zum Beisteuern: klappt auf wie auf /verbuendete/
 	{

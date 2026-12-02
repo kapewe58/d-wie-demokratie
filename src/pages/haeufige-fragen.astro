@@ -2,23 +2,39 @@
 import { Image } from 'astro:assets';
 import portrait from '../assets/klaus-p-wolf.jpg';
 import Layout from '../layouts/Layout.astro';
+import Werte from '../components/Werte.astro';
+import Ziele from '../components/Ziele.astro';
+import { shopStart } from '../data/motive';
+// Filter-Knöpfe wie in der Galerie: jede Frage hat data-kategorie; /haeufige-fragen/?kategorie=shop zeigt nur diese
+const kategorien = [
+	{ id: '', name: 'Alle Fragen' },
+	{ id: 'allgemein', name: 'Allgemeine Fragen' },
+	{ id: 'motive', name: 'Fragen zu Motiven' },
+	{ id: 'shop', name: 'Fragen zum Shop' },
+];
 ---
 
 <Layout
 	title="Häufige Fragen – D wie Demokratie"
-	description="Häufige Fragen zu d-wie-demokratie.de: wer hinter der Initiative steckt und warum es unsere Motive gibt."
+	description="Häufige Fragen zu d-wie-demokratie.de: wer hinter der Initiative steckt, warum es unsere Motive gibt, wie du sie herunterlädst oder im Non-Profit-Shop bestellst."
 >
 	<h1>Wir geben Antworten</h1>
 
+	<nav class="kategorien" aria-label="Fragen filtern">
+		{kategorien.map((k) => (
+			<a href={k.id ? `/haeufige-fragen/?kategorie=${k.id}` : '/haeufige-fragen/'} data-kategorie={k.id} aria-current={k.id === '' ? 'true' : 'false'}>{k.name}</a>
+		))}
+	</nav>
+
 	<div class="fragen">
-		<details id="warum" open>
+		<details data-kategorie="allgemein" id="warum" open>
 			<summary><h2>Was ist d-wie-demokratie.de?</h2></summary>
 
 		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen. Wir beabsichtigen, regelmäßig neue Motive mit unseren Nationalfarben online zu stellen und in den sozialen Medien vorzustellen.
 		</p>
 		</details>
 
-		<details id="farben">
+		<details data-kategorie="allgemein" id="farben">
 			<summary><h2>Sind Schwarz-Rot-Gold nicht die Farben der Rechtsextremen?</h2></summary>
 
 		<p>
@@ -69,7 +85,7 @@ import Layout from '../layouts/Layout.astro';
 		</p>
 		</details>
 
-		<details id="wichtig">
+		<details data-kategorie="allgemein" id="wichtig">
 			<summary><h2>Warum ist es so wichtig, dass sich viele Menschen sichtbar zu unserer Demokratie bekennen?</h2></summary>
 
 		<ul>
@@ -79,7 +95,7 @@ import Layout from '../layouts/Layout.astro';
 		</ul>
 		</details>
 
-		<details id="humor">
+		<details data-kategorie="motive" id="humor">
 			<summary><h2>Fehlt es manchen Motiven wie „Drei Entchen für die Demokratie“ nicht am nötigen Ernst?</h2></summary>
 
 			<p>
@@ -97,7 +113,75 @@ import Layout from '../layouts/Layout.astro';
 			</p>
 		</details>
 
-		<details id="seit-wann">
+		<details data-kategorie="motive" id="beisteuern">
+			<summary><h2>Kann ich selbst Motive beisteuern?</h2></summary>
+			<p>
+				<strong>Ja!</strong> Wir wünschen uns viele Motive von kleinen und großen Künstlern. Gemalt,
+				gezeichnet, fotografiert oder am Computer entworfen, alles ist erlaubt.
+			</p>
+			<p>
+				Es muss nicht perfekt sein. Eine gute Idee oder eine Skizze genügt für den Anfang. Gemeinsam machen wir daraus
+				ein Motiv, das sich gut drucken lässt.
+			</p>
+			<p>
+				Wichtig ist nur: Dein Motiv passt zu unseren
+				<button type="button" class="aufklappen" aria-expanded="false" aria-controls="werte-ziele" hidden>Werten und Zielen</button><span class="aufklappen-text">Werten und Zielen</span>
+				und stammt von dir.
+			</p>
+			<!-- wie auf /verbuendete/: ohne JavaScript gleich offen -->
+			<div class="werte-ziele" id="werte-ziele">
+				<div class="werte-ziele-innen">
+					<p><strong>Unsere Werte</strong> sind die zentralen Werte unseres Grundgesetzes:</p>
+					<Werte />
+					<p><strong>Unsere Ziele:</strong></p>
+					<Ziele />
+				</div>
+			</div>
+			<p>
+				Wenn wir dein Motiv aufnehmen, erscheint daneben ein kleines <span class="info-zeichen" aria-hidden="true">i</span>.
+				Ein Klick darauf zeigt Infos zu dir und deinem Motiv.
+			</p>
+			<p>
+				Wie alle unsere Motive darf es dann jeder kostenlos drucken und teilen. Die Einzelheiten besprechen wir gemeinsam
+				mit dir.
+			</p>
+			<p>
+				Nimm einfach Kontakt auf: Schreib uns an
+				<a href="mailto:info@d-wie-demokratie.de?subject=Mein%20Motiv%20f%C3%BCr%20D%20wie%20Demokratie" data-umami-event="email-design" data-umami-event-seite="fragen">info@d-wie-demokratie.de</a>
+				und erzähl uns von deiner Idee, gern mit einem Foto oder einer Skizze.
+			</p>
+		</details>
+
+		<details data-kategorie="motive" id="herunterladen">
+			<summary><h2>Kann ich die Motive herunterladen und selbst drucken (lassen)?</h2></summary>
+			<p>
+				Ja. Alle unsere Motive stehen dir kostenlos zur Verfügung. Druck sie selbst oder lass sie
+				von einer Druckerei oder einem Textildrucker oder Dienstleister deiner Wahl drucken.
+			</p>
+			<p>
+				Auf der Seite <a href="/motive/">Motive</a> findest du zu jedem Motiv eine <strong>PNG-Datei</strong> (4000 Pixel, Hintergrund transparent). Sie eignet
+				sich zum Drucken zu Hause, im Copyshop, für Online-Druckereien, Textildruck und Social Media. Bei einigen Motiven
+				gibt es zusätzlich ein <strong>PDF</strong> in CMYK für Druckereien.
+			</p>
+			<p>
+				Brauchst du mehrere Stück, etwa für deinen Verein, deine Firma oder deine Nachbarschaft? Dann ist das meist der
+				günstigste Weg. Online-Druckereien, Textildrucker und Dienstleister stellen Aufkleber, Plakate, T-Shirts, Tassen und alle möglichen Dinge schon in
+				kleinen Auflagen günstig her.
+			</p>
+			<p>
+				Lade dazu die Datei herunter und gib die Produktion bei einem Anbieter deiner Wahl in Auftrag. So entscheidest
+				du auch selbst, worauf gedruckt wird: zum Beispiel auf Recyclingpapier oder auf Textilien aus Bio-Baumwolle.
+			</p>
+			<p>
+				Du planst eine kleinere oder größere Auflage? Wir helfen dir gerne dabei. Schreib uns an
+				<a href="mailto:info@d-wie-demokratie.de?subject=Auflage%20D%20wie%20Demokratie" data-umami-event="email-unterstuetzung" data-umami-event-seite="fragen">info@d-wie-demokratie.de</a>.
+			</p>
+			<p>
+				Du darfst unsere Motive kostenlos drucken und verteilen. Die Nutzungsrechte dazu erhältst du. Verändern darfst du die Motive jedoch nicht.
+			</p>
+		</details>
+
+		<details data-kategorie="allgemein" id="seit-wann">
 			<summary><h2>Seit wann gibt es d-wie-demokratie.de?</h2></summary>
 
 		<p>
@@ -106,7 +190,7 @@ import Layout from '../layouts/Layout.astro';
 		</p>
 		</details>
 
-		<details id="wer">
+		<details data-kategorie="allgemein" id="wer">
 			<summary><h2>Wer steckt hinter d-wie-demokratie.de?</h2></summary>
 
 		<p>
@@ -182,7 +266,7 @@ import Layout from '../layouts/Layout.astro';
 		</script>
 		</details>
 
-		<details id="kommerziell">
+		<details data-kategorie="allgemein" id="kommerziell">
 			<summary><h2>Hat d-wie-demokratie.de ein kommerzielles Ziel?</h2></summary>
 
 		<p>
@@ -191,17 +275,43 @@ import Layout from '../layouts/Layout.astro';
 		</p>
 
 		<p>
-			Wir nehmen keine Spenden an, und auch am <a href="/motive/#shop">Shop</a> verdienen wir nichts: Er ist als Non-Profit-Shop
+			Wir nehmen keine Spenden an, und auch am <a href="#shop">Shop</a> verdienen wir nichts: Er ist als Non-Profit-Shop
 			eingerichtet, du zahlst nur den Preis von Spreadshirt, ohne Aufschlag für uns.
 		</p>
 		</details>
 
-		<details id="umwelt">
+		<details data-kategorie="shop" id="shop">
+			<summary><h2>Kann ich fertige Produkte mit den Motiven kaufen?</h2></summary>
+			<p>
+				<strong>Ja.</strong> In unserem Shop bei Spreadshirt gibt es T-Shirts, Hoodies, Mützen, Taschen, Tassen, Trinkflaschen, Sticker, Magnete, Poster und
+				mehr mit unseren Motiven; die Kleidung ist fast ganz von Stanley/Stella, aus Bio-Baumwolle oder recyceltem Material. Bei jedem Motiv auf der Seite <a href="/motive/">Motive</a> führt „Motiv im Non-Profit-Shop ansehen“ direkt zu den passenden
+				Produkten.
+			</p>
+			<p>
+				Spreadshirt aus Leipzig druckt erst, wenn du bestellst, verschickt und rechnet ab und ist dein
+				Vertragspartner. Passt etwas nicht, kannst du es innerhalb von 30 Tagen zurückschicken oder umtauschen. Bei
+				Fragen zu Bestellung oder Lieferung hilft dir der Kundenservice von Spreadshirt.
+				<a href="#umwelt">Wie umweltfreundlich sind die Produkte?</a>
+			</p>
+			<p>
+				<strong>Wir verdienen daran nichts.</strong> Unser Shop ist als Non-Profit-Shop eingerichtet: Du zahlst nur
+				den Preis von Spreadshirt, ohne Aufschlag für uns.
+			</p>
+			<p>
+				Unabhängig davon kannst du alle Motive jederzeit <a href="#herunterladen">kostenlos herunterladen</a> und
+				selbst drucken oder drucken lassen.
+			</p>
+			<p>
+				<a class="knopf-schwarz" href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="frage">Zum Shop</a>
+			</p>
+		</details>
+
+		<details data-kategorie="shop" id="umwelt">
 			<summary><h2>Wie umweltfreundlich sind die Produkte in unserem Shop?</h2></summary>
 
 		<p>
 			Am umweltfreundlichsten ist, was nicht hergestellt wird. Aber natürlich möchten wir, dass unsere Motive
-			möglichst viele Menschen erreichen. Deshalb gibt es einen <a href="/motive/#shop">Shop</a>, in dem du Produkte mit
+			möglichst viele Menschen erreichen. Deshalb gibt es einen <a href="#shop">Shop</a>, in dem du Produkte mit
 			unseren Motiven bestellen kannst. Wir haben uns für Spreadshirt aus Leipzig entschieden, weil das Unternehmen
 			Non-Profit-Shops ermöglicht und nach eigenen Angaben umweltfreundlich produziert.
 		</p>
@@ -234,10 +344,60 @@ import Layout from '../layouts/Layout.astro';
 				ziel.scrollIntoView();
 			}
 		}
-		addEventListener('hashchange', aufklappen);
+		addEventListener('hashchange', () => { zeigeKategorie(''); aufklappen(); });
 		// Safari holt Seiten beim Zurückgehen aus dem Speicher, ohne das Skript neu auszuführen
 		addEventListener('pageshow', aufklappen);
+
+		// Filter-Knöpfe: nur Fragen der gewählten Art zeigen; ein Link auf eine bestimmte Frage zeigt immer alle
+		const knoepfe = [...document.querySelectorAll<HTMLAnchorElement>('.kategorien a')];
+		const fragen = [...document.querySelectorAll<HTMLDetailsElement>('.fragen > details')];
+		function zeigeKategorie(kat: string) {
+			fragen.forEach((d) => (d.hidden = !!kat && d.dataset.kategorie !== kat));
+			knoepfe.forEach((k) => k.setAttribute('aria-current', String(k.dataset.kategorie === kat)));
+			const url = new URL(location.href);
+			if (kat) url.searchParams.set('kategorie', kat);
+			else url.searchParams.delete('kategorie');
+			history.replaceState(null, '', url);
+		}
+		document.querySelector('.kategorien')?.addEventListener('click', (e) => {
+			const k = (e.target as Element).closest('a');
+			if (!k) return;
+			e.preventDefault();
+			zeigeKategorie(k.dataset.kategorie ?? '');
+			if (k.dataset.kategorie) window.umami?.track('fragen-kategorie', { kategorie: k.dataset.kategorie });
+		});
+		const start = new URL(location.href).searchParams.get('kategorie');
+		if (start && !location.hash && knoepfe.some((k) => k.dataset.kategorie === start)) zeigeKategorie(start);
 		aufklappen();
+
+		// „Werten und Zielen“ in der Frage zum Beisteuern: klappt auf wie auf /verbuendete/
+		{
+			const knopf = document.querySelector<HTMLButtonElement>('.aufklappen');
+			const bereich = document.getElementById('werte-ziele');
+			const innen = bereich?.firstElementChild as HTMLElement | null;
+			if (knopf && bereich && innen) {
+				knopf.hidden = false;
+				document.querySelector('.aufklappen-text')?.remove();
+				bereich.classList.add('zu');
+				innen.setAttribute('hidden', 'until-found');
+				const oeffnen = () => {
+					knopf.setAttribute('aria-expanded', 'true');
+					innen.hidden = false;
+					bereich.offsetHeight;
+					bereich.classList.remove('zu');
+				};
+				knopf.addEventListener('click', () => {
+					if (knopf.getAttribute('aria-expanded') === 'true') {
+						knopf.setAttribute('aria-expanded', 'false');
+						bereich.classList.add('zu');
+						setTimeout(() => {
+							if (bereich.classList.contains('zu')) innen.setAttribute('hidden', 'until-found');
+						}, 300);
+					} else oeffnen();
+				});
+				innen.addEventListener('beforematch', oeffnen);
+			}
+		}
 	</script>
 
 	
@@ -347,6 +507,11 @@ import Layout from '../layouts/Layout.astro';
 		margin-top: 0;
 	}
 
+	/* „display: flow-root“ oben würde das hidden-Attribut der Filter überstimmen */
+	details[hidden] {
+		display: none;
+	}
+
 	details[open] {
 		padding-bottom: 0.2em;
 	}
@@ -404,5 +569,130 @@ import Layout from '../layouts/Layout.astro';
 	/* Hinweis auf eine andere Seite, kleiner, damit der Schlusssatz darüber der Höhepunkt bleibt */
 	.lesetipp {
 		font-size: 1rem;
+	}
+	/* Filter-Knöpfe wie die Themen in der Galerie */
+	.kategorien {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35em;
+		margin: 0.4em 0 1.2em;
+	}
+
+	.kategorien a {
+		padding: 0.15em 0.65em;
+		border: 1px solid #ccc;
+		border-radius: 999px;
+		color: var(--schwarz);
+		font-size: 0.8em;
+		line-height: 1.6;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.kategorien a:hover {
+		border-color: var(--schwarz);
+	}
+
+	.kategorien a[aria-current='true'] {
+		border-color: var(--schwarz);
+		background: var(--schwarz);
+		color: #fff;
+	}
+
+	@media (max-width: 539px) {
+		.kategorien {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			padding-bottom: 0.3em;
+			scrollbar-width: none;
+		}
+	}
+
+	/* aus /motive/ übernommen (Fragen zum Beisteuern und zum Shop) */
+	.knopf-schwarz {
+		display: inline-block;
+		padding: 0.6em 1.2em;
+		border: 1px solid rgba(0, 0, 0, 0.4);
+		background: var(--gold);
+		color: var(--schwarz);
+		font-weight: bold;
+		text-decoration: none;
+		border-radius: 4px;
+	}
+
+	.knopf-schwarz:hover {
+		background: var(--schwarz);
+		color: var(--gold);
+	}
+
+	.info-zeichen {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25em;
+		height: 1.25em;
+		border: 1.5px solid currentColor;
+		border-radius: 50%;
+		color: var(--grau);
+		font: italic bold 0.8em Georgia, serif;
+		vertical-align: 0.1em;
+	}
+
+	.aufklappen {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.aufklappen[hidden] {
+		display: none;
+	}
+
+	.aufklappen::after {
+		content: '▾';
+		display: inline-block;
+		margin-left: 0.25em;
+		font-size: 0.8em;
+		transition: transform 0.3s;
+	}
+
+	.aufklappen[aria-expanded='true']::after {
+		transform: rotate(180deg);
+	}
+
+	@media (hover: hover) {
+		.aufklappen:hover {
+			color: var(--rot);
+		}
+	}
+
+	.werte-ziele {
+		display: grid;
+		grid-template-rows: 1fr;
+		transition: grid-template-rows 0.3s ease;
+	}
+
+	.werte-ziele.zu {
+		grid-template-rows: 0fr;
+	}
+
+	.werte-ziele-innen {
+		min-height: 0;
+		overflow: hidden;
+		margin-left: -1em;
+		padding-left: 1em;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.werte-ziele,
+		.aufklappen::after {
+			transition: none;
+		}
 	}
 </style>

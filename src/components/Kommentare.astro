@@ -1,0 +1,521 @@
+---
+// Kommentare von Verbündeten zu einem Motiv, auf seiner Seite /motive/<nr>/ (seit 2026-12-02, vorher auf der
+// Sammelseite /motive/). Liste mit eigenem Link je Kommentar (/motive/<nr>/#kommentar-<n>, n = Reihenfolge in
+// `kommentare`, daher neue Kommentare immer HINTEN anhängen), lange Kommentare gekürzt, darunter das Formular, das an das
+// Intranet schickt (Lead Capture „Kommentare zu Motiven“). Alte Links /motive/#motiv-<nr>-kommentar-<n> leitet /motive/ hierher.
+import { kommentarUrl, type Kommentar } from '../data/motive';
+
+interface Props {
+	nr: number;
+	name: string;
+	kommentare: (Kommentar & { beispiel?: boolean })[];
+}
+const { nr, name, kommentare } = Astro.props;
+// Anhänge zu Kommentaren (Markdown, z. B. der Prompt eines Motivs), Feld `anhang` in motive.ts
+const anhaenge = import.meta.glob<{ Content: (props: Record<string, never>) => unknown }>('../data/kommentare/*.md', { eager: true });
+const Anhang = (datei: string) => anhaenge[`../data/kommentare/${datei}.md`]?.Content;
+const motivText = `${nr} – ${name}`;
+---
+
+<section class="kommentare" id="kommentare" aria-label={`Kommentare zu Motiv ${nr}`}>
+	<h2>Kommentare{kommentare.length > 0 && ` (${kommentare.length})`}</h2>
+	{kommentare.length > 0 && (
+		<ul class="kommentar-liste">
+			{kommentare.map((k, i) => { const Inhalt = k.anhang ? Anhang(k.anhang) : undefined; return (
+				<li id={`kommentar-${i + 1}`}>
+					{/* 🔗 rechtsbündig am Ende der letzten Zeile: kopiert den Link (Handy: Teilen-Menü);
+					    am Computer zeigt es beim Darüberfahren „Link zu diesem Kommentar kopieren“.
+					    Kommentare über 10 Zeilen kürzt das Skript unten („Mehr anzeigen“, 🔗 daneben). */}
+					<blockquote id={`kommentar-${i + 1}-text`}>
+						„{k.text}{!Inhalt && '“'}{Inhalt && <div class="anhang"><Inhalt /></div>}<button
+							type="button"
+							class="kommentar-link"
+							data-motiv={motivText}
+							aria-label="Link zu diesem Kommentar kopieren"
+							hidden
+						><span class="kopiert" role="status"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1" /></svg></button>
+					</blockquote>
+					<p class="wer">
+						<a href="/verbuendete/">{k.name}</a>{k.zusatz && <>, {k.zusatz}</>}
+						{k.beispiel && <span class="entwurf">Beispiel, nur lokal</span>}
+					</p>
+				</li>
+			); })}
+		</ul>
+	)}
+	<div class="kommentar-schreiben">
+		<p class="kommentar-hinweis">
+			<strong>Verbündete können kommentieren.</strong>
+			<a href="/verbuendete/#eintragen">Verbünden</a>.
+		</p>
+		<form class="kommentar-formular" data-motiv={motivText} data-ziel={kommentarUrl} novalidate hidden>
+			<label>
+				Mein Kommentar
+				<textarea name="kommentar" rows="3" maxlength="500" required></textarea>
+			</label>
+			<label>
+				Meine E-Mail-Adresse, mit der ich mich verbündet habe
+				<input type="email" name="email" autocomplete="email" required />
+			</label>
+			{/* Falle für Spam-Programme, für Menschen unsichtbar */}
+			<label class="falle" aria-hidden="true">
+				Website <input type="text" name="webseite2" tabindex="-1" autocomplete="off" />
+			</label>
+			<label class="haken">
+				<input type="checkbox" name="einwilligung" required />
+				<span>Mein Kommentar darf mit meinem Namen und meiner Tätigkeit bei diesem Motiv erscheinen. Mehr in der <a href="/datenschutz/#kommentare">Datenschutzerklärung</a>.</span>
+			</label>
+			<p class="fehler" role="alert" hidden></p>
+			<button type="submit" class="kommentar-absenden">Kommentar senden</button>
+		</form>
+		<p class="kommentar-danke" role="status" hidden>
+			<strong>Danke!</strong> Wir melden uns per E-Mail.
+		</p>
+	</div>
+</section>
+
+<script>
+	// Formular nur mit JavaScript (es schickt per fetch)
+	document.querySelectorAll<HTMLFormElement>('.kommentar-formular').forEach((f) => (f.hidden = false));
+
+	// Lange Kommentare (mehr als 10 Zeilen): nur 10 Zeilen, rechts darunter „Mehr anzeigen“ (🔗 daneben).
+	// Jeder Klick zeigt 30 Zeilen mehr („Noch mehr anzeigen“), „Weniger anzeigen“ klappt immer ganz auf 10 Zeilen zurück.
+	// Gemessen wird im Browser, sobald der Kommentarbereich sichtbar ist und wenn sich die Breite ändert
+	// (Handy kürzt früher als Computer). Ohne JavaScript ist alles ganz zu sehen.
+	const ANFANG = 10;
+	const SCHRITT = 30;
+	const zeigeZeilen = (text: HTMLElement, zeilen: number) => {
+		const zeile = text.nextElementSibling as HTMLElement;
+		const mehr = zeile.querySelector<HTMLButtonElement>('.kommentar-mehr')!;
+		const weniger = zeile.querySelector<HTMLButtonElement>('.kommentar-weniger')!;
+		text.dataset.zeilen = String(zeilen);
+		text.style.setProperty('--zeilen', String(zeilen));
+		text.classList.add('zu');
+		const ende = text.scrollHeight <= text.clientHeight + 2;
+		text.classList.toggle('zu', !ende);
+		mehr.hidden = ende;
+		mehr.textContent = zeilen > ANFANG ? 'Noch mehr anzeigen' : 'Mehr anzeigen';
+		weniger.hidden = zeilen === ANFANG;
+		mehr.setAttribute('aria-expanded', String(ende));
+		return ende;
+	};
+	const pruefeKommentar = (text: HTMLElement) => {
+		let zeile = text.nextElementSibling as HTMLElement | null;
+		if (!zeile?.classList.contains('mehr-zeile')) {
+			zeile = document.createElement('p');
+			zeile.className = 'mehr-zeile';
+			zeile.hidden = true;
+			const knopf = (klasse: string, beschriftung: string) => {
+				const b = document.createElement('button');
+				b.type = 'button';
+				b.className = klasse;
+				b.textContent = beschriftung;
+				b.setAttribute('aria-controls', text.id);
+				zeile!.append(b);
+				return b;
+			};
+			knopf('kommentar-mehr', 'Mehr anzeigen').addEventListener('click', () =>
+				zeigeZeilen(text, Number(text.dataset.zeilen || ANFANG) + SCHRITT),
+			);
+			knopf('kommentar-weniger', 'Weniger anzeigen').addEventListener('click', () => {
+				zeigeZeilen(text, ANFANG);
+				// nicht irgendwo mitten im langen Text stehen bleiben
+				if (text.getBoundingClientRect().top < 0) text.closest('li')?.scrollIntoView({ block: 'start' });
+			});
+			text.after(zeile);
+		}
+		const link = text.closest('li')!.querySelector('.kommentar-link');
+		// schon weiter aufgeklappt: nur prüfen, ob das Ende jetzt erreicht ist
+		if (Number(text.dataset.zeilen) > ANFANG) {
+			zeigeZeilen(text, Number(text.dataset.zeilen));
+			return;
+		}
+		const lang = !zeigeZeilen(text, ANFANG);
+		zeile.hidden = !lang;
+		if (!lang) text.classList.remove('zu');
+		if (link) (lang ? zeile : text).append(link);
+	};
+	const breiten = new WeakMap<Element, number>();
+	const beobachter = new ResizeObserver((eintraege) => {
+		for (const e of eintraege) {
+			const breite = Math.round(e.contentRect.width);
+			if (!breite || breiten.get(e.target) === breite) continue;
+			breiten.set(e.target, breite);
+			e.target.querySelectorAll<HTMLElement>('.kommentar-liste blockquote').forEach(pruefeKommentar);
+		}
+	});
+	document.querySelectorAll('.kommentare').forEach((bereich) => beobachter.observe(bereich));
+
+	// Link zu einem Kommentar (/motive/5/#kommentar-1): hinscrollen, kurz hervorheben
+	function zumKommentar() {
+		if (!/^#kommentar-\d+$/.test(location.hash)) return;
+		const kommentar = document.getElementById(location.hash.slice(1));
+		if (!kommentar) return;
+		kommentar.scrollIntoView({ block: 'start' });
+		kommentar.classList.remove('hervor');
+		kommentar.offsetHeight;
+		kommentar.classList.add('hervor');
+	}
+	addEventListener('hashchange', zumKommentar);
+	zumKommentar();
+
+	// 🔗 am Kommentar: auf dem Handy Teilen-Menü, sonst Link in die Zwischenablage und kurz „Link kopiert“
+	for (const knopf of document.querySelectorAll<HTMLButtonElement>('.kommentar-link')) {
+		knopf.hidden = false;
+		const meldung = knopf.querySelector<HTMLElement>('.kopiert')!;
+		knopf.addEventListener('click', async () => {
+			const url = `${location.origin}${location.pathname}#${knopf.closest('li')!.id}`;
+			window.umami?.track('kommentar-link', { motiv: knopf.dataset.motiv });
+			if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+				try {
+					await navigator.share({ title: 'Kommentar auf D wie Demokratie', url });
+				} catch {
+					// abgebrochen – nichts zu tun
+				}
+				return;
+			}
+			try {
+				await navigator.clipboard.writeText(url);
+				meldung.textContent = 'Link kopiert';
+				setTimeout(() => (meldung.textContent = ''), 2500);
+			} catch {
+				prompt('Link zu diesem Kommentar:', url);
+			}
+		});
+	}
+
+	// Kommentar senden: an das Intranet; was angezeigt wird, ist immer dasselbe, damit niemand herausfinden kann,
+	// welche Adresse zu einem Verbündeten gehört (Klaus prüft und antwortet per E-Mail)
+	const geladen = Date.now();
+	for (const formular of document.querySelectorAll<HTMLFormElement>('.kommentar-formular')) {
+		const fehler = formular.querySelector<HTMLElement>('.fehler')!;
+		const knopf = formular.querySelector<HTMLButtonElement>('.kommentar-absenden')!;
+		const fertig = () => {
+			formular.hidden = true;
+			formular.closest('.kommentar-schreiben')?.querySelector<HTMLElement>('.kommentar-hinweis')?.setAttribute('hidden', '');
+			formular.closest('.kommentar-schreiben')!.querySelector<HTMLElement>('.kommentar-danke')!.hidden = false;
+		};
+		formular.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			fehler.hidden = true;
+			if (!formular.checkValidity()) {
+				formular.reportValidity();
+				return;
+			}
+			const d = new FormData(formular);
+			const wert = (n: string) => String(d.get(n) ?? '').trim();
+			// Spam-Programme füllen die Falle aus oder schicken in Sekunden ab: so tun, als hätte es geklappt
+			if (wert('webseite2') || Date.now() - geladen < 4000) {
+				fertig();
+				return;
+			}
+			knopf.disabled = true;
+			knopf.textContent = 'Wird gesendet …';
+			try {
+				if (!formular.dataset.ziel) throw new Error('kein Ziel');
+				const antwort = await fetch(formular.dataset.ziel, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ cArt: 'Kommentar', emailAddress: wert('email'), cMotiv: formular.dataset.motiv, cKommentar: wert('kommentar') }),
+				});
+				if (!antwort.ok) throw new Error(String(antwort.status));
+				window.umami?.track('kommentar-senden', { motiv: formular.dataset.motiv });
+				fertig();
+			} catch {
+				fehler.textContent = 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib uns an info@d-wie-demokratie.de.';
+				fehler.hidden = false;
+			} finally {
+				knopf.disabled = false;
+				knopf.textContent = 'Kommentar senden';
+			}
+		});
+	}
+
+</script>
+
+<style>
+	.kommentare {
+		margin-top: 1.6em;
+		padding: 0.8em 1em;
+		border-left: 3px solid var(--gold);
+		background: #fff8d6;
+		font-size: 0.95rem;
+	}
+
+	.kommentare[hidden] {
+		display: none;
+	}
+
+	.kommentar-liste {
+		margin: 0 0 1.8em;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Sprung per Link: Kommentar im oberen Drittel, nicht unter der festen Kopfzeile */
+	.kommentar-liste li {
+		scroll-margin-top: 30vh;
+	}
+
+	.kommentar-liste li + li {
+		margin-top: 0.8em;
+	}
+
+	.kommentar-liste blockquote {
+		margin: 0;
+	}
+
+	.kommentar-liste .wer {
+		margin: 0.2em 0 0;
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	.kommentar-liste .wer .entwurf {
+		margin-left: 0.5em;
+	}
+
+	/* 🔗 klein und grau, rechtsbündig in der letzten Zeile des Kommentars */
+	.kommentar-link {
+		position: relative;
+		float: right;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		margin-left: 0.5em;
+		padding: 0.1em 0.2em;
+		border: 0;
+		background: none;
+		color: var(--grau);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.kommentar-link[hidden] {
+		display: none;
+	}
+
+	.kommentar-link:hover {
+		color: var(--schwarz);
+	}
+
+	.kommentar-link svg {
+		width: 1.05em;
+		height: 1.05em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.kommentar-link .kopiert {
+		font-size: 0.85rem;
+	}
+
+	.kommentar-link .kopiert:empty {
+		display: none;
+	}
+
+	/* nur am Computer: beim Darüberfahren sofort „Link zu diesem Kommentar kopieren“ */
+	@media (hover: hover) {
+		.kommentar-link:hover::after {
+			content: 'Link zu diesem Kommentar kopieren';
+			position: absolute;
+			right: 0;
+			bottom: calc(100% + 4px);
+			padding: 0.25em 0.5em;
+			border-radius: 4px;
+			background: var(--schwarz);
+			color: #fff;
+			font-size: 0.8rem;
+			white-space: nowrap;
+			pointer-events: none;
+		}
+
+		/* nach dem Klicken steht schon „Link kopiert“ daneben */
+		.kommentar-link:has(.kopiert:not(:empty))::after {
+			display: none;
+		}
+	}
+
+	/* nach dem rechts schwebenden 🔗 wieder unter dem ganzen Kommentar weiter */
+	.kommentar-liste blockquote::after {
+		content: '';
+		display: block;
+		clear: both;
+	}
+
+	/* Langer Kommentar, gekürzt: --zeilen Zeilen (10, dann je 30 mehr), die letzten anderthalb Zeilen weich ausgeblendet */
+	.kommentar-liste blockquote:global(.zu) {
+		max-height: calc(var(--zeilen, 10) * 1lh);
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5lh), transparent);
+		mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5lh), transparent);
+	}
+
+	/* rechts unter dem gekürzten Kommentar: „Mehr anzeigen“ und daneben das 🔗 */
+	.kommentar-liste :global(.mehr-zeile) {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 0.6em;
+		margin: 0.2em 0 0;
+	}
+
+	.kommentar-liste :global(.mehr-zeile[hidden]) {
+		display: none;
+	}
+
+	.kommentar-liste :global(.mehr-zeile) .kommentar-link {
+		float: none;
+		margin-left: 0;
+	}
+
+	.kommentar-liste :global(:is(.kommentar-mehr, .kommentar-weniger)) {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.kommentar-liste :global(.kommentar-mehr)::after {
+		content: ' ▾';
+	}
+
+	.kommentar-liste :global(.kommentar-weniger)::after {
+		content: ' ▴';
+	}
+
+	.kommentar-liste :global(:is(.kommentar-mehr, .kommentar-weniger)[hidden]) {
+		display: none;
+	}
+
+	.kommentar-liste :global(:is(.kommentar-mehr, .kommentar-weniger):hover) {
+		text-decoration: underline;
+	}
+
+	/* Anhang (z. B. Prompt): abgesetzt unter dem Kommentar, Überschriften klein */
+	.kommentar-liste .anhang {
+		margin-top: 0.6em;
+		padding-left: 0.8em;
+		font-size: 0.9rem;
+	}
+
+	.kommentar-liste .anhang :is(h4, h5, h6) {
+		margin: 1em 0 0.3em;
+		font-size: 1em;
+	}
+
+	.kommentar-liste .anhang h4 {
+		margin-top: 0;
+	}
+
+	.kommentar-liste .anhang :is(p, ul, ol) {
+		margin: 0.4em 0;
+	}
+
+	.kommentar-liste .anhang :is(ul, ol) {
+		padding-left: 1.3em;
+	}
+
+	/* Kommentar, zu dem ein Link geführt hat: kurz gelb hinterlegt */
+	.kommentar-liste li.hervor {
+		animation: hervor 2.5s ease-out;
+		border-radius: 4px;
+	}
+
+	@keyframes hervor {
+		0%,
+		40% {
+			background: #ffe27a;
+			box-shadow: 0 0 0 0.4em #ffe27a;
+		}
+		100% {
+			background: transparent;
+			box-shadow: 0 0 0 0.4em transparent;
+		}
+	}
+
+	.kommentar-hinweis {
+		margin: 0 0 0.8em;
+	}
+
+	.kommentar-formular label {
+		display: block;
+		margin-bottom: 0.7em;
+	}
+
+	.kommentar-formular textarea,
+	.kommentar-formular input[type='email'] {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		margin-top: 0.25em;
+		padding: 0.45em 0.6em;
+		border: 1px solid #c4c4c4;
+		border-radius: 6px;
+		font: inherit;
+		background: #ffffff;
+	}
+
+	.kommentar-formular textarea {
+		field-sizing: content;
+		min-height: 4.5em;
+		resize: vertical;
+	}
+
+	.kommentar-formular .haken {
+		display: flex;
+		gap: 0.5em;
+		align-items: flex-start;
+		font-size: 0.9rem;
+	}
+
+	.kommentar-formular .haken input {
+		margin-top: 0.2em;
+	}
+
+	.kommentar-formular .falle {
+		position: absolute;
+		left: -9999px;
+	}
+
+	.kommentar-formular .fehler {
+		color: var(--rot);
+	}
+
+	.kommentar-absenden {
+		padding: 0.5em 1.1em;
+		border: none;
+		border-radius: 999px;
+		background: var(--schwarz);
+		color: #ffffff;
+		font: inherit;
+		font-weight: bold;
+		cursor: pointer;
+	}
+
+	.kommentar-absenden:disabled {
+		opacity: 0.6;
+	}
+
+	.kommentar-danke {
+		margin: 0;
+	}
+
+	.kommentare h2 {
+		margin-top: 0;
+		font-size: 1.15rem;
+	}
+
+	.entwurf {
+		display: inline-block;
+		padding: 0.1em 0.5em;
+		border-radius: 4px;
+		background: var(--gold);
+		font-size: 0.8em;
+		font-weight: bold;
+	}
+</style>
