@@ -66,4 +66,4 @@ Colors (CSS variables in `Layout.astro`): `--schwarz: #000000`, `--rot: #dd0000`
 
 ## Offline motifs
 
-Since 2026-12-03, motifs 9, 14, 15, 26 and 28–44 are offline. Their data entries and published image files have been removed; `/motive/<nr>/` redirects to `/motive/`. Keep these numbers offline unless Klaus explicitly requests restoring them.
+Since 2026-12-03, motifs 9, 14, 15, 20–22, 26 and 28–44 are offline. Their data entries and published image files have been removed; `/motive/<nr>/` redirects to `/motive/`. Keep these numbers offline unless Klaus explicitly requests restoring them.
