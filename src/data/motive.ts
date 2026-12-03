@@ -322,19 +322,6 @@ const liste = [
 		alt: 'Oben im Bogen „Wähle nicht blauäugig!“, das Wort „blau“ in Hellblau. In der Mitte in hellblauer Pinselschrift „Was war beim letzten Mal“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-01; gleicher Aufbau wie 23 (gebogene Überschrift, Frage in Knewave hellblau, Fragezeichen fragezeichen-sauber.png),
-		// nur weiße Fassung. Bewusst scharf: stellt „Remigration“ neben „Endlösung“ (Klaus' Entscheidung, Bedenken besprochen)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 24 – Remigration/)
-		nr: 24,
-		name: 'Endlösung / Remigration – Was klingt moderner?',
-		themen: ['klare-kante'],
-		stichwoerter: ['Remigration', 'Endlösung', 'Sprache', 'Begriffe', 'Wörter', 'Geschichte', 'Erinnern', 'Nie wieder', 'Menschenwürde', 'Fragezeichen', 'Haltung'],
-		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989476',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Endlösung / Remigration“. In der Mitte in hellblauer Pinselschrift „Was klingt moderner“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-01 spätabends; gleicher Aufbau wie 23 und 24 (gebogene Überschrift, Frage in Knewave hellblau, Fragezeichen
 		// fragezeichen-sauber.png), nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 25 – Demokratisch gewählt/)
 		nr: 25,
