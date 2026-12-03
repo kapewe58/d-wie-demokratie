@@ -172,24 +172,6 @@ const liste = [
 		alt: 'Ein fröhlicher Dackel hat drei Farbeimer umgeworfen und sich selbst in Schwarz, Rot und Gold angemalt, um ihn herum laufen schwarze, rote und gelbe Farbpfützen aus. Oben im Bogen „Farbe bekennen!“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
 	},
 	{
-		nr: 9,
-		name: 'Alles wird Hut',
-		themen: ['humor'],
-		stichwoerter: ['Hut', 'Hüte', 'Zylinder', 'Baskenmütze', 'Strohhut', 'Alles wird gut', 'Zuversicht', 'Wortspiel', 'lustig'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Zylinder, Baskenmütze, Sonnenhut: Demokratie bringt sehr verschiedene Köpfe unter einen Hut, ohne dass alle gleich aussehen müssen.',
-				seit: '2026-11-26',
-			},
-		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360885891',
-		alt: 'Drei Hüte in Schwarz, Rot und Gold: ein schwarzer Zylinder mit rotem Band, eine rote Baskenmütze und ein gelber Hut mit schwarzem Band. Darüber „Alles wird Hut“, darunter d-wie-demokratie.de, in einem runden Abzeichen.',
-	},
-	{
 		nr: 10,
 		name: 'Keine Angst, Hasen!',
 		themen: ['tiere', 'kinder', 'humor'],
@@ -231,42 +213,6 @@ const liste = [
 		varianten: [
 			{ endung: '-dunkel', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360869973', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		nr: 14,
-		name: 'Schnurren war gestern',
-		themen: ['tiere', 'humor'],
-		stichwoerter: ['Tiger', 'Raubkatze', 'wehrhafte Demokratie', 'Biss', 'Mut', 'Haltung', 'Tiere', 'Holzschnitt'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Tiger habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Die Schrift habe ich in Affinity gesetzt.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360892112',
-		alt: 'Ein brüllender Tigerkopf von vorn im Holzschnitt-Stil, gelb mit schwarzen Streifen, die rote Zunge im weit geöffneten Maul. Darüber „SCHNURREN WAR GESTERN“, darunter d-wie-demokratie.de.',
-		varianten: [
-			{ endung: '', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
-			{ endung: '-dunkel', name: 'Für dunkle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360886791', text: 'Motiv mit transparentem Hintergrund. Schrift weiß.' },
-		],
-	},
-	{
-		nr: 15,
-		name: 'Freie Fahrt für freie Kinder',
-		themen: ['kinder'],
-		stichwoerter: ['Kinder', 'Fahrrad', 'Radfahren', 'Mädchen', 'Kinderrechte', 'Freiheit', 'Mut', 'Zukunft', 'Kindheit', 'Spielzeug', 'Zöpfe', 'Bewegung', 'Familie'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Das Mädchen auf dem Fahrrad habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und weißen Hintergrund habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Das ist mein Lieblingsmotiv. In den 70er Jahren wurden wegen der Ölkrise nicht nur Sonntagsfahrverbote verhängt, sondern es wurde auch über ein Tempolimit diskutiert. Der ADAC ließ daraufhin eine Million Protestaufkleber mit dem Slogan ‚Freie Bürger fordern freie Fahrt!‘ drucken und hatte damit Erfolg bis heute. Lasst uns den ADAC von damals zum Vorbild nehmen und den Aufkleber ebenso oft und mit dem gleichen Erfolg verbreiten.',
-				seit: '2026-11-25',
-			},
-		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940099',
-		alt: 'Ein Mädchen im Stil einer glänzenden Spielfigur fährt entschlossen auf einem gelben Fahrrad nach rechts; es trägt einen roten Anzug mit Schwarz-Rot-Gold am Ärmel, die schwarzen Zöpfe mit gelben Haargummis wehen im Fahrtwind. Oben im Bogen „Freie Fahrt für freie Kinder“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940170', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
