@@ -25,7 +25,7 @@ const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; 
 		src: querformate[`../assets/slider/motiv-${m.nr}.jpg`].default,
 		motiv: m.nr,
 		alt: m.alt,
-		text: `Motiv ${m.nr} von ${motive.filter((x) => !x.bald).length}`,
+		text: `Motiv ${m.nr}`,
 		// Video mit Ton (Feld `video` in motive.ts): „▶ Video abspielen“ neben den Pfeilen, startet erst beim Klick
 		video: (m as { video?: string }).video,
 		// echte Tierstimmen mit Lizenz: kleine Nennung im Bild, solange das Video läuft (ausführlich auf /motive/)
@@ -89,7 +89,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	description="Wir zeigen Flagge für unsere Demokratie und das Grundgesetz: Motive kostenlos herunterladen oder im Shop bestellen."
 >
 	<!-- Bilder liegen übereinander und werden nacheinander eingeblendet; ohne JavaScript bleibt das erste stehen.
-	     Pfeile links und rechts der Zeile „Motiv 3 von 14“ blättern und halten den Wechsel an (auch Pfeiltasten). -->
+	     Pfeile links und rechts der Zeile „Motiv 3“ blättern und halten den Wechsel an (auch Pfeiltasten). -->
 	<div class="slider" data-sekunden={sekunden} role="region" aria-roledescription="Karussell" aria-label="Unsere Motive">
 		{bilder.map((bild, i) => (
 			<div class:list={['folie', { sichtbar: i === 0 }]} data-foto={bild.foto ? '' : undefined} data-breit={bild.breit ? '' : undefined}>
@@ -107,7 +107,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 					{bild.tonQuellen && <a class="ton-nachweis" href={`/motive/${bild.motiv}/`}>Vogelstimmen: xeno-canto.org, CC BY-NC-SA</a>}
 				</div>
 				<p class="folie-text">{bild.text}</p>
-				{/* „▶ Video abspielen“ und daneben 🔊 (Ton an/aus, an ist Standard) unter „Motiv 16 von 17“ (nur bei Motiven mit
+				{/* „▶ Video abspielen“ und daneben 🔊 (Ton an/aus, an ist Standard) unter „Motiv 16“ (nur bei Motiven mit
 				    Video); das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 				{bild.video && (
 					<div class="video-knoepfe">
@@ -510,7 +510,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		background: #fff;
 	}
 
-	/* „▶ Video abspielen“ + 🔊: so hoch wie die Pfeile, zusammen mittig unter „‹ Motiv 16 von 17 ›“
+	/* „▶ Video abspielen“ + 🔊: so hoch wie die Pfeile, zusammen mittig unter „‹ Motiv 16 ›“
 	   (Handy: eigene Zeile; Computer: schwebt in der leeren Zeile darunter) */
 	.folie {
 		position: relative;
@@ -614,7 +614,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		background: var(--rot);
 	}
 
-	/* Handy: die Pfeile bleiben auf Höhe der Zeile „Motiv 16 von 17“ (die Knopfzeile darunter gilt für alle Folien,
+	/* Handy: die Pfeile bleiben auf Höhe der Zeile „Motiv 16“ (die Knopfzeile darunter gilt für alle Folien,
 	   damit die Seite beim Wechsel nicht springt) */
 	@media (max-width: 699px) {
 		.slider:has(.video-knoepfe) .pfeile {
@@ -622,7 +622,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		}
 	}
 
-	/* Computer: mittig direkt unter „Motiv 16 von 17“, schwebend in der (leeren) Zeile unter dem Wechsel,
+	/* Computer: mittig direkt unter „Motiv 16“, schwebend in der (leeren) Zeile unter dem Wechsel,
 	   damit der Abstand bis „Wir zeigen Flagge“ gleich bleibt */
 	@media (min-width: 700px) {
 		.video-knoepfe {
@@ -641,7 +641,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		text-align: center;
 	}
 
-	/* am Computer 5 px näher an „Motiv 16 von 17“ (der Video-Knopf darüber hat trotzdem Luft) */
+	/* am Computer 5 px näher an „Motiv 16“ (der Video-Knopf darüber hat trotzdem Luft) */
 	@media (min-width: 700px) {
 		.herunterladen {
 			margin-top: -5px;
@@ -690,7 +690,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		text-decoration: underline;
 	}
 
-	/* Zeile unter dem Bild, z. B. „Motiv 3 von 14“ (kein Link) */
+	/* Zeile unter dem Bild, z. B. „Motiv 3“ (kein Link) */
 	.folie-text {
 		margin: 0.3em 0 0;
 		/* so hoch wie die Pfeile daneben */
@@ -785,7 +785,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		background: var(--schwarz);
 	}
 
-	/* Pfeile links und rechts neben der Zeile unter dem Bild („‹ Motiv 3 von 14 ›“), wie in der Großansicht auf /motive/ */
+	/* Pfeile links und rechts neben der Zeile unter dem Bild („‹ Motiv 3 ›“), wie in der Großansicht auf /motive/ */
 	.slider {
 		position: relative;
 	}
