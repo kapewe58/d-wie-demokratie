@@ -447,20 +447,6 @@ const liste = [
 		alt: 'Oben im Bogen „Demokratisch gewählt / Undemokratische Ziele“. In der Mitte in hellblauer Pinselschrift „kann das sein“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-02; seit 7 Uhr Fassung v2: blaue Sprechblase mit QR-Code, darunter das Fragezeichen (v1 „Abreissen / Aufbauen – Was willst Du?“
-		// liegt in Alte Fassungen); nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 26 – Abreissen/)
-		nr: 26,
-		name: 'Ist das sinnvoll?',
-		themen: ['fragen'],
-		stichwoerter: ['Ist das sinnvoll', 'Sinnvoll', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
-		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
-		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
-		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989437',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Ist das sinnvoll“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-02; Aufbau wie 26 (Sprechblase mit QR-Code, Fragezeichen); nur weiße Fassung
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 27 – Abreissen II/)
 		nr: 27,
