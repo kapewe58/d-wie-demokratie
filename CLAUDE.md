@@ -63,3 +63,7 @@ Umami, self-hosted at https://stats.5-finger.com (same server as 5-finger.com; s
 ## Design conventions
 
 Colors (CSS variables in `Layout.astro`): `--schwarz: #000000`, `--rot: #dd0000`, `--gold: #ffce00`. Font: system Helvetica/Arial stack, matching the sticker. Content max-width: 680 px.
+
+## Offline motifs
+
+Since 2026-12-03, motifs 26 and 28–44 are offline. Their data entries and published image files have been removed; `/motive/<nr>/` redirects to `/motive/`. Keep these numbers offline unless Klaus explicitly requests restoring them.
