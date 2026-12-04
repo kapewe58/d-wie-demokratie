@@ -309,6 +309,20 @@ const liste = [
 		alt: '„Demokraten bleiben Demokraten“ in großer, gerader Schrift auf drei Zeilen: „Demokraten“ in Schwarz, „bleiben“ in Rot, „Demokraten“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
+		// Wieder online am 04.12.2026: neue weiße und transparente Fassung mit blauen Pfeilen; Shop folgt.
+		nr: 23,
+		name: 'Wähle nicht blauäugig!',
+		themen: ['klare-kante'],
+		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Pfeile', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: '„Wähle nicht BLAUÄUGIG“ in großer, schwarzer Schrift auf zwei Zeilen, „BLAU“ in Hellblau. Darunter „Was war beim letzten Mal?“ in schwarzer Kursivschrift. Darüber und darunter jeweils ein gebogener blauer Pfeil. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz und hellblau.' },
+		],
+	},
+	{
 		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop folgt.
 		nr: 25,
 		name: 'Demokratisch gewählt / undemokratische Ziele',
