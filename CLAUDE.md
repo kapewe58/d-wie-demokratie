@@ -80,4 +80,4 @@ Motif 23 restored on 2026-12-04 with current white and transparent Affinity PNG 
 
 Motif 27 updated on 2026-12-04 from “Motiv 27 – Hassen macht dumm”: matching white and transparent PNGs (4000 × 4000, sRGB), “Hassen macht dumm!” with exclamation mark, theme klare-kante, refreshed slider and descriptions. Old shop link removed pending matching shop designs; no PDFs supplied.
 
-Motif 19 updated on 2026-12-04 from “Motiv 19 – Wir bleiben Demokraten”: matching white and transparent PNGs (4000 × 4000, sRGB), “Wir bleiben Demokraten!” with exclamation mark, refreshed slider and descriptions. Old shop link removed pending matching shop designs; no PDFs supplied.
+Motif 19 updated on 2026-12-04 from “Motiv 19 – Wir bleiben Demokraten”: matching white and transparent PNGs (4000 × 4000, sRGB), “Wir bleiben Demokraten” with a large D in black, red and gold (latest exports replace the exclamation mark), refreshed slider and descriptions. Old shop link removed pending matching shop designs; no PDFs supplied.
