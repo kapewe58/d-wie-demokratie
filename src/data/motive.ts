@@ -309,19 +309,6 @@ const liste = [
 		alt: '„Demokraten bleiben Demokraten“ in großer, gerader Schrift auf drei Zeilen: „Demokraten“ in Schwarz, „bleiben“ in Rot, „Demokraten“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-01; gebogene Überschrift oben (Vorlage – Ring Schwarz-Rot-Gold), Frage in Knewave hellblau, Fragezeichen von
-		// ChatGPT (wehende Flagge, freigestellt als fragezeichen-sauber.png); bewusst nur mit weißer Scheibe, ohne Umrandungen
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 23 – Wähle nicht blau/)
-		nr: 23,
-		name: 'Wähle nicht blauäugig!',
-		themen: ['klare-kante'],
-		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Fragezeichen', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
-		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989436',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Wähle nicht blauäugig!“, das Wort „blau“ in Hellblau. In der Mitte in hellblauer Pinselschrift „Was war beim letzten Mal“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop folgt.
 		nr: 25,
 		name: 'Demokratisch gewählt / undemokratische Ziele',
