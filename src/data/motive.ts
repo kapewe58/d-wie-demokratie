@@ -366,6 +366,16 @@ const liste = [
 	},
 
 	{
+		// Wieder online am 04.12.2026 mit dem aktuellen Export aus „Motiv 42 – Klimawahn II“; nur weiße Fassung.
+		nr: 42,
+		name: '„Klimawahn!!!“ – Was spürst du?',
+		themen: ['klare-kante', 'natur'],
+		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Klimaerwärmung', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
+		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter „Was spürst du“ in großer schwarzer Schrift und ein großes Fragezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-02 abends; der Wahlspruch „Endlich frei sein“ in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
 		// (seit 20:36 Fassung V2 ohne Sprechblase; V1 mit Sprechblase in Alte Fassungen)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 43 – Endlich frei sein/)
