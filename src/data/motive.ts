@@ -337,18 +337,19 @@ const liste = [
 		],
 	},
 	{
-		// 2026-12-02; Aufbau wie 26 (Sprechblase mit QR-Code, Fragezeichen); nur weiße Fassung
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 27 – Abreissen II/)
+		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 27 – Hassen macht dumm“; Shop folgt.
 		nr: 27,
-		name: 'Macht hassen dumm?',
-		themen: ['fragen'],
-		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'Fragen', 'QR-Code', 'Sprechblase', 'Fragezeichen', 'Haltung'],
-		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
+		name: 'Hassen macht dumm!',
+		themen: ['klare-kante'],
+		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'QR-Code', 'Sprechblase', 'Ausrufezeichen', 'Haltung'],
 		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989435',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Macht hassen dumm“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Oben im Bogen „Hassen macht dumm“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
+		],
 	},
 
 	{

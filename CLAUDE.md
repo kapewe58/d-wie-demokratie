@@ -77,3 +77,5 @@ Motifs 43 and 44 restored on 2026-12-04 from the current Affinity PNG exports (4
 Motif 42 restored on 2026-12-04 from the current Affinity export: “„Klimawahn!!!“ – Was spürst du?”, white PNG (4000 × 4000, sRGB), regenerated slider preview, redirect removed. No PDFs or shop link supplied.
 
 Motif 23 restored on 2026-12-04 with current white and transparent Affinity PNG exports (4000 × 4000, sRGB), blue arrows instead of the question mark, new slider preview and updated descriptions. Redirect removed; old shop link omitted pending matching shop designs. No PDF exports supplied.
+
+Motif 27 updated on 2026-12-04 from “Motiv 27 – Hassen macht dumm”: matching white and transparent PNGs (4000 × 4000, sRGB), “Hassen macht dumm!” with exclamation mark, theme klare-kante, refreshed slider and descriptions. Old shop link removed pending matching shop designs; no PDFs supplied.
