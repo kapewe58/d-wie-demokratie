@@ -292,21 +292,18 @@ const liste = [
 		],
 	},
 	{
-		// 2026-12-01, Reihe „… sind Demokraten“ aus vier Text-Motiven, immer in dieser Reihenfolge: 19 Demokraten, 20 Starke Frauen,
-		// 21 Echte Männer, 22 Kluge Kinder. Gerade Zeilen in Schwarz, Rot und Gold (Gold mit schwarzer Kontur), Arial Fett, ohne KI;
-		// Adresse unten nach rechts gedreht, damit die Schrift groß bleibt. Bis zum selben Tag war 19 „Echte Männer sind Demokraten“.
-		// Seit 2026-12-01 abends ist 19 „Demokraten bleiben Demokraten“ (nur weiße Fassung, Gold ohne Kontur; Export 19-demokraten-v3.png);
-		// Shop-Design folgt, die alten „sind Demokraten“-Designs 360976429/360976385 werden depubliziert.
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 19 – sind Demokraten/, Vorlagen vorlage-1-demokraten.af
-		// bis vorlage-4-kinder.af in …/Motive/Text – Drei Zeilen/)
+		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 19 – Wir bleiben Demokraten“; Shop folgt.
 		nr: 19,
-		name: 'Demokraten bleiben Demokraten',
+		name: 'Wir bleiben Demokraten!',
 		themen: ['wer-ist-demokrat'],
-		stichwoerter: ['Demokraten', 'Demokrat', 'bleiben', 'Standhaft', 'Treue', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt'],
+		stichwoerter: ['Wir', 'Demokraten', 'Demokrat', 'bleiben', 'Standhaft', 'Treue', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt', 'Ausrufezeichen'],
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989522',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
-		alt: '„Demokraten bleiben Demokraten“ in großer, gerader Schrift auf drei Zeilen: „Demokraten“ in Schwarz, „bleiben“ in Rot, „Demokraten“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: '„WIR bleiben DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „bleiben“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
+		],
 	},
 	{
 		// Wieder online am 04.12.2026: neue weiße und transparente Fassung mit blauen Pfeilen; Shop folgt.
