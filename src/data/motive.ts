@@ -322,16 +322,18 @@ const liste = [
 		alt: 'Oben im Bogen „Wähle nicht blauäugig!“, das Wort „blau“ in Hellblau. In der Mitte in hellblauer Pinselschrift „Was war beim letzten Mal“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-01 spätabends; gleicher Aufbau wie 23 und 24 (gebogene Überschrift, Frage in Knewave hellblau, Fragezeichen
-		// fragezeichen-sauber.png), nur weiße Fassung (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 25 – Demokratisch gewählt/)
+		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop folgt.
 		nr: 25,
-		name: 'Demokratisch gewählt / Undemokratische Ziele – kann das sein?',
+		name: 'Demokratisch gewählt / undemokratische Ziele',
 		themen: ['klare-kante'],
-		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Fragezeichen', 'Haltung'],
+		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeile', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360989521',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben im Bogen „Demokratisch gewählt / Undemokratische Ziele“. In der Mitte in hellblauer Pinselschrift „kann das sein“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: '„Demokratisch gewählt undemokratische Ziele“ in schwarzer, fetter Schrift auf vier Zeilen, darüber und darunter jeweils ein gebogener blauer Pfeil. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
+		],
 	},
 	{
 		// 2026-12-02; Aufbau wie 26 (Sprechblase mit QR-Code, Fragezeichen); nur weiße Fassung
