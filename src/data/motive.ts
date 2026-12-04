@@ -351,6 +351,21 @@ const liste = [
 	},
 
 	{
+		// Neue Fassungen vom 04.12.2026 aus „Motiv 29 – Demokraten halten zusammen“; Shop folgt.
+		nr: 29,
+		name: 'Demokraten halten zusammen',
+		themen: ['wer-ist-demokrat'],
+		stichwoerter: ['Demokraten', 'Zusammenhalten', 'Zusammenhalt', 'Gemeinschaft', 'Solidarität', 'Miteinander', 'Haltung', 'Schriftzug'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
+		],
+	},
+
+	{
 		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
 		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
 		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
