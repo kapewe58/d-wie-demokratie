@@ -134,6 +134,15 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 						</a>
 					</li>
 				)}
+				{/* fertige Aufkleber-Druckdatei (rund, Ø 9 cm, Schnittlinie „CUT“), nur bei der ersten Fassung; erscheint, sobald
+				    public/download/d-wie-demokratie-motiv-<nr>-aufkleber-9cm.pdf existiert */}
+				{i === 0 && pdfLink(motiv.nr, '-aufkleber-9cm') && (
+					<li>
+						<a href={pdfLink(motiv.nr, '-aufkleber-9cm')} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}-aufkleber-9cm`}>
+							Aufkleber Ø 9 cm: PDF für Druckereien <span aria-hidden="true">↓</span>
+						</a>
+					</li>
+				)}
 			</ul>
 			{shopAktiv && (f.shop ?? m.shop) && (
 				<a class="shop-knopf" href={f.shop ?? m.shop} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr}>
