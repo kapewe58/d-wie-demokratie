@@ -219,16 +219,38 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			if (video) { video.pause(); video.remove(); video = null; }
 			document.querySelectorAll('.bild.spielt').forEach((f) => f.classList.remove('spielt'));
 			document.querySelectorAll('.abspielen').forEach((k) => laeuft(k, false));
+			hinweisWeg();
+		};
+		// Startet das Video ohne eigenen Tipp (z. B. nach dem Scannen des QR-Codes), lässt der Browser nur stumm zu:
+		// dann mitten auf dem Bild „🔊 Für Ton tippen“ (dasselbe Lautsprecher-Zeichen wie neben „Video abspielen“)
+		const hinweisWeg = () => document.querySelectorAll('.ton-tipp').forEach((h) => h.remove());
+		const tonSetzen = (aus) => {
+			stumm = aus;
+			document.querySelectorAll('.ton').forEach((t) => {
+				t.setAttribute('aria-pressed', String(stumm));
+				t.setAttribute('aria-label', stumm ? 'Ton an' : 'Ton aus');
+			});
+			if (video) video.muted = stumm;
+		};
+		const tonHinweis = (feld) => {
+			hinweisWeg();
+			const h = document.createElement('button');
+			h.type = 'button';
+			h.className = 'ton-tipp';
+			h.innerHTML = document.querySelector('.ton svg').outerHTML + '<span>Für Ton tippen</span>';
+			h.addEventListener('click', (e) => {
+				e.stopPropagation();
+				tonSetzen(false);
+				hinweisWeg();
+				if (video && video.paused) video.play();
+			});
+			feld.append(h);
 		};
 		document.querySelectorAll('.video-knoepfe').forEach((z) => (z.hidden = false));
 		document.querySelectorAll('.ton').forEach((ton) =>
 			ton.addEventListener('click', () => {
-				stumm = !stumm;
-				document.querySelectorAll('.ton').forEach((t) => {
-					t.setAttribute('aria-pressed', String(stumm));
-					t.setAttribute('aria-label', stumm ? 'Ton an' : 'Ton aus');
-				});
-				if (video) video.muted = stumm;
+				tonSetzen(!stumm);
+				hinweisWeg();
 			}),
 		);
 		// Video genau aufs Abzeichen legen wie in der Großansicht auf /motive/: im PNG reicht der Ring bis an den Rand
@@ -254,7 +276,7 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				v.playsInline = true;
 				v.muted = stumm;
 				v.setAttribute('aria-label', knopf.getAttribute('aria-label') || '');
-				v.addEventListener('ended', () => laeuft(knopf, false));
+				v.addEventListener('ended', () => { laeuft(knopf, false); hinweisWeg(); });
 				v.addEventListener('click', () => (v.paused ? v.play() : v.pause()));
 				const feld = knopf.closest('.fassung').querySelector('.bild');
 				feld.append(v);
@@ -264,13 +286,8 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				laeuft(knopf, true);
 				// spielt der Browser ohne eigenen Klick auf dieser Seite nicht mit Ton ab, dann stumm (🔊 zeigt das an)
 				v.play().catch(() => {
-					stumm = true;
-					v.muted = true;
-					document.querySelectorAll('.ton').forEach((t) => {
-						t.setAttribute('aria-pressed', 'true');
-						t.setAttribute('aria-label', 'Ton an');
-					});
-					v.play().catch(() => videoWeg());
+					tonSetzen(true);
+					v.play().then(() => tonHinweis(feld)).catch(() => videoWeg());
 				});
 			}),
 		);
@@ -520,6 +537,50 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		mix-blend-mode: multiply;
 		/* Chrome zeigt Videoweiß etwas dunkler als Seitenweiß an; leicht aufhellen, damit kein grauer Kasten bleibt */
 		filter: brightness(1.04);
+	}
+
+	/* „🔊 Für Ton tippen“ mitten auf dem Video, wenn der Browser nur stumm abspielen ließ (wird per Skript eingefügt) */
+	.bild :global(.ton-tipp) {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		height: 52px;
+		padding: 0 1.2em 0 0.9em;
+		border: none;
+		border-radius: 26px;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font: inherit;
+		font-weight: bold;
+		white-space: nowrap;
+		cursor: pointer;
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+	}
+
+	.bild :global(.ton-tipp:hover),
+	.bild :global(.ton-tipp:focus-visible) {
+		background: #e2e2e2;
+	}
+
+	.bild :global(.ton-tipp svg) {
+		width: 26px;
+		height: 26px;
+	}
+
+	.bild :global(.ton-tipp svg path:not(:first-child)) {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.bild :global(.ton-tipp .kreuz) {
+		display: none;
 	}
 
 	/* solange das Video da ist, das starre Bild darunter ausblenden und Weiß dahinter */

@@ -234,9 +234,10 @@ const liste = [
 		themen: ['tiere', 'klare-kante'],
 		// Video mit Ton (1200 × 800 wie das Startseiten-Bild, Ende = Motivpose): ▶ auf der Startseite und in der Großansicht
 		video: '/video/motiv-16.mp4',
-		stichwoerter: ['Hahn', 'Gockel', 'Vogel', 'Weckruf', 'Aufwachen', 'Krähen', 'Wachsam', 'Engagement', 'Freiheit', 'Mut', 'Haltung', 'Tiere', 'Bauernhof', 'Illustration'],
+		// 2026-12-06 QR-Code zum Video eingefügt (16-motiv.af); Shop-Links (360940165, 360940098) entfernt: die Designs haben noch keinen QR-Code
+		qr: 'https://d-wie-demokratie.de/motive/16/#abspielen',
+		stichwoerter: ['Hahn', 'Gockel', 'Vogel', 'Weckruf', 'Aufwachen', 'Krähen', 'Wachsam', 'Engagement', 'Freiheit', 'Mut', 'Haltung', 'Tiere', 'Bauernhof', 'Illustration', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940165',
 		entstehung: 'Den Hahn habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt, in Photoshop hochgerechnet und den Pfahl mit der KI-Funktion von Photoshop verlängert. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
 			{
@@ -246,16 +247,16 @@ const liste = [
 				seit: '2026-11-27',
 			},
 		],
-		alt: 'Ein krähender Hahn mit Gefieder in Schwarz, Rot und Gold steht mit erhobenem Kopf auf einem Holzpfahl. Oben im Bogen „Aufwachen, Demokraten!“, rechts unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		alt: 'Ein krähender Hahn mit Gefieder in Schwarz, Rot und Gold steht mit erhobenem Kopf auf einem Holzpfahl. Oben im Bogen „Aufwachen, Demokraten!“, rechts unten d-wie-demokratie.de, darüber ein QR-Code zum Video, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940098', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
 		// 2026-11-28, erstes Motiv mit dem Ring in Schwarz-Rot-Gold (seitdem auch 15 und 16)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 17 – Vögel/).
-		// 2026-12-06 Titel im Bogen geändert: vorher „Amsel, Gimpel und Pirol“ (Arbeitsdatei jetzt 17-motiv-v2.af)
+		// 2026-12-06 Titel im Bogen geändert: vorher „Amsel, Gimpel und Pirol“ (Arbeitsdatei jetzt 17-motiv-v2.af); am selben Tag QR-Code zum Video eingefügt
 		nr: 17,
 		name: 'Einigkeit · Recht · Freiheit',
 		themen: ['tiere', 'natur'],
@@ -267,7 +268,8 @@ const liste = [
 			{ art: 'Amsel', name: 'Manuel Grosselet', xc: '1005323' },
 			{ art: 'Gimpel', name: 'Stanislas Wroza', xc: '1168160' },
 		],
-		stichwoerter: ['Einigkeit und Recht und Freiheit', 'Einigkeit', 'Recht', 'Freiheit', 'Nationalhymne', 'Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft'],
+		stichwoerter: ['Einigkeit und Recht und Freiheit', 'Einigkeit', 'Recht', 'Freiheit', 'Nationalhymne', 'Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/17/#abspielen',
 		gestalter: 'klaus-p-wolf',
 		// Shop-Links (360940172, 360940149) am 2026-12-06 entfernt: die Designs zeigen noch den alten Titel
 		entstehung: 'Die drei Vögel habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet und bereinigt. Ring und Schrift habe ich in Affinity gestaltet.',
@@ -280,7 +282,7 @@ const liste = [
 				seit: '2026-11-28',
 			},
 		],
-		alt: 'Eine schwarze Amsel, ein Gimpel mit roter Brust und ein goldgelber Pirol sitzen nebeneinander auf einem Zweig mit hellgrünen Blättern und singen, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Einigkeit · Recht · Freiheit“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Eine schwarze Amsel, ein Gimpel mit roter Brust und ein goldgelber Pirol sitzen nebeneinander auf einem Zweig mit hellgrünen Blättern und singen, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Einigkeit · Recht · Freiheit“, unten ein QR-Code zum Video und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
