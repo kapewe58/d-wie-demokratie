@@ -88,7 +88,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 						alt={motiv.alt}
 						width={240}
 						widths={[240, 480]}
-						sizes="(max-width: 540px) 30vw, 180px"
+						sizes="(max-width: 540px) 46vw, 220px"
 						class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'}
 						loading="lazy"
 					/>
@@ -103,7 +103,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		{entwuerfe.map((m) => (
 			<li class="bald" data-nr="0" data-such={suchtext(m)} data-themen={themenVon(m).join(' ')} id={(m as { id?: string }).id}>
 				<div>
-					<Image src={m.fassungen[0].bild!} alt={m.alt} width={240} widths={[240, 480]} sizes="(max-width: 540px) 30vw, 180px" loading="lazy" />
+					<Image src={m.fassungen[0].bild!} alt={m.alt} width={240} widths={[240, 480]} sizes="(max-width: 540px) 46vw, 220px" loading="lazy" />
 					<span class="bald-marke">Kommt bald</span>
 				</div>
 			</li>
@@ -385,14 +385,20 @@ const suchtext = (m: (typeof motive)[number]) =>
 		font-size: 0.9em;
 	}
 
-	/* dichtes Raster: am Computer 4–5, am Handy 3 Motive pro Reihe */
+	/* Raster: am Computer 3, am Handy 2 Motive pro Reihe (seit 2026-12-06, vorher 4–5 bzw. 3; Textmotive waren zu klein) */
 	.raster {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.2em 0.9em;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	@media (max-width: 539px) {
+		.raster {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	.raster a {
