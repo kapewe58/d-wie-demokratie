@@ -2,6 +2,8 @@
 // Gemeinsamer Rahmen für alle Seiten: <head>, Farbstreifen oben, Fußzeile.
 import aufkleber from '../assets/aufkleber.png';
 import { Image } from 'astro:assets';
+import { anzahlVerbuendete } from '../data/verbuendete';
+import { motive } from '../data/motive';
 import logo from '../assets/menu1.jpeg';
 import SagEsWeiter from '../components/SagEsWeiter.astro';
 
@@ -19,6 +21,8 @@ const { title, description, noindex = false, teilen = true, vorschau } = Astro.p
 const pfad = Astro.url.pathname;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(vorschau?.src ?? '/aufkleber-d-wie-demokratie.png', Astro.site);
+// Zahlen vor „Verbündete“ und „Motive“ in der Leiste (fertige Motive ohne Entwürfe, wie auf /motive/)
+const anzahlMotive = motive.filter((m) => !m.bald).length;
 // Reihenfolge der Reiter, für das Wischen auf dem Handy und die Richtung der Animation
 const reiter = ['/', '/haeufige-fragen/', '/verbuendete/', '/motive/'];
 // Menü ☰ oben rechts: alle Seiten, auch die ohne eigenen Reiter. Neue Seite = neuer Eintrag hier.
@@ -155,10 +159,10 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						<Image src={logo} alt="" width={103} densities={[1, 2, 3]} loading="eager" />
 					</a>
 					<a href="/haeufige-fragen/" aria-current={pfad.startsWith('/haeufige-fragen') ? 'page' : undefined}><span class="frage-lang">Fragen</span><span class="frage-kurz">FAQ</span></a>
-					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}>Verbündete</a>
+					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}><span class="zahl">{anzahlVerbuendete} </span>Verbündete</a>
 					<a href="/motive/" class:list={{ 'nicht-am-handy': aktuell }} aria-current={pfad.startsWith('/motive') ? 'page' : undefined}>
-						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“); wird es eng, heißt „Fragen“ „FAQ“ (siehe Stil .frage-kurz) */}
-						<span class="motive-lang">Motive</span><span class="motive-kurz">Motive</span>
+						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; wird es eng, heißt „Fragen“ „FAQ“ (siehe Stil .frage-kurz) */}
+						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
@@ -582,14 +586,24 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		}
 	}
 
-	/* Platz in der Leiste (neu gemessen 2026-12-06, seit der Reiter nur noch „Motive“ heißt): „Fragen“ passt ab 320 px;
-	   „FAQ“ nur, wenn ein Reiter für die aktuelle Seite dazukommt (z. B. „Datenschutz“), am Handy unter 340 px und am Computer */
-	.frage-kurz,
-	.motive-kurz {
+	/* Platz in der Leiste (gemessen 2026-12-06): am Computer „FAQ“, wenn ein Reiter für die aktuelle Seite dazukommt */
+	.frage-kurz {
 		display: none;
 	}
 
-	@media (max-width: 339px) {
+	/* seit 2026-12-06 mit Zahlen vor „Verbündete“ und „Motive“ (gemessen): „FAQ“ am Handy unter 375 px, mit Reiter für die
+	   aktuelle Seite (z. B. „Datenschutz“) unter 430 px; bis 380 px fällt dann auch die Zahl vor „Verbündete“ weg */
+	@media (max-width: 374px) {
+		.frage-lang {
+			display: none;
+		}
+
+		.frage-kurz {
+			display: inline;
+		}
+	}
+
+	@media (max-width: 429px) {
 		.mit-aktuell .frage-lang {
 			display: none;
 		}
@@ -599,13 +613,20 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		}
 	}
 
-	@media (max-width: 339px) {
-		.motive-lang {
+	@media (max-width: 380px) {
+		.mit-aktuell .zahl {
 			display: none;
 		}
 
-		.motive-kurz {
-			display: inline;
+		/* zwischen 346 und 380 px reicht es mit Reiter für die aktuelle Seite sonst nicht ganz: Logo etwas kleiner */
+		.mit-aktuell .logo img {
+			height: 28px;
+		}
+	}
+
+	@media (max-width: 345px) {
+		.mit-aktuell .logo img {
+			height: 24px;
 		}
 	}
 
