@@ -88,7 +88,9 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				</div>
 			)}
 			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
-			{m.qr && (
+			{/* nur wenn der QR-Code woandershin führt (z. B. 27 → YouTube); auf unsere eigene Website (1 → Startseite,
+			    16/17 → Video dieser Seite) braucht es den Knopf nicht, da ist man schon */}
+			{m.qr && !/^https?:\/\/(www\.)?d-wie-demokratie\.de(\/|$)/.test(m.qr) && (
 				<p class="qr-zeile">
 					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.nr}>
 						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
