@@ -96,7 +96,7 @@ Sechs neue Designs mit voller Produktliste nach den Regeln oben, Polos „Oben l
 |---|---|---|
 | 15 „Freie Fahrt für freie Kinder“ | 360940099 (44 Produkte) | 360940170 (40) |
 | 16 „Aufwachen, Demokraten!“ | 360940165 (44) | 360940098 (40) |
-| 17 „Amsel, Gimpel und Pirol“ | 360940172 (44) | 360940149 (40) |
+| 17 „Einigkeit · Recht · Freiheit“ (bis 06.12. „Amsel, Gimpel und Pirol“; Designs zeigen noch den alten Titel) | 360940172 (44) | 360940149 (40) |
 
 Alte Designs von 15 (360899839, 360899887) und 16 (360934726, 360934678) mit schwarzem Rand depubliziert, nicht gelöscht.
 

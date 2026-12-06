@@ -6,11 +6,12 @@
 #         python3 reel_voegel.py web    -> Website 1200 × 800 (Ordner web-voegel)
 # Das Reel hat seit 2026-11-29 einen dunklen Grund: Instagram legt Name, Beschreibung und Knöpfe weiß darüber,
 # auf Weiß waren sie unsichtbar. Zusatz „vorschau“ baut nur das letzte Bild (vorschau.jpg) zum Ansehen.
-import random, math, sys
+import random, math, sys, os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageChops, ImageMath, ImageFont
 
-S = Path('/private/tmp/claude-501/-Users-klauswolf-d-wie-demokratie/3810fdf8-23c3-4d3a-aa65-4fbdeaefef69/scratchpad')
+# Arbeitsordner (Einzelbilder des Kling-Videos in voegel-frames/, Ausgabe); per Umgebungsvariable REEL_TMP setzen
+S = Path(os.environ.get('REEL_TMP', '/tmp/reel'))
 M = Path.home() / 'Library/Mobile Documents/com~apple~CloudDocs/Affinity/D wie Demokratie/Motive/Motiv 17 – Vögel'
 FORMAT = sys.argv[1] if len(sys.argv) > 1 else 'reel'
 VORSCHAU = 'vorschau' in sys.argv
@@ -46,7 +47,9 @@ def farbe_zu_alpha(im):
     return Image.merge('RGBA', (kanal(r), kanal(g), kanal(b), a))
 
 
-ring = Image.open(M / '17-ring-unten.png').convert('RGBA').crop((RAND, RAND, 4000 - RAND, 4000 - RAND)).resize((B, B), Image.LANCZOS)
+# Ring + Adresse unverändert seit 2026-11-28, liegt seit 2026-12-06 in „Archiv 17“; die Schrift (17-schrift-oben.png) ist seit 2026-12-06 „Einigkeit · Recht · Freiheit“
+RING = M / '17-ring-unten.png' if (M / '17-ring-unten.png').exists() else M / 'Archiv 17' / '17-ring-unten.png'
+ring = Image.open(RING).convert('RGBA').crop((RAND, RAND, 4000 - RAND, 4000 - RAND)).resize((B, B), Image.LANCZOS)
 # erst auf Weiß legen: durchsichtige Pixel haben in diesem Export schwarze Farbwerte und würden sonst schwarz
 _w = Image.new('RGBA', (B, B), WEISS + (255,)); _w.alpha_composite(ring)
 ring = farbe_zu_alpha(_w)

@@ -244,8 +244,9 @@ const liste = [
 	{
 		// 2026-11-28, erstes Motiv mit dem Ring in Schwarz-Rot-Gold (seitdem auch 15 und 16)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 17 – Vögel/).
+		// 2026-12-06 Titel im Bogen geändert: vorher „Amsel, Gimpel und Pirol“ (Arbeitsdatei jetzt 17-motiv-v2.af)
 		nr: 17,
-		name: 'Amsel, Gimpel und Pirol',
+		name: 'Einigkeit · Recht · Freiheit',
 		themen: ['tiere', 'natur'],
 		// Video (10 s, vorwärts singen und zurück in die Motivpose) mit echten Vogelstimmen von xeno-canto; die Lizenz
 		// CC BY-NC-SA verlangt die Nennung (steht unter den Video-Knöpfen) und dieselbe Lizenz für das Video
@@ -255,9 +256,9 @@ const liste = [
 			{ art: 'Amsel', name: 'Manuel Grosselet', xc: '1005323' },
 			{ art: 'Gimpel', name: 'Stanislas Wroza', xc: '1168160' },
 		],
-		stichwoerter: ['Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft'],
+		stichwoerter: ['Einigkeit und Recht und Freiheit', 'Einigkeit', 'Recht', 'Freiheit', 'Nationalhymne', 'Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft'],
 		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940172',
+		// Shop-Links (360940172, 360940149) am 2026-12-06 entfernt: die Designs zeigen noch den alten Titel
 		entstehung: 'Die drei Vögel habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet und bereinigt. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
 			{
@@ -268,10 +269,10 @@ const liste = [
 				seit: '2026-11-28',
 			},
 		],
-		alt: 'Eine schwarze Amsel, ein Gimpel mit roter Brust und ein goldgelber Pirol sitzen nebeneinander auf einem Zweig mit hellgrünen Blättern und singen, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Amsel, Gimpel und Pirol“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Eine schwarze Amsel, ein Gimpel mit roter Brust und ein goldgelber Pirol sitzen nebeneinander auf einem Zweig mit hellgrünen Blättern und singen, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Einigkeit · Recht · Freiheit“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360940149', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -293,13 +294,14 @@ const liste = [
 	},
 	{
 		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 19 – Wir bleiben Demokraten“; Shop folgt.
+		// 2026-12-06 Text geändert: vorher „Wir bleiben Demokraten“ (Arbeitsdatei: Motiv 19 – Wir sind Demokraten/19-wir-sind-demokraten.af)
 		nr: 19,
-		name: 'Wir bleiben Demokraten',
+		name: 'Wir sind Demokraten',
 		themen: ['wer-ist-demokrat'],
-		stichwoerter: ['Wir', 'Demokraten', 'Demokrat', 'bleiben', 'Standhaft', 'Treue', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt', 'D'],
+		stichwoerter: ['Wir', 'Demokraten', 'Demokrat', 'sind', 'Bekenntnis', 'Standhaft', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt', 'D'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
-		alt: '„WIR bleiben DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „bleiben“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes D in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: '„WIR SIND DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „SIND“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes D in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
@@ -335,14 +337,15 @@ const liste = [
 	},
 	{
 		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 27 – Hassen macht dumm“; Shop folgt.
+		// 2026-12-06 Titel geändert: vorher „Hassen macht dumm!“ (Arbeitsdatei: Motiv 27 – Hassen macht blind/hassen-macht-blind.af); QR-Code unverändert
 		nr: 27,
-		name: 'Hassen macht dumm!',
+		name: 'Hassen macht blind!',
 		themen: ['klare-kante'],
-		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Dumm', 'Nachdenken', 'QR-Code', 'Sprechblase', 'Ausrufezeichen', 'Haltung'],
+		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Blind', 'Blindheit', 'Nachdenken', 'QR-Code', 'Sprechblase', 'Ausrufezeichen', 'Haltung'],
 		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
-		alt: 'Oben im Bogen „Hassen macht dumm“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Oben im Bogen „Hassen macht blind“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
