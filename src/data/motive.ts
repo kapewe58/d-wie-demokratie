@@ -202,17 +202,19 @@ const liste = [
 		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben im Bogen „Hinschauen. Zuhören. Mund aufmachen.“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
 	},
 	{
+		// 2026-12-06 neu als rundes Abzeichen mit Ring in Schwarz-Rot-Gold, oben „Artikel 8 GG“ (vorher Querformat mit
+		// Fassung -dunkel auf weißem Rechteck; alte Shop-Designs 360870008/360869973 zeigen noch das Querformat)
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 13 – DEMO/13-Motiv.af, banner-4000.af)
 		nr: 13,
 		name: 'DEMO',
 		themen: ['klare-kante'],
-		stichwoerter: ['Demo', 'Demonstration', 'Banner', 'Megafon', 'Mitmachen', 'Humor', 'lustig'],
+		stichwoerter: ['Demo', 'Demonstration', 'Artikel 8', 'Versammlungsfreiheit', 'Grundgesetz', 'Banner', 'Megafon', 'Mitmachen', 'Humor', 'lustig'],
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und weißen Hintergrund habe ich in Affinity gestaltet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360870008',
-		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Darunter d-wie-demokratie.de.',
+		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring und Schrift habe ich in Affinity gestaltet.',
+		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '-dunkel', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360869973', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
