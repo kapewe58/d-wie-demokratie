@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { motive, ohneSchatten, shopAktiv, shopStart } from '../data/motive';
+import { motive, ohneSchatten, shopAktiv, shopStart, qrFremd } from '../data/motive';
 import Werte from '../components/Werte.astro';
 import Layout from '../layouts/Layout.astro';
 // Wasserzeichen im Zitat-Kasten (Nachweis unter dem Kasten)
@@ -220,7 +220,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 					<span>
 						Motiv {motiv.nr}
 						{(motiv as { video?: string }).video && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
-						{(motiv as { qr?: string }).qr && <i class="zeichen qr" data-qr={(motiv as { qr?: string }).qr} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
+						{qrFremd(motiv) && <i class="zeichen qr" data-qr={qrFremd(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
 					</span>
 				</a>
 			</li>

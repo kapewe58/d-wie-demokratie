@@ -6,7 +6,7 @@
 // #beisteuern, #herunterladen und #shop auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, themen, themenVon } from '../../data/motive';
+import { motive, ohneSchatten, themen, themenVon, qrFremd } from '../../data/motive';
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
@@ -16,7 +16,7 @@ const einfach = (t: string) =>
 const anzahl = (id: string) => fertig.filter((m) => themenVon(m).includes(id)).length;
 // Motive mit Video findet auch die Suche nach „Video“ oder „Ton“
 const mitVideo = (m: (typeof motive)[number]) => Boolean((m as { video?: string }).video);
-const qrLink = (m: (typeof motive)[number]) => (m as { qr?: string }).qr;
+const qrLink = (m: (typeof motive)[number]) => qrFremd(m);
 const suchtext = (m: (typeof motive)[number]) =>
 	einfach([m.name, m.alt, ...((m as { stichwoerter?: string[] }).stichwoerter ?? []), mitVideo(m) ? 'Video Ton' : ''].join(' '));
 ---

@@ -467,6 +467,13 @@ export const motive = liste
 	})
 	.filter((motiv) => motiv.fassungen.length > 0 && motiv.fassungen[0].bild);
 
+// Ziel des QR-Codes nur, wenn es auf eine fremde Website führt (z. B. 27 → YouTube). Führt der QR-Code auf unsere eigene
+// Website (1 → Startseite, 16/17 → Video der Motivseite), gibt es weder das kleine QR-Zeichen noch „Link im QR-Code öffnen“
+export const qrFremd = (motiv: object) => {
+	const qr = (motiv as { qr?: string }).qr ?? '';
+	return /^https?:\/\/(www\.)?d-wie-demokratie\.de(\/|$)/.test(qr) ? '' : qr;
+};
+
 // ?v= mit einem Fingerabdruck der Datei: ändert sich das PDF, ist es eine neue Adresse und kein Browser zeigt die alte
 // Fassung aus seinem Zwischenspeicher (der Server erlaubt dort einen Tag)
 export const pdfLink = (nr: number, endung = '') => {
