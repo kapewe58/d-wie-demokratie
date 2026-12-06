@@ -17,7 +17,7 @@ import fotoReichstag from '../assets/flagge/1990-reichstag.jpg';
 // „foto: true“ blendet beim Bild den Hinweis „KI-generiert“ ein (Pflicht nach Art. 50 KI-Verordnung für KI-Fotos;
 // seit 2026-11-21 gibt es keine KI-Fotos mehr, später echte Fotos von Shirts usw. hier ergänzen).
 const querformate = import.meta.glob<{ default: ImageMetadata }>('../assets/slider/motiv-*.jpg', { eager: true });
-const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; breit?: boolean; tonQuellen?: boolean }[] = motive
+const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; qr?: string; breit?: boolean; tonQuellen?: boolean }[] = motive
 	.filter((m) => !m.bald && querformate[`../assets/slider/motiv-${m.nr}.jpg`])
 	// neuestes Motiv zuerst (wie die Vorschau und /motive/)
 	.sort((a, b) => b.nr - a.nr)
@@ -28,6 +28,8 @@ const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; 
 		text: `Motiv ${m.nr}`,
 		// Video mit Ton (Feld `video` in motive.ts): „▶ Video abspielen“ neben den Pfeilen, startet erst beim Klick
 		video: (m as { video?: string }).video,
+		// QR-Code, der auf eine fremde Website führt (z. B. 27 → YouTube): „Link im QR-Code öffnen“ unter „Motiv 27“
+		qr: qrFremd(m) || undefined,
 		// echte Tierstimmen mit Lizenz: kleine Nennung im Bild, solange das Video läuft (ausführlich auf /motive/)
 		tonQuellen: ((m as { tonQuellen?: unknown[] }).tonQuellen ?? []).length > 0,
 		// breiter als quadratisch (Motive 1, 2, 11, 13): auf dem Handy nicht beschneiden, sondern ganz zeigen
@@ -117,6 +119,15 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 						<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus" tabindex={i === 0 ? undefined : -1}>
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
 						</button>
+					</div>
+				)}
+				{/* QR-Code mit fremdem Ziel (nur ohne Video): Knopf an derselben Stelle wie „▶ Video abspielen“ */}
+				{bild.qr && !bild.video && (
+					<div class="video-knoepfe">
+						<a class="qr-knopf" href={bild.qr} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} data-umami-event="qr-link" data-umami-event-motiv={bild.motiv} data-umami-event-ort="startseite">
+							<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
+							<span class="play-wort">Link im QR-Code öffnen</span>
+						</a>
 					</div>
 				)}
 			</div>
@@ -284,7 +295,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 			folien[aktuell].classList.add('sichtbar');
 			links[aktuell].removeAttribute('tabindex');
 			// ▶ nur auf dem sichtbaren Bild per Tab erreichbar
-			folien.forEach((f, j) => f.querySelectorAll('.abspielen, .ton').forEach((k) => k.setAttribute('tabindex', j === aktuell ? '0' : '-1')));
+			folien.forEach((f, j) => f.querySelectorAll('.abspielen, .ton, .qr-knopf').forEach((k) => k.setAttribute('tabindex', j === aktuell ? '0' : '-1')));
 			if (fokusDrin) links[aktuell].focus();
 			if (hinweis) hinweis.hidden = !('foto' in folien[aktuell].dataset);
 		};
@@ -543,6 +554,32 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	.abspielen:hover,
 	.abspielen:focus-visible {
 		background: #e2e2e2;
+	}
+
+	/* „Link im QR-Code öffnen“ (z. B. Motiv 27), sieht aus wie auf der Motivseite */
+	.folie .qr-knopf {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		height: 40px;
+		padding: 0 1em 0 0.8em;
+		border-radius: 20px;
+		background: #f0f0f0;
+		color: var(--schwarz);
+		font-weight: bold;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.qr-knopf:hover,
+	.qr-knopf:focus-visible {
+		background: #e2e2e2;
+	}
+
+	.qr-knopf svg {
+		width: 1.2em;
+		height: 1.2em;
+		color: var(--rot);
 	}
 
 	.play-wort {
