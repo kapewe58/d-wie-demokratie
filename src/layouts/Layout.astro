@@ -582,19 +582,19 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		}
 	}
 
-	/* Platz in der Leiste (gemessen 2026-11-25): „Motive & Shop“ überall außer unter 340 px („Motive“);
-	   „Fragen“ heißt „FAQ“ unter 410 px und am Computer, wenn ein Reiter für die aktuelle Seite dazukommt */
+	/* Platz in der Leiste (neu gemessen 2026-12-06, seit der Reiter nur noch „Motive“ heißt): „Fragen“ passt ab 320 px;
+	   „FAQ“ nur, wenn ein Reiter für die aktuelle Seite dazukommt (z. B. „Datenschutz“), am Handy unter 340 px und am Computer */
 	.frage-kurz,
 	.motive-kurz {
 		display: none;
 	}
 
-	@media (max-width: 409px) {
-		.frage-lang {
+	@media (max-width: 339px) {
+		.mit-aktuell .frage-lang {
 			display: none;
 		}
 
-		.frage-kurz {
+		.mit-aktuell .frage-kurz {
 			display: inline;
 		}
 	}
