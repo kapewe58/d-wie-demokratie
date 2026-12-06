@@ -3,8 +3,10 @@
 import aufkleber from '../assets/aufkleber.png';
 import { Image } from 'astro:assets';
 import { anzahlVerbuendete } from '../data/verbuendete';
+import { anzahlAntworten } from '../data/fragen';
 import { motive } from '../data/motive';
-import logo from '../assets/menu1.jpeg';
+// seit 2026-12-06 nur das „D“ in Schwarz-Rot-Gold (aus menu1.jpeg ohne „wie Demokratie“ ausgeschnitten), spart Platz in der Leiste
+import logo from '../assets/logo-d.png';
 import SagEsWeiter from '../components/SagEsWeiter.astro';
 
 interface Props {
@@ -28,7 +30,7 @@ const reiter = ['/', '/haeufige-fragen/', '/verbuendete/', '/motive/'];
 // Menü ☰ oben rechts: alle Seiten, auch die ohne eigenen Reiter. Neue Seite = neuer Eintrag hier.
 const menue = [
 	{ href: '/', text: 'Startseite' },
-	{ href: '/haeufige-fragen/', text: 'Fragen' },
+	{ href: '/haeufige-fragen/', text: 'Antworten' },
 	{ href: '/verbuendete/', text: 'Verbündete' },
 	{ href: '/motive/', text: 'Motive' },
 	{ href: '/geschichte-unserer-flagge/', text: 'Kleine Geschichte unserer Flagge', kurz: 'Geschichte', handy: 'Geschichte' },
@@ -156,12 +158,12 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 			<div class="leiste">
 				<nav aria-label="Hauptnavigation" class:list={{ 'mit-aktuell': aktuell }}>
 					<a href="/" class="logo" aria-current={pfad === '/' ? 'page' : undefined} aria-label="Startseite">
-						<Image src={logo} alt="" width={103} densities={[1, 2, 3]} loading="eager" />
+						<Image src={logo} alt="" width={40} densities={[1, 2, 3]} loading="eager" />
 					</a>
-					<a href="/haeufige-fragen/" aria-current={pfad.startsWith('/haeufige-fragen') ? 'page' : undefined}><span class="frage-lang">Fragen</span><span class="frage-kurz">FAQ</span></a>
+					<a href="/haeufige-fragen/" aria-current={pfad.startsWith('/haeufige-fragen') ? 'page' : undefined}><span class="zahl zahl-antworten">{anzahlAntworten} </span>Antworten</a>
 					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}><span class="zahl">{anzahlVerbuendete} </span>Verbündete</a>
 					<a href="/motive/" class:list={{ 'nicht-am-handy': aktuell }} aria-current={pfad.startsWith('/motive') ? 'page' : undefined}>
-						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; wird es eng, heißt „Fragen“ „FAQ“ (siehe Stil .frage-kurz) */}
+						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; Zahlen vor „Antworten“, „Verbündete“ und „Motive“; Platz dafür schafft das schmale Logo (nur „D“) */}
 						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
 					{aktuell && (
@@ -586,57 +588,18 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		}
 	}
 
-	/* Platz in der Leiste (gemessen 2026-12-06): am Computer „FAQ“, wenn ein Reiter für die aktuelle Seite dazukommt */
-	.frage-kurz {
-		display: none;
-	}
 
-	/* seit 2026-12-06 mit Zahlen vor „Verbündete“ und „Motive“ (gemessen): „FAQ“ am Handy unter 375 px, mit Reiter für die
-	   aktuelle Seite (z. B. „Datenschutz“) unter 430 px; bis 380 px fällt dann auch die Zahl vor „Verbündete“ weg */
-	@media (max-width: 374px) {
-		.frage-lang {
+	/* Zahlen vor „Antworten“, „Verbündete“, „Motive“ (gemessen 2026-12-06 mit dem schmalen Logo): auf schmalen Handys fällt
+	   die Zahl vor „Antworten“ weg (unter 360 px), mit Reiter für die aktuelle Seite (z. B. „Datenschutz“) unter 390 px alle Zahlen */
+	@media (max-width: 359px) {
+		.zahl-antworten {
 			display: none;
 		}
-
-		.frage-kurz {
-			display: inline;
-		}
 	}
 
-	@media (max-width: 429px) {
-		.mit-aktuell .frage-lang {
-			display: none;
-		}
-
-		.mit-aktuell .frage-kurz {
-			display: inline;
-		}
-	}
-
-	@media (max-width: 380px) {
+	@media (max-width: 389px) {
 		.mit-aktuell .zahl {
 			display: none;
-		}
-
-		/* zwischen 346 und 380 px reicht es mit Reiter für die aktuelle Seite sonst nicht ganz: Logo etwas kleiner */
-		.mit-aktuell .logo img {
-			height: 28px;
-		}
-	}
-
-	@media (max-width: 345px) {
-		.mit-aktuell .logo img {
-			height: 24px;
-		}
-	}
-
-	@media (min-width: 700px) {
-		.mit-aktuell .frage-lang {
-			display: none;
-		}
-
-		.mit-aktuell .frage-kurz {
-			display: inline;
 		}
 	}
 
