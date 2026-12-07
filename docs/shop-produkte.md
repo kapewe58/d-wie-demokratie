@@ -127,3 +127,20 @@ Je zwei Designs mit derselben Produktliste wie Motiv 18 („für alle“ 44 Prod
 **Motiv 23 „Wähle nicht blauäugig!“:** nur eine Fassung (weiße Scheibe); Upload am 01.12. am täglichen Upload-Limit von Spreadshirt gescheitert, folgt.
 
 **Motiv 19 (01.12.2026 spätabends):** Die alten „Demokraten sind Demokraten“-Designs 360976429 und 360976385 sind depubliziert (Entwurf). Neues Design „Demokraten bleiben Demokraten“ (nur weiße Fassung) folgt am 02.12. wegen Upload-Limit, ebenso Motiv 23 und 24.
+
+## Minimalsortiment ab 07.12.2026 (neue Designs)
+
+Um Zeit zu sparen, bekommen neue Designs vorerst nur sechs Produkte, beide Fassungen (weiße Scheibe „für alle“ und transparent „für helle Produkte“).
+
+| Produkt | Weiß („für alle“) | Transparent („hell“) |
+|---|---|---|
+| Stanley/Stella Unisex Bio-T-Shirt CREATOR | alle Farben | nur helle: Karamell, Poolblau, Lila Traum, Aquablau, Weiß, Beige, Grau meliert, Pink, Pfirsich, Naturweiß |
+| Stanley/Stella Relaxed Rundhals Frauen Bio-T-Shirt SERENA | alle Farben | Weiß, Creme |
+| Stanley/Stella Unisex Bio-Hoodie CRUISER | alle Farben | Beige meliert, Lila Traum, Lavendel, Kieselblau, Weiß, Beige, Grau meliert, Hellrosa |
+| Stanley/Stella Bio-Stoffbeutel | alle Farben | Natur, Weiß |
+| Tasse | Weiß | Weiß |
+| Sticker Größe S (10 × 10 cm) | Mattweiß, Weiß glänzend (nicht Transparent) | Mattweiß, Weiß glänzend, Transparent glänzend |
+
+Regel für transparent: nur Stofffarben mit Helligkeit ≥ 0,6 und keine Gelb-/Gold-/Senf-/Orange-/Ockertöne (das Gold des Rings verschwindet sonst); Standardfarbe Weiß bzw. Natur. Name „<Titel> – Motiv N – hell“, Beschreibung endet mit „Für helle Produkte. Von d-wie-demokratie.de“, erster Tag „Für helle Produkte“.
+
+So eingerichtet am 07.12.2026 für 4, 5, 16, 17, 45 (alle 10 Designs veröffentlicht, Links in motive.ts). Spreadshirt erlaubt höchstens 10 Design-Uploads pro Tag.

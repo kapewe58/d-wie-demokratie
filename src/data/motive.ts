@@ -99,7 +99,7 @@ const liste = [
 	},
 	{
 		// 2026-12-06 neu aufgebaut: Schildkröte in Photoshop freigestellt (4-nur-schildkroete.png), in Affinity mit Ring
-		// Schwarz-Rot-Gold und neuer Schrift (4-motiv.af); weiß und transparent. Alter Shop-Link 360885974 entfernt.
+		// Schwarz-Rot-Gold und neuer Schrift (4-motiv.af); weiß und transparent. Alter Shop-Link 360885974 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 4,
 		name: 'Demokratie braucht Schutz',
 		themen: ['tiere', 'klassiker'],
@@ -108,12 +108,12 @@ const liste = [
 		entstehung: 'Die Schildkröte habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt, in Photoshop hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Eine Schildkröte, deren Panzer in Schwarz, Rot und Gold gestreift ist, blickt wachsam nach vorn, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schutz“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049075', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049079', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
-		// 2026-12-06 neu aufgebaut: Igel freigestellt (5-nur-igel.png), in Affinity mit Ring Schwarz-Rot-Gold und neuer Schrift (5-Motiv.af); alter Shop-Link 360885979 entfernt.
+		// 2026-12-06 neu aufgebaut: Igel freigestellt (5-nur-igel.png), in Affinity mit Ring Schwarz-Rot-Gold und neuer Schrift (5-Motiv.af); alter Shop-Link 360885979 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 5,
 		name: 'Demokratie braucht Stacheln',
 		themen: ['tiere', 'klassiker'],
@@ -130,8 +130,8 @@ const liste = [
 		],
 		alt: 'Ein Igel, dessen Stacheln von Schwarz über Rot zu Gold übergehen, blickt wachsam nach vorn, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Stacheln“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049110', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049155', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -234,7 +234,7 @@ const liste = [
 		themen: ['tiere', 'klare-kante'],
 		// Video mit Ton (1200 × 800 wie das Startseiten-Bild, Ende = Motivpose): ▶ auf der Startseite und in der Großansicht
 		video: '/video/motiv-16.mp4',
-		// 2026-12-06 QR-Code zum Video eingefügt (16-motiv.af); Shop-Links (360940165, 360940098) entfernt: die Designs haben noch keinen QR-Code
+		// 2026-12-06 QR-Code zum Video eingefügt (16-motiv.af); Shop-Links (360940165, 360940098) entfernt: die Designs hatten noch keinen QR-Code; 2026-12-07 neue Designs mit QR-Code weiß + transparent (je 6 Produkte, transparent nur helle Farben)
 		qr: 'https://d-wie-demokratie.de/motive/16/#abspielen',
 		stichwoerter: ['Hahn', 'Gockel', 'Vogel', 'Weckruf', 'Aufwachen', 'Krähen', 'Wachsam', 'Engagement', 'Freiheit', 'Mut', 'Haltung', 'Tiere', 'Bauernhof', 'Illustration', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
@@ -249,8 +249,8 @@ const liste = [
 		],
 		alt: 'Ein krähender Hahn mit Gefieder in Schwarz, Rot und Gold steht mit erhobenem Kopf auf einem Holzpfahl. Oben im Bogen „Aufwachen, Demokraten!“, rechts unten d-wie-demokratie.de, darüber ein QR-Code zum Video, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049085', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049164', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -271,7 +271,7 @@ const liste = [
 		stichwoerter: ['Einigkeit und Recht und Freiheit', 'Einigkeit', 'Recht', 'Freiheit', 'Nationalhymne', 'Amsel', 'Gimpel', 'Pirol', 'Vogel', 'Vögel', 'Singvögel', 'Vogelgesang', 'Gesang', 'Singen', 'Musizieren', 'Tiere', 'Natur', 'Frühling', 'Kupferstich', 'Vogelillustration', 'Zusammenhalt', 'Vielfalt', 'Gemeinschaft', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/17/#abspielen',
 		gestalter: 'klaus-p-wolf',
-		// Shop-Links (360940172, 360940149) am 2026-12-06 entfernt: die Designs zeigen noch den alten Titel
+		// Shop-Links (360940172, 360940149) am 2026-12-06 entfernt: die Designs zeigten noch den alten Titel; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben)
 		entstehung: 'Die drei Vögel habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet und bereinigt. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
 			{
@@ -284,8 +284,8 @@ const liste = [
 		],
 		alt: 'Eine schwarze Amsel, ein Gimpel mit roter Brust und ein goldgelber Pirol sitzen nebeneinander auf einem Zweig mit hellgrünen Blättern und singen, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Einigkeit · Recht · Freiheit“, unten ein QR-Code zum Video und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049166', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049168', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -426,8 +426,8 @@ const liste = [
 		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Eine alte Hexe mit rotem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049128', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049096', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 
