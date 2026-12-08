@@ -20,7 +20,7 @@ const liste = [
 		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto'],
 		// 2026-12-08 ersetzt durch v2 (nur D im Oval + Adresse, ohne QR-Code; 145 × 95 mm wie der Flyeralarm-Aufkleber).
 		// Die alten Fassungen sind ausgeblendet; vorher: qr 'https://d-wie-demokratie.de', Stichwort 'QR-Code',
-		// shop 360830677 (alte Fassung) und 360830721 (-dunkel). Neues Shop-Design für v2 steht noch aus.
+		// shop 360830677 (alte Fassung) und 360830721 (-dunkel). Shop-Designs v2 seit 2026-12-08: 361061817 (weiß), 361061858 (hell); die alten sind depubliziert.
 		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
 		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
 		gestalter: 'klaus-p-wolf',
@@ -37,8 +37,8 @@ const liste = [
 		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-v2.png / .pdf
 		varianten: [
 			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
-			{ endung: '-v2', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
-			{ endung: '-v2-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-v2', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061817', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-v2-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061858', text: 'Motiv mit transparentem Hintergrund.' },
 			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
 			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
 			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
