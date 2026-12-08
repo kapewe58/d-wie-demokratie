@@ -371,6 +371,7 @@ const liste = [
 	{
 		// Wieder online am 04.12.2026 mit dem aktuellen Export aus „Motiv 42 – Klimawahn II“; nur weiße Fassung.
 		nr: 42,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361064169',
 		name: '„Klimawahn!!!“ – Was spürst du?',
 		themen: ['klare-kante', 'natur'],
 		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Klimaerwärmung', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
@@ -422,9 +423,10 @@ const liste = [
 	{
 		// 2026-12-08; KI-Bild im Stil eines alten Kupferstichs (Barrikadenkampf mit Schwarz-Rot-Gold), in Photoshop auf 4000 px
 		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
-		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) braucht es eine eigene, kleinere Kopie.
+		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 48 – Freiheitskampf/)
 		nr: 48,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361064210',
 		name: 'Danke Freiheitskämpfer!',
 		themen: ['klare-kante'],
 		stichwoerter: ['Freiheitskampf', 'Freiheitskämpfer', 'Danke', 'Geschichte', 'Revolution', 'Barrikade', 'Märzrevolution', '1848', 'Freiheit', 'Flagge', 'Kupferstich', 'Illustration'],

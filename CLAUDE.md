@@ -74,7 +74,7 @@ Motif 29 restored on 2026-12-04 as “Demokraten halten zusammen” from the mat
 
 Motifs 43 and 44 restored on 2026-12-04 from the current Affinity PNG exports (4000 × 4000, sRGB, white versions), with regenerated slider previews and their redirects removed. No PDFs or shop links supplied.
 
-Motif 42 restored on 2026-12-04 from the current Affinity export: “„Klimawahn!!!“ – Was spürst du?”, white PNG (4000 × 4000, sRGB), regenerated slider preview, redirect removed. No PDFs or shop link supplied.
+Motif 42 restored on 2026-12-04 from the current Affinity export: “„Klimawahn!!!“ – Was spürst du?”, white PNG (4000 × 4000, sRGB), regenerated slider preview, redirect removed. No PDFs supplied. Spreadshop design since 2026-12-08: 361064169 (white, 6 products).
 
 Motif 23 restored on 2026-12-04 with current white and transparent Affinity PNG exports (4000 × 4000, sRGB), blue arrows instead of the question mark, new slider preview and updated descriptions. Redirect removed; old shop link omitted pending matching shop designs. No PDF exports supplied.
 
@@ -85,3 +85,5 @@ Motif 19 updated on 2026-12-04 from “Motiv 19 – Wir bleiben Demokraten”: m
 Sticker print files (since 2026-12-06): `public/download/d-wie-demokratie-motiv-<nr>-aufkleber-9cm.pdf` (100 × 100 mm incl. 5 mm bleed, ring 84 mm, cut circle 90 mm as spot colour „CUT“ = 100 % magenta, CMYK FOGRA39, 600 dpi, ink ≤ 300 %; built for WENZEL München for 4, 5, 18; since the same day also 16, 17). If the file exists, the motif page shows „Aufkleber Ø 9 cm: PDF für Druckereien“ under the first version (Umami `download-pdf`, motiv `<nr>-aufkleber-9cm`). Copies in `motive/` and iCloud `Motive/Aufkleber – WENZEL 9 cm`.
 
 Motif 1 replaced on 2026-12-08 by v2 (Affinity `d-wie-demokratie-motiv-1-v2.af`): only the black-red-gold D and „D-wie-Demokratie.de“ in a black oval ring, no QR code, 145 × 95 mm like the Flyeralarm oval sticker (ring 141 × 91 mm, 4 pt inside). Files `-v2.png/.pdf` and (same day) `-v2-transparent.png/.pdf` (141 × 91 mm, „Für helle Produkte“); the old versions (`''`, `-qr-weiss`, `-farbig`, `-dunkel`) are hidden with `versteckt`, files kept; `qr` and the old shop links removed, Spreadshop designs for v2 since the same day: 361061817 (`-v2`, white; Spreadshirt offers no white products and no stickers for it, standard colour black, black mug) and 361061858 (`-v2-transparent`, light products incl. sticker S); old designs 360830677/360830721 depublished. Slider `motiv-1.jpg` rebuilt from the v2 PNG.
+
+Motif 48 „Danke Freiheitskämpfer!“ added on 2026-12-08 (folder „Motiv 48 – Freiheitskampf“): AI image in the style of an old copper engraving that recalls the barricade fights of the March Revolution 1848 in Berlin (do not claim it shows a specific scene), white version only. The website PNG is lossless (18.5 MB); Spreadshop design 361064210 was uploaded as a 256-colour copy (3.5 MB) because of the 10 MB limit.
