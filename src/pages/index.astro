@@ -19,8 +19,8 @@ import fotoReichstag from '../assets/flagge/1990-reichstag.jpg';
 const querformate = import.meta.glob<{ default: ImageMetadata }>('../assets/slider/motiv-*.jpg', { eager: true });
 const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; qr?: string; breit?: boolean; tonQuellen?: boolean }[] = motive
 	.filter((m) => !m.bald && querformate[`../assets/slider/motiv-${m.nr}.jpg`])
-	// neuestes Motiv zuerst (wie die Vorschau und /motive/)
-	.sort((a, b) => b.nr - a.nr)
+	// immer zuerst Motiv 1 (unser Klassiker), danach das neueste Motiv und dann absteigend (Wunsch von Klaus, 2026-12-08)
+	.sort((a, b) => (a.nr === 1 ? -1 : b.nr === 1 ? 1 : b.nr - a.nr))
 	.map((m) => ({
 		src: querformate[`../assets/slider/motiv-${m.nr}.jpg`].default,
 		motiv: m.nr,
