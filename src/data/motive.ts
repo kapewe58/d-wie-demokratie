@@ -17,9 +17,10 @@ const liste = [
 		nr: 1,
 		name: 'D wie Demokratie',
 		themen: ['klassiker'],
-		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto', 'QR-Code'],
-		// wohin der QR-Code im Motiv führt (aus dem PNG ausgelesen); die Seiten zeigen ein QR-Zeichen, das diesen Link öffnet
-		qr: 'https://d-wie-demokratie.de',
+		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto'],
+		// 2026-12-08 ersetzt durch v2 (nur D im Oval + Adresse, ohne QR-Code; 145 × 95 mm wie der Flyeralarm-Aufkleber).
+		// Die alten Fassungen sind ausgeblendet; vorher: qr 'https://d-wie-demokratie.de', Stichwort 'QR-Code',
+		// shop 360830677 (alte Fassung) und 360830721 (-dunkel). Neues Shop-Design für v2 steht noch aus.
 		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
 		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
 		gestalter: 'klaus-p-wolf',
@@ -32,30 +33,16 @@ const liste = [
 				seit: '2026-11-25',
 			},
 		],
-		alt: 'Ein großes D in Schwarz-Rot-Gold, darunter „wie Demokratie“ und die Adresse d-wie-demokratie.de, rechts ein QR-Code, in einem Oval wie beim Länderkennzeichen am Auto.',
-		// shop: „Zum Shop“ bei diesem Motiv (Design im Spreadshop, Nummer = mainDesignId); eine Fassung kann ein eigenes shop haben
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360830677',
-		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-qr-weiss.png / .pdf
+		alt: 'Ein großes D in Schwarz-Rot-Gold, darunter die Adresse D-wie-Demokratie.de, in einem schwarz umrandeten weißen Oval wie beim Länderkennzeichen am Auto.',
+		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-v2.png / .pdf
 		varianten: [
 			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
-			{ endung: '', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
-			{
-				endung: '-qr-weiss',
-				name: 'Für helle Produkte',
-				text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.',
-			},
-			{
-				endung: '-farbig',
-				name: 'Für mittlere Produkte',
-				versteckt: true,
-				text: 'Rand und Schrift weiß, QR-Code auf weißem Feld. Für farbige Textilien wie Blau, Grün oder Grau.',
-			},
-			{
-				endung: '-dunkel',
-				name: 'Für dunkle Produkte',
-				shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360830721',
-				text: 'Motiv mit transparentem Hintergrund. Rand und Schrift weiß, QR-Code auf weißem Feld und ein feiner weißer Rand um das D.',
-			},
+			{ endung: '-v2', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
+			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
+			{ endung: '-farbig', name: 'Für mittlere Produkte', versteckt: true, text: 'Rand und Schrift weiß, QR-Code auf weißem Feld. Für farbige Textilien wie Blau, Grün oder Grau.' },
+			{ endung: '-dunkel', name: 'Für dunkle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund. Rand und Schrift weiß, QR-Code auf weißem Feld und ein feiner weißer Rand um das D.' },
 		],
 	},
 	{
