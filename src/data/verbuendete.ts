@@ -30,7 +30,7 @@ export const verbuendete: Verbuendeter[] = [
 	{ name: 'Dr. Jonas Kvarnström', art: 'person', seit: '2026-11-25', zusatz: 'Musikschulleiter, München', url: 'https://jonaskvarnstrom.com', zitat: 'Um auch in Zukunft frei entscheiden zu können.' },
 	{ name: 'Lisa Bahnmüller', art: 'person', seit: '2026-11-30', zusatz: 'Bad Heilbrunn', zitat: 'In Zeiten wie diesen ist die Demokratie mehr als wichtig!' },
 	{ name: 'Heike L.', art: 'person', seit: '2026-12-05', zusatz: 'Kauffrau, München', zitat: 'Weil nur Demokratie Teilhabe und Rechtsstaatlichkeit sichern kann.' },
-	{ name: 'Knut Amberg', art: 'person', seit: '2026-12-06', zusatz: 'Zahnarzt, München', url: 'https://www.solln44.de', zitat: 'Es ist Zeit, Farbe zu bekennen!' },
+	{ name: 'Knut Amberg', art: 'person', seit: '2026-12-06', zusatz: 'Zahnarzt, München', url: 'https://www.solln44.de', zitat: 'Es ist Zeit Farbe zu bekennen!' },
 ];
 
 // Zahl oben in der Kopfleiste vor „Verbündete“: alle Einträge, Klaus als Initiator eingeschlossen (sein Wunsch, 2026-12-06)
