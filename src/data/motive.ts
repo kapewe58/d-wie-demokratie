@@ -38,6 +38,7 @@ const liste = [
 		varianten: [
 			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
 			{ endung: '-v2', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-v2-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
 			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
 			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
