@@ -26,13 +26,13 @@ const ogImage = new URL(vorschau?.src ?? '/aufkleber-d-wie-demokratie.png', Astr
 // Zahlen vor „Verbündete“ und „Motive“ in der Leiste (fertige Motive ohne Entwürfe, wie auf /motive/)
 const anzahlMotive = motive.filter((m) => !m.bald).length;
 // Reihenfolge der Reiter, für das Wischen auf dem Handy und die Richtung der Animation
-const reiter = ['/', '/haeufige-fragen/', '/verbuendete/', '/motive/'];
+const reiter = ['/', '/haeufige-fragen/', '/motive/', '/verbuendete/'];
 // Menü ☰ oben rechts: alle Seiten, auch die ohne eigenen Reiter. Neue Seite = neuer Eintrag hier.
 const menue = [
 	{ href: '/', text: 'Startseite' },
 	{ href: '/haeufige-fragen/', text: 'Antworten' },
-	{ href: '/verbuendete/', text: 'Verbündete' },
 	{ href: '/motive/', text: 'Motive' },
+	{ href: '/verbuendete/', text: 'Verbündete' },
 	{ href: '/geschichte-unserer-flagge/', text: 'Kleine Geschichte unserer Flagge', kurz: 'Geschichte', handy: 'Geschichte' },
 	// Anmeldung steht unten auf jeder Seite mit Teilen-Kasten; auf den anderen (Impressum usw.) zur Startseite
 	{ href: teilen ? '#neuigkeiten' : '/#neuigkeiten', text: 'Neuigkeiten per E-Mail' },
@@ -161,11 +161,11 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						<Image src={logo} alt="" width={40} densities={[1, 2, 3]} loading="eager" />
 					</a>
 					<a href="/haeufige-fragen/" aria-current={pfad.startsWith('/haeufige-fragen') ? 'page' : undefined}><span class="zahl zahl-antworten">{anzahlAntworten} </span>Antworten</a>
-					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}><span class="zahl">{anzahlVerbuendete} </span>Verbündete</a>
 					<a href="/motive/" class:list={{ 'nicht-am-handy': aktuell }} aria-current={pfad.startsWith('/motive') ? 'page' : undefined}>
 						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; Zahlen vor „Antworten“, „Verbündete“ und „Motive“; Platz dafür schafft das schmale Logo (nur „D“) */}
 						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
+					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}><span class="zahl">{anzahlVerbuendete} </span>Verbündete</a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
