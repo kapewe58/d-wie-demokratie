@@ -210,8 +210,8 @@ const liste = [
 		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062316', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062369', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -304,8 +304,8 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
 		alt: '„WIR SIND DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „SIND“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes D in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
+			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062319', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062287', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
 		],
 	},
 	{
@@ -348,8 +348,8 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
 		alt: 'Oben im Bogen „Hassen macht blind“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
+			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062371', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062373', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
 		],
 	},
 
@@ -383,6 +383,7 @@ const liste = [
 		// (seit 20:36 Fassung V2 ohne Sprechblase; V1 mit Sprechblase in Alte Fassungen)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 43 – Endlich frei sein/)
 		nr: 43,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360998960',
 		name: '„Endlich frei sein“ – Zu Straftaten?',
 		themen: ['klare-kante', 'fragen'],
 		stichwoerter: ['Endlich frei sein', 'Freiheit', 'Frei sein', 'Straftaten', 'Recht', 'Gesetz', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
