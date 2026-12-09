@@ -190,9 +190,10 @@ const liste = [
 	},
 	{
 		// 2026-12-09 neu aus Affinity: Ring in Schwarz-Rot-Gold, Schrift in zwei Bögen; nur mit weißem Hintergrund (Klaus).
-		// Altes Shop-Design 360886052 zeigt noch die alte Fassung, Link entfernt bis zum neuen Design
+		// Shop-Design 361077177 (2026-12-09, 6 Produkte); altes Design 360886052 depubliziert
 		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 12 – Hinschauen Zuhören Mund aufmachen/Drei Schimpansen für Demokratie.af)
 		nr: 12,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077177',
 		name: 'Hinschauen. Zuhören. Mund aufmachen.',
 		themen: ['tiere'],
 		stichwoerter: ['Zivilcourage', 'drei Affen', 'Affen', 'Schimpansen', 'Meinungsfreiheit', 'Mitreden', 'drei Weisheiten', 'Tiere', 'Kupferstich'],
@@ -426,7 +427,7 @@ const liste = [
 	{
 		// 2026-12-09; KI-Bild einer wehenden Flagge mit eingestickter Schrift „Ich wehe für Demokratie“, in Photoshop auf 4000 px
 		// hochgerechnet; in Affinity Ring, Schrift und Kreismaske. Zwei Fassungen; die Fahne in der transparenten Fassung voll deckend
-		// (Quelle hatte 98,8 % Deckkraft, in Affinity doppelt gelegt und zusammengelegt). Beide PNGs über 10 MB: für Spreadshirt kleinere Kopie nötig
+		// (Quelle hatte 98,8 % Deckkraft, in Affinity doppelt gelegt und zusammengelegt). Beide PNGs über 10 MB: für Spreadshirt Kopien mit leicht gerundeten Farbwerten (8,2/8,4 MB) hochgeladen, Designs 361077181 (weiß) / 361077253 (hell)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/flagge-weht.af)
 		nr: 46,
 		name: 'Ich wehe für Demokratie',
@@ -436,8 +437,8 @@ const liste = [
 		entstehung: 'Die wehende Flagge mit der Schrift ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet. Ring und Schrift im Bogen habe ich in Affinity gestaltet.',
 		alt: 'Eine wehende Flagge in Schwarz, Rot und Gold an einer Fahnenstange, darauf wie eingestickt „Ich wehe für Demokratie“, „Ich“ in Gold, der Rest in Schwarz. Oben in zwei Bögen „Flagge zeigen gegen Blau“, „Blau“ in hellem Blau, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077181', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077253', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
