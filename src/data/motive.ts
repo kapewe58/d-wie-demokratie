@@ -424,6 +424,23 @@ const liste = [
 		],
 	},
 	{
+		// 2026-12-09; KI-Bild einer wehenden Flagge mit eingestickter Schrift „Ich wehe für Demokratie“, in Photoshop auf 4000 px
+		// hochgerechnet; in Affinity Ring, Schrift und Kreismaske. Zwei Fassungen; die Fahne in der transparenten Fassung voll deckend
+		// (Quelle hatte 98,8 % Deckkraft, in Affinity doppelt gelegt und zusammengelegt). Beide PNGs über 10 MB: für Spreadshirt kleinere Kopie nötig
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/flagge-weht.af)
+		nr: 46,
+		name: 'Ich wehe für Demokratie',
+		themen: ['klassiker', 'klare-kante'],
+		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'gegen Rechts', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die wehende Flagge mit der Schrift ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet. Ring und Schrift im Bogen habe ich in Affinity gestaltet.',
+		alt: 'Eine wehende Flagge in Schwarz, Rot und Gold an einer Fahnenstange, darauf wie eingestickt „Ich wehe für Demokratie“, „Ich“ in Gold, der Rest in Schwarz. Oben in zwei Bögen „Flagge zeigen gegen Rechts“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
 		// 2026-12-08; KI-Bild im Stil eines alten Kupferstichs (Barrikadenkampf mit Schwarz-Rot-Gold), in Photoshop auf 4000 px
 		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
 		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
