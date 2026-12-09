@@ -189,14 +189,16 @@ const liste = [
 		alt: 'Drei flauschige Entenküken in Schwarz, Rot und Gold sitzen dicht nebeneinander und schnattern fröhlich, gezeichnet im Stil eines alten Kupferstichs. Darüber im Bogen „Entchen gut, alles gut“, darunter d-wie-demokratie.de, in einem Oval.',
 	},
 	{
+		// 2026-12-09 neu aus Affinity: Ring in Schwarz-Rot-Gold, Schrift in zwei Bögen; nur mit weißem Hintergrund (Klaus).
+		// Altes Shop-Design 360886052 zeigt noch die alte Fassung, Link entfernt bis zum neuen Design
+		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 12 – Hinschauen Zuhören Mund aufmachen/Drei Schimpansen für Demokratie.af)
 		nr: 12,
 		name: 'Hinschauen. Zuhören. Mund aufmachen.',
 		themen: ['tiere'],
 		stichwoerter: ['Zivilcourage', 'drei Affen', 'Affen', 'Schimpansen', 'Meinungsfreiheit', 'Mitreden', 'drei Weisheiten', 'Tiere', 'Kupferstich'],
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360886052',
-		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben im Bogen „Hinschauen. Zuhören. Mund aufmachen.“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		entstehung: 'Das Bild habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring und Schrift habe ich in Affinity gestaltet.',
+		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben in zwei Bögen „Hinschauen. Zuhören“ und „Mund aufmachen“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-06 neu als rundes Abzeichen mit Ring in Schwarz-Rot-Gold, oben „Artikel 8 GG“ (vorher Querformat mit
