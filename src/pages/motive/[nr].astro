@@ -54,6 +54,11 @@ const erstesThema = meineThemen[0];
 const verwandte = erstesThema
 	? motive.filter((x) => !x.bald && x.nr !== motiv.nr && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.nr - x.nr).slice(0, 8)
 	: [];
+// Shop-Link je Fassung für das runde T-Shirt: erste Fassung notfalls mit dem Link des Motivs, weitere nur mit eigenem Link
+const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g.shop ?? m.shop) : g.shop) ?? '') : '');
+// sichtbare Beschriftung der Fassungs-Links (die Namen in motive.ts bleiben, an ihnen hängt die Farbe der T-Shirts)
+const beschriftung = (name?: string) =>
+	name === 'Für alle Produkte' ? 'Weißer Hintergrund' : name === 'Für helle Produkte' ? 'Transparenter Hintergrund' : (name ?? '');
 const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` : '');
 ---
 
@@ -79,13 +84,41 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				<span>Motiv {motiv.nr}</span>
 				<a class="pfeil" href={`/motive/${weiterRund}/`} rel="next" aria-label={`Nächstes Motiv (Motiv ${weiterRund})`}>›</a>
 			</nav>
-			{/* Fassungen umschalten, mittig unter „‹ Motiv N von M ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript) */}
+			{/* Fassungen umschalten, mittig unter „‹ Motiv N ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript); neben jedem
+			    Textknopf ein rundes T-Shirt, das direkt die Produkte dieser Fassung im Shop öffnet (grau = für alle, weiß = für helle
+			    Produkte; seit 2026-12-09 statt des gelben Knopfs „Motiv im Non-Profit-Shop ansehen“) */}
 			{motiv.fassungen.length > 1 && (
 				<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
-					{motiv.fassungen.map((g, k) => (
-						<button type="button" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{g.name}</button>
-					))}
+					{/* zwei Fassungen: Text links, beide T-Shirts zusammen in der Mitte, Text rechts (seit 2026-12-09) */}
+					{motiv.fassungen.map((g, k) => {
+						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{beschriftung(g.name)}</button>;
+						const shirt = shopVon(g, k) && (
+							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${g.name} im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={g.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
+								<span class="sr-only">{g.name} im Non-Profit-Shop ansehen</span>
+							</a>
+						);
+						if (motiv.fassungen.length === 2) {
+							if (k === 0) return <>{knopf}<span class="shirts">{shirt}{shopVon(motiv.fassungen[1], 1) && (
+								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${motiv.fassungen[1].name} im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={motiv.fassungen[1].name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
+									<span class="sr-only">{motiv.fassungen[1].name} im Non-Profit-Shop ansehen</span>
+								</a>
+							)}</span></>;
+							return knopf;
+						}
+						return <span class="paar">{knopf}{shirt}</span>;
+					})}
 				</div>
+			)}
+			{/* nur eine Fassung: an derselben Stelle nur das graue T-Shirt zum Shop */}
+			{motiv.fassungen.length === 1 && shopVon(f, 0) && (
+				<p class="fassung-knoepfe">
+					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title="Im Non-Profit-Shop ansehen" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort="motivseite">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
+						<span class="sr-only">Im Non-Profit-Shop ansehen</span>
+					</a>
+				</p>
 			)}
 			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
 			{/* nur wenn der QR-Code woandershin führt (z. B. 27 → YouTube); auf unsere eigene Website (1 → Startseite,
@@ -122,7 +155,8 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 					</p>
 				</details>
 			)}
-			{f.text && <p class="fassung-text">{f.text}</p>}
+			{/* Erklärzeile der Fassung („Motiv mit weißem Hintergrund.“) seit 2026-12-09 ausgeblendet: das sagen jetzt die Links oben;
+			    die Texte bleiben in motive.ts */}
 			<ul class="links">
 				<li>
 					<a href={f.bild!.src} download={`d-wie-demokratie-motiv-${motiv.nr}${f.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.nr}${f.endung}`}>
@@ -146,11 +180,6 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 					</li>
 				)}
 			</ul>
-			{shopAktiv && (f.shop ?? m.shop) && (
-				<a class="shop-knopf" href={f.shop ?? m.shop} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr}>
-					Motiv im Non-Profit-Shop ansehen
-				</a>
-			)}
 		</section>
 	))}
 
@@ -454,7 +483,8 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.4em;
+		align-items: center;
+		gap: 0.4em 0.7em;
 		margin: 12px 0 0;
 	}
 
@@ -462,20 +492,65 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 		display: none;
 	}
 
-	.fassung-knoepfe button {
-		padding: 0.35em 0.9em;
-		border: 1px solid #bbb;
-		border-radius: 999px;
-		background: #fff;
+	/* Fassungen als Links: gewählte fett ohne Unterstrich, die andere unterstrichen */
+	.fassung-knoepfe .fassung-link {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
 		font: inherit;
 		font-size: 0.9em;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
 		cursor: pointer;
 	}
 
-	.fassung-knoepfe button[aria-pressed='true'] {
-		border-color: var(--schwarz);
-		background: var(--schwarz);
-		color: #fff;
+	.fassung-knoepfe .fassung-link:hover {
+		color: var(--rot);
+	}
+
+	.shirts {
+		display: inline-flex;
+		gap: 0.3em;
+	}
+
+	/* Textknopf und sein T-Shirt bleiben beim Umbrechen zusammen */
+	.paar {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+	}
+
+	/* rundes T-Shirt: öffnet die Produkte dieser Fassung im Shop (neuer Tab) */
+	.shirt-knopf {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.1em;
+		height: 2.1em;
+		border-radius: 50%;
+		background: #f0f0f0;
+	}
+
+	.shirt-knopf:hover {
+		background: #e0e0e0;
+	}
+
+	/* T-Shirt der gewählten Fassung: dünner schwarzer Ring, passend zum fetten Text */
+	.shirt-knopf.aktiv {
+		box-shadow: 0 0 0 1.5px var(--schwarz);
+	}
+
+	.shirt-knopf svg {
+		width: 1.25em;
+		height: 1.25em;
+	}
+
+	.fassung-knoepfe .fassung-link[aria-pressed='true'] {
+		font-weight: bold;
+		text-decoration: none;
+		color: var(--schwarz);
+		cursor: default;
 	}
 
 	.bild {
@@ -506,22 +581,6 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 	.links a {
 		color: inherit;
 		font-weight: bold;
-	}
-
-	.shop-knopf {
-		display: block;
-		margin: 0.6em 0 0;
-		padding: 0.75em 1em;
-		border-radius: 8px;
-		background: var(--gold);
-		color: var(--schwarz);
-		font-weight: bold;
-		text-align: center;
-		text-decoration: none;
-	}
-
-	.shop-knopf:hover {
-		filter: brightness(0.95);
 	}
 
 	/* Video wie auf der Startseite (Stile von dort übernommen) */

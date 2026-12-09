@@ -478,6 +478,13 @@ export const motive = liste
 export const shopLinkVon = (motiv: { shop?: string; fassungen?: { shop?: string }[] }) =>
 	shopAktiv ? (motiv.fassungen?.[0]?.shop ?? motiv.shop ?? '') : '';
 
+// zweites, weißes T-Shirt daneben: Shop-Link der Fassung „Für helle Produkte“ (transparent), falls es eine eigene gibt
+export const shopHellVon = (motiv: { shop?: string; fassungen?: { name?: string; shop?: string }[] }) => {
+	if (!shopAktiv) return '';
+	const hell = motiv.fassungen?.slice(1).find((f) => f.name === 'Für helle Produkte' && f.shop)?.shop ?? '';
+	return hell && hell !== shopLinkVon(motiv) ? hell : '';
+};
+
 export const qrFremd = (motiv: object) => {
 	const qr = (motiv as { qr?: string }).qr ?? '';
 	return /^https?:\/\/(www\.)?d-wie-demokratie\.de(\/|$)/.test(qr) ? '' : qr;
