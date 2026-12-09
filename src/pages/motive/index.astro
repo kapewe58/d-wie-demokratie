@@ -61,12 +61,10 @@ const suchtext = (m: (typeof motive)[number]) =>
 	</script>
 	<h1>Unsere Motive</h1>
 	<p class="lead links">
-		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
+		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
 		<a href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
+		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
 		<a href="/haeufige-fragen/#beisteuern">Selbst Motive liefern</a>
-	</p>
-	<p class="aufkleber-kasten">
-		<strong>Aufkleber geschenkt:</strong> Du teilst unsere Werte und Ziele? Dann schenken wir dir Aufkleber mit unseren Motiven. <a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Mehr erfahren →</a>
 	</p>
 
 	<label class="suche">
@@ -288,21 +286,6 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 	/* Themen links, Reihenfolge-Knopf rechts in derselben Zeile */
 	/* Angebot an Vereine: Kasten mit goldenem Rand über den Motiven */
-	.aufkleber-kasten {
-		margin: 0 0 1em;
-		padding: 0.7em 1em;
-		border: 2px solid var(--gold);
-		border-radius: 10px;
-		background: #fffbea;
-		line-height: 1.45;
-	}
-
-	.aufkleber-kasten a {
-		color: inherit;
-		font-weight: bold;
-		white-space: nowrap;
-	}
-
 	.leiste {
 		display: flex;
 		align-items: flex-start;
