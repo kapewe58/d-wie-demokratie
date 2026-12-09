@@ -323,7 +323,7 @@ const liste = [
 		],
 	},
 	{
-		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop folgt.
+		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop seit 09.12.2026 nur hell (361068191), weiß 361068283 wird noch von Spreadshirt geprüft.
 		nr: 25,
 		name: 'Demokratisch gewählt / undemokratische Ziele',
 		themen: ['klare-kante'],
@@ -333,7 +333,7 @@ const liste = [
 		alt: '„Demokratisch gewählt undemokratische Ziele“ in schwarzer, fetter Schrift auf vier Zeilen, darüber und darunter jeweils ein gebogener blauer Pfeil. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068191', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
 		],
 	},
 	{
@@ -354,7 +354,7 @@ const liste = [
 	},
 
 	{
-		// Neue Fassungen vom 04.12.2026 aus „Motiv 29 – Demokraten halten zusammen“; Shop folgt.
+		// Neue Fassungen vom 04.12.2026 aus „Motiv 29 – Demokraten halten zusammen“; Shop seit 09.12.2026.
 		nr: 29,
 		name: 'Demokraten halten zusammen',
 		themen: ['wer-ist-demokrat'],
@@ -363,8 +363,8 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
 		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
+			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068192', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068193', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
 		],
 	},
 
@@ -396,6 +396,7 @@ const liste = [
 		// 2026-12-02 abends; Aufbau wie 43: Spruch in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 44 – Endlich wieder sagen/)
 		nr: 44,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360998887',
 		name: '„Endlich wieder sagen dürfen, was man will“ – Ungestrafte Beleidigungen?',
 		themen: ['klare-kante', 'fragen'],
 		stichwoerter: ['Meinungsfreiheit', 'Sagen dürfen', 'Beleidigung', 'Beleidigungen', 'Hetze', 'Respekt', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
