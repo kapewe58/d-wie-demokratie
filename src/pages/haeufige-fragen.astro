@@ -52,6 +52,31 @@ const kategorien = [
 				Schreib einfach an <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">info@d-wie-demokratie.de</a>
 			</p>
 		</details>
+		<details data-kategorie="shop" id="shop">
+			<summary><h2>Kann ich T-Shirts mit den Motiven kaufen?</h2></summary>
+			<p>
+				<strong>Ja.</strong> In unserem Shop gibt es T-Shirts, Hoodies, Mützen, Taschen, Tassen, Trinkflaschen, Sticker, Magnete, Poster und
+				mehr mit unseren Motiven; die Kleidung ist fast ganz von Stanley/Stella, aus Bio-Baumwolle oder recyceltem Material. Bei jedem Motiv auf der Seite <a href="/motive/">Motive</a> führt „Motiv im Non-Profit-Shop ansehen“ direkt zu den passenden
+				Produkten.
+			</p>
+			<p>
+				Spreadshirt aus Leipzig druckt erst, wenn du bestellst, verschickt und rechnet ab und ist dein
+				Vertragspartner. Passt etwas nicht, kannst du es innerhalb von 30 Tagen zurückschicken oder umtauschen. Bei
+				Fragen zu Bestellung oder Lieferung hilft dir der Kundenservice von Spreadshirt.
+				<a href="#umwelt">Wie umweltfreundlich sind die Produkte?</a>
+			</p>
+			<p>
+				<strong>Wir verdienen daran nichts.</strong> Unser Shop ist als Non-Profit-Shop eingerichtet: Du zahlst nur
+				den Preis von Spreadshirt, ohne Aufschlag für uns.
+			</p>
+			<p>
+				Unabhängig davon kannst du alle Motive jederzeit <a href="#herunterladen">kostenlos herunterladen</a> und
+				selbst drucken oder drucken lassen.
+			</p>
+			<p>
+				<a class="knopf-schwarz" href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="frage">Zum Shop</a>
+			</p>
+		</details>
 		<details data-kategorie="allgemein" id="warum" open>
 			<summary><h2>Was ist d-wie-demokratie.de?</h2></summary>
 
@@ -303,32 +328,6 @@ const kategorien = [
 			Wir nehmen keine Spenden an, und auch am <a href="#shop">Shop</a> verdienen wir nichts: Er ist als Non-Profit-Shop
 			eingerichtet, du zahlst nur den Preis von Spreadshirt, ohne Aufschlag für uns.
 		</p>
-		</details>
-
-		<details data-kategorie="shop" id="shop">
-			<summary><h2>Kann ich fertige Produkte mit den Motiven kaufen?</h2></summary>
-			<p>
-				<strong>Ja.</strong> In unserem Shop bei Spreadshirt gibt es T-Shirts, Hoodies, Mützen, Taschen, Tassen, Trinkflaschen, Sticker, Magnete, Poster und
-				mehr mit unseren Motiven; die Kleidung ist fast ganz von Stanley/Stella, aus Bio-Baumwolle oder recyceltem Material. Bei jedem Motiv auf der Seite <a href="/motive/">Motive</a> führt „Motiv im Non-Profit-Shop ansehen“ direkt zu den passenden
-				Produkten.
-			</p>
-			<p>
-				Spreadshirt aus Leipzig druckt erst, wenn du bestellst, verschickt und rechnet ab und ist dein
-				Vertragspartner. Passt etwas nicht, kannst du es innerhalb von 30 Tagen zurückschicken oder umtauschen. Bei
-				Fragen zu Bestellung oder Lieferung hilft dir der Kundenservice von Spreadshirt.
-				<a href="#umwelt">Wie umweltfreundlich sind die Produkte?</a>
-			</p>
-			<p>
-				<strong>Wir verdienen daran nichts.</strong> Unser Shop ist als Non-Profit-Shop eingerichtet: Du zahlst nur
-				den Preis von Spreadshirt, ohne Aufschlag für uns.
-			</p>
-			<p>
-				Unabhängig davon kannst du alle Motive jederzeit <a href="#herunterladen">kostenlos herunterladen</a> und
-				selbst drucken oder drucken lassen.
-			</p>
-			<p>
-				<a class="knopf-schwarz" href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="frage">Zum Shop</a>
-			</p>
 		</details>
 
 		<details data-kategorie="shop" id="umwelt">
@@ -698,7 +697,9 @@ const kategorien = [
 		}
 	}
 
+	/* negativer Abstand: zugeklappt stoßen sonst die Abstände der Absätze davor und danach zusammen (doppelte Lücke) */
 	.werte-ziele {
+		margin-top: -1em;
 		display: grid;
 		grid-template-rows: 1fr;
 		transition: grid-template-rows 0.3s ease;
@@ -713,6 +714,11 @@ const kategorien = [
 		overflow: hidden;
 		margin-left: -1em;
 		padding-left: 1em;
+	}
+
+	/* aufgeklappt: kein doppelter Abstand zum nächsten Absatz */
+	.werte-ziele-innen > :global(:last-child) {
+		margin-bottom: 0;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
