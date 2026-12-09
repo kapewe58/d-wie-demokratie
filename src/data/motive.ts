@@ -476,12 +476,17 @@ export const motive = liste
 // Website (1 → Startseite, 16/17 → Video der Motivseite), gibt es weder das kleine QR-Zeichen noch „Link im QR-Code öffnen“
 // Shop-Link für das kleine graue T-Shirt unter den Vorschaubildern (/motive/ und Startseite): erste sichtbare Fassung,
 // sonst der Link des Motivs; leer, wenn es keinen gibt oder der Shop ausgeschaltet ist (seit 2026-12-09)
-export const shopLinkVon = (motiv: { shop?: string; fassungen?: { shop?: string }[] }) =>
+// ist schon die erste Fassung „Für helle Produkte“ (transparent, z. B. Motiv 2), gibt es kein graues, sondern nur das weiße T-Shirt
+const nurHell = (motiv: { fassungen?: { name?: string }[] }) => motiv.fassungen?.[0]?.name === 'Für helle Produkte';
+const ersterShop = (motiv: { shop?: string; fassungen?: { shop?: string }[] }) =>
 	shopAktiv ? (motiv.fassungen?.[0]?.shop ?? motiv.shop ?? '') : '';
+export const shopLinkVon = (motiv: { shop?: string; fassungen?: { name?: string; shop?: string }[] }) =>
+	nurHell(motiv) ? '' : ersterShop(motiv);
 
 // zweites, weißes T-Shirt daneben: Shop-Link der Fassung „Für helle Produkte“ (transparent), falls es eine eigene gibt
 export const shopHellVon = (motiv: { shop?: string; fassungen?: { name?: string; shop?: string }[] }) => {
 	if (!shopAktiv) return '';
+	if (nurHell(motiv)) return ersterShop(motiv);
 	const hell = motiv.fassungen?.slice(1).find((f) => f.name === 'Für helle Produkte' && f.shop)?.shop ?? '';
 	return hell && hell !== shopLinkVon(motiv) ? hell : '';
 };

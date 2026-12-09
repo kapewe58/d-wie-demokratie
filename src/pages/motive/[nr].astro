@@ -59,7 +59,12 @@ const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g
 // sichtbare Beschriftung der Fassungs-Links (die Namen in motive.ts bleiben, an ihnen hängt die Farbe der T-Shirts)
 const beschriftung = (name?: string) =>
 	name === 'Für alle Produkte' ? 'Weißer Hintergrund' : name === 'Für helle Produkte' ? 'Transparenter Hintergrund' : (name ?? '');
-const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` : '');
+// auf Handys (unter 700 px) kürzer: „Weiß“ / „Transparent“ (seit 2026-12-09)
+const kurzName = (name?: string) =>
+	name === 'Für alle Produkte' ? 'Weiß' : name === 'Für helle Produkte' ? 'Transparent' : '';
+// Zusatz hinter „PNG“/„PDF“: „weiß“ / „transparent“ (seit 2026-12-09), andere Fassungen wie bisher „für dunkle Produkte“ usw.
+const klein = (name?: string) =>
+	name === 'Für alle Produkte' ? ' weiß' : name === 'Für helle Produkte' ? ' transparent' : name ? ` ${name.replace(/^Für /, 'für ')}` : '';
 ---
 
 <Layout
@@ -91,7 +96,7 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 				<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
 					{/* zwei Fassungen: Text links, beide T-Shirts zusammen in der Mitte, Text rechts (seit 2026-12-09) */}
 					{motiv.fassungen.map((g, k) => {
-						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{beschriftung(g.name)}</button>;
+						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{kurzName(g.name) ? <><span class="name-lang">{beschriftung(g.name)}</span><span class="name-kurz">{kurzName(g.name)}</span></> : beschriftung(g.name)}</button>;
 						const shirt = shopVon(g, k) && (
 							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${beschriftung(g.name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={g.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
@@ -114,9 +119,9 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			{/* nur eine Fassung: an derselben Stelle nur das graue T-Shirt zum Shop */}
 			{motiv.fassungen.length === 1 && shopVon(f, 0) && (
 				<p class="fassung-knoepfe">
-					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title="Im Non-Profit-Shop ansehen" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort="motivseite">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-						<span class="sr-only">Im Non-Profit-Shop ansehen</span>
+					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title={f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={f.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={f.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
+						<span class="sr-only">{f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}</span>
 					</a>
 				</p>
 			)}
@@ -158,18 +163,21 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 			{/* Erklärzeile der Fassung („Motiv mit weißem Hintergrund.“) seit 2026-12-09 ausgeblendet: das sagen jetzt die Links oben;
 			    die Texte bleiben in motive.ts */}
 			<ul class="links">
-				<li>
-					<a href={f.bild!.src} download={`d-wie-demokratie-motiv-${motiv.nr}${f.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.nr}${f.endung}`}>
-						PNG{klein(f.name) || ' herunterladen'} <span aria-hidden="true">↓</span>
-					</a>
-				</li>
-				{pdfLink(motiv.nr, f.endung) && (
+				{/* seit 2026-12-09 unter jeder Fassung die Downloads aller Fassungen: erst alle PNGs, dann alle PDFs */}
+				{motiv.fassungen.map((g) => (
 					<li>
-						<a href={pdfLink(motiv.nr, f.endung)} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}${f.endung}`}>
-							PDF{klein(f.name) || ' für Druckereien'} <span aria-hidden="true">↓</span>
+						<a href={g.bild!.src} download={`d-wie-demokratie-motiv-${motiv.nr}${g.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.nr}${g.endung}`}>
+							PNG{klein(g.name) || ' herunterladen'} <span aria-hidden="true">↓</span>
 						</a>
 					</li>
-				)}
+				))}
+				{motiv.fassungen.map((g) => pdfLink(motiv.nr, g.endung) && (
+					<li>
+						<a href={pdfLink(motiv.nr, g.endung)} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}${g.endung}`}>
+							PDF{klein(g.name) || ' für Druckereien'} <span aria-hidden="true">↓</span>
+						</a>
+					</li>
+				))}
 				{/* fertige Aufkleber-Druckdatei (rund, Ø 9 cm, Schnittlinie „CUT“), nur bei der ersten Fassung; erscheint, sobald
 				    public/download/d-wie-demokratie-motiv-<nr>-aufkleber-9cm.pdf existiert */}
 				{i === 0 && pdfLink(motiv.nr, '-aufkleber-9cm') && (
@@ -487,6 +495,21 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 
 	.fassung-knoepfe .fassung-link:hover {
 		color: var(--rot);
+	}
+
+	/* Handys: „Weiß“ / „Transparent“ statt „Weißer/Transparenter Hintergrund“ */
+	.fassung-link .name-kurz {
+		display: none;
+	}
+
+	@media (max-width: 699px) {
+		.fassung-link .name-lang {
+			display: none;
+		}
+
+		.fassung-link .name-kurz {
+			display: inline;
+		}
 	}
 
 	.shirts {
