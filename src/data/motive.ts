@@ -473,7 +473,7 @@ export const motive = liste
 
 // Ziel des QR-Codes nur, wenn es auf eine fremde Website führt (z. B. 27 → YouTube). Führt der QR-Code auf unsere eigene
 // Website (1 → Startseite, 16/17 → Video der Motivseite), gibt es weder das kleine QR-Zeichen noch „Link im QR-Code öffnen“
-// Shop-Link für das kleine goldene T-Shirt unter den Vorschaubildern (/motive/ und Startseite): erste sichtbare Fassung,
+// Shop-Link für das kleine graue T-Shirt unter den Vorschaubildern (/motive/ und Startseite): erste sichtbare Fassung,
 // sonst der Link des Motivs; leer, wenn es keinen gibt oder der Shop ausgeschaltet ist (seit 2026-12-09)
 export const shopLinkVon = (motiv: { shop?: string; fassungen?: { shop?: string }[] }) =>
 	shopAktiv ? (motiv.fassungen?.[0]?.shop ?? motiv.shop ?? '') : '';

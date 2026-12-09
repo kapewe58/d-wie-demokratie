@@ -104,7 +104,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 						Motiv {motiv.nr}
 						{mitVideo(motiv) && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
 						{qrLink(motiv) && <i class="zeichen qr" data-qr={qrLink(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
-						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="uebersicht" title="Im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="var(--gold)" stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
+						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="uebersicht" title="Im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
 					</span>
 				</a>
 			</li>
@@ -485,7 +485,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		cursor: pointer;
 	}
 
-	/* T-Shirt in unserem Gold mit dunklem Rand (nicht hellblau wie das Emoji: das ist die Farbe der AfD);
+	/* T-Shirt grau gefüllt (nicht hellblau wie das Emoji: das ist die Farbe der AfD);
 	   führt direkt zu den Produkten des Motivs im Shop */
 	.zeichen.shop {
 		font-size: 1.15em;

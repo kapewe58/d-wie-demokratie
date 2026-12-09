@@ -17,7 +17,7 @@ import fotoReichstag from '../assets/flagge/1990-reichstag.jpg';
 // „foto: true“ blendet beim Bild den Hinweis „KI-generiert“ ein (Pflicht nach Art. 50 KI-Verordnung für KI-Fotos;
 // seit 2026-11-21 gibt es keine KI-Fotos mehr, später echte Fotos von Shirts usw. hier ergänzen).
 const querformate = import.meta.glob<{ default: ImageMetadata }>('../assets/slider/motiv-*.jpg', { eager: true });
-const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; qr?: string; breit?: boolean; tonQuellen?: boolean }[] = motive
+const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; text: string; video?: string; qr?: string; shop?: string; breit?: boolean; tonQuellen?: boolean }[] = motive
 	.filter((m) => !m.bald && querformate[`../assets/slider/motiv-${m.nr}.jpg`])
 	// immer zuerst Motiv 1 (unser Klassiker), danach das neueste Motiv und dann absteigend (Wunsch von Klaus, 2026-12-08)
 	.sort((a, b) => (a.nr === 1 ? -1 : b.nr === 1 ? 1 : b.nr - a.nr))
@@ -30,6 +30,8 @@ const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; 
 		video: (m as { video?: string }).video,
 		// QR-Code, der auf eine fremde Website führt (z. B. 27 → YouTube): „Link im QR-Code öffnen“ unter „Motiv 27“
 		qr: qrFremd(m) || undefined,
+		// Shop-Link: kleines graues T-Shirt hinter „Motiv N“ (seit 2026-12-09, wie unter den Vorschaubildern)
+		shop: shopLinkVon(m) || undefined,
 		// echte Tierstimmen mit Lizenz: kleine Nennung im Bild, solange das Video läuft (ausführlich auf /motive/)
 		tonQuellen: ((m as { tonQuellen?: unknown[] }).tonQuellen ?? []).length > 0,
 		// breiter als quadratisch (Motive 1, 2, 11, 13): auf dem Handy nicht beschneiden, sondern ganz zeigen
@@ -108,7 +110,15 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 					</a>
 					{bild.tonQuellen && <a class="ton-nachweis" href={`/motive/${bild.motiv}/`}>Vogelstimmen: xeno-canto.org, CC BY-NC-SA</a>}
 				</div>
-				<p class="folie-text">{bild.text}</p>
+				<p class="folie-text">
+					{bild.text}
+					{bild.shop && (
+						<a class="zeichen shop" href={bild.shop} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} title="Im Non-Profit-Shop ansehen" data-umami-event="shop-oeffnen" data-umami-event-motiv={bild.motiv} data-umami-event-ort="slider">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
+							<span class="sr-only">Motiv {bild.motiv} im Non-Profit-Shop ansehen</span>
+						</a>
+					)}
+				</p>
 				{/* „▶ Video abspielen“ und daneben 🔊 (Ton an/aus, an ist Standard) unter „Motiv 16“ (nur bei Motiven mit
 				    Video); das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 				{bild.video && (
@@ -145,7 +155,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 
 	<!-- gleich oben das stärkste Argument: alle Motive kostenlos; der Shop als Zusatz darunter -->
 	<div class="herunterladen">
-		<a class="herunterladen-knopf" href="/motive/" data-umami-event="startseite-herunterladen">Alle Motive kostenlos herunterladen&nbsp;<span aria-hidden="true">→</span></a>
+		<a class="herunterladen-knopf" href="/motive/" data-umami-event="startseite-herunterladen">Alle Motive ansehen&nbsp;<span aria-hidden="true">→</span></a>
 		{shopAktiv && (
 			<p>
 				<a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Als T-Shirt &amp; Co. im Non-Profit-Shop bestellen&nbsp;<span aria-hidden="true">→</span></a>
@@ -232,7 +242,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 						Motiv {motiv.nr}
 						{(motiv as { video?: string }).video && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
 						{qrFremd(motiv) && <i class="zeichen qr" data-qr={qrFremd(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
-						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="startseite" title="Im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="var(--gold)" stroke="#1a1a1a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
+						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="startseite" title="Im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
 					</span>
 				</a>
 			</li>
@@ -252,7 +262,8 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	// Klick auf das graue T-Shirt: die Produkte dieses Motivs im Non-Profit-Shop in einem neuen Tab öffnen
 	document.addEventListener('click', (e) => {
 		const s = e.target.closest('.zeichen.shop');
-		if (!s) return;
+		// im Slider ist das T-Shirt ein echter Link (zählt selbst über data-umami-event)
+		if (!s || s.tagName === 'A') return;
 		e.preventDefault();
 		window.umami?.track('shop-oeffnen', { motiv: s.dataset.nr, ort: s.dataset.ort });
 		window.open(s.dataset.shop, '_blank', 'noopener');
@@ -304,7 +315,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 			folien[aktuell].classList.add('sichtbar');
 			links[aktuell].removeAttribute('tabindex');
 			// ▶ nur auf dem sichtbaren Bild per Tab erreichbar
-			folien.forEach((f, j) => f.querySelectorAll('.abspielen, .ton, .qr-knopf').forEach((k) => k.setAttribute('tabindex', j === aktuell ? '0' : '-1')));
+			folien.forEach((f, j) => f.querySelectorAll('.abspielen, .ton, .qr-knopf, .folie-text .shop').forEach((k) => k.setAttribute('tabindex', j === aktuell ? '0' : '-1')));
 			if (fokusDrin) links[aktuell].focus();
 			if (hinweis) hinweis.hidden = !('foto' in folien[aktuell].dataset);
 		};
@@ -458,6 +469,12 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 
 	.folie a {
 		display: block;
+	}
+
+	/* T-Shirt hinter „Motiv N“ bleibt in der Zeile */
+	.folie .folie-text .zeichen.shop {
+		display: inline-block;
+		pointer-events: auto;
 	}
 
 	/* Bilder im Format 3:2; andere Seitenverhältnisse werden am Rand beschnitten */
@@ -1199,7 +1216,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		cursor: pointer;
 	}
 
-	/* T-Shirt in unserem Gold mit dunklem Rand (nicht hellblau wie das Emoji: das ist die Farbe der AfD);
+	/* T-Shirt grau gefüllt (nicht hellblau wie das Emoji: das ist die Farbe der AfD);
 	   führt direkt zu den Produkten des Motivs im Shop */
 	.zeichen.shop {
 		font-size: 1.15em;
