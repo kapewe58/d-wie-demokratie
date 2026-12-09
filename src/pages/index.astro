@@ -471,10 +471,10 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		display: block;
 	}
 
-	/* T-Shirt hinter „Motiv N“ bleibt in der Zeile */
+	/* T-Shirt hinter „Motiv N“ bleibt in der Zeile; klickbar nur auf der sichtbaren Folie (wie die ganze Folie),
+	   sonst fängt das T-Shirt einer unsichtbaren Folie darüber den Klick ab */
 	.folie .folie-text .zeichen.shop {
 		display: inline-block;
-		pointer-events: auto;
 	}
 
 	/* Bilder im Format 3:2; andere Seitenverhältnisse werden am Rand beschnitten */
