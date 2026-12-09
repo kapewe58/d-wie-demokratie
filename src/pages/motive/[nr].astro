@@ -93,16 +93,16 @@ const klein = (name?: string) => (name ? ` ${name.replace(/^Für /, 'für ')}` :
 					{motiv.fassungen.map((g, k) => {
 						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{beschriftung(g.name)}</button>;
 						const shirt = shopVon(g, k) && (
-							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${g.name} im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${beschriftung(g.name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={g.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-								<span class="sr-only">{g.name} im Non-Profit-Shop ansehen</span>
+								<span class="sr-only">{beschriftung(g.name)} – im Non-Profit-Shop ansehen</span>
 							</a>
 						);
 						if (motiv.fassungen.length === 2) {
 							if (k === 0) return <>{knopf}<span class="shirts">{shirt}{shopVon(motiv.fassungen[1], 1) && (
-								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${motiv.fassungen[1].name} im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={motiv.fassungen[1].name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-									<span class="sr-only">{motiv.fassungen[1].name} im Non-Profit-Shop ansehen</span>
+									<span class="sr-only">{beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen</span>
 								</a>
 							)}</span></>;
 							return knopf;

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { motive, ohneSchatten, shopAktiv, shopStart, qrFremd, shopLinkVon, shopHellVon } from '../data/motive';
+import { motive, ohneSchatten, qrFremd, shopLinkVon, shopHellVon } from '../data/motive';
 import Werte from '../components/Werte.astro';
 import Layout from '../layouts/Layout.astro';
 // Wasserzeichen im Zitat-Kasten (Nachweis unter dem Kasten)
@@ -114,15 +114,15 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 				<p class="folie-text">
 					{bild.text}
 					{bild.shop && (
-						<a class="zeichen shop" href={bild.shop} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} title={bild.shopHell ? 'Für alle Produkte im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={bild.motiv} data-umami-event-ort="slider">
+						<a class="zeichen shop" href={bild.shop} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} title={bild.shopHell ? 'Weißer Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={bild.motiv} data-umami-event-ort="slider">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
 							<span class="sr-only">Motiv {bild.motiv} im Non-Profit-Shop ansehen</span>
 						</a>
 					)}
 					{bild.shopHell && (
-						<a class="zeichen shop" href={bild.shopHell} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} title="Für helle Produkte im Non-Profit-Shop ansehen" data-umami-event="shop-oeffnen" data-umami-event-motiv={bild.motiv} data-umami-event-ort="slider-hell">
+						<a class="zeichen shop" href={bild.shopHell} target="_blank" rel="noopener" tabindex={i === 0 ? undefined : -1} title="Transparenter Hintergrund – im Non-Profit-Shop ansehen" data-umami-event="shop-oeffnen" data-umami-event-motiv={bild.motiv} data-umami-event-ort="slider-hell">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-							<span class="sr-only">Motiv {bild.motiv} für helle Produkte im Non-Profit-Shop ansehen</span>
+							<span class="sr-only">Motiv {bild.motiv} mit transparentem Hintergrund im Non-Profit-Shop ansehen</span>
 						</a>
 					)}
 				</p>
@@ -160,15 +160,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		<p class="ki-hinweis" hidden={!bilder[0].foto}>KI-Bilder, bald ersetzen wir sie durch echte.</p>
 	</div>
 
-	<!-- gleich oben das stärkste Argument: alle Motive kostenlos; der Shop als Zusatz darunter -->
-	<div class="herunterladen">
-		<a class="herunterladen-knopf" href="/motive/" data-umami-event="startseite-herunterladen">Alle Motive ansehen&nbsp;<span aria-hidden="true">→</span></a>
-		{shopAktiv && (
-			<p>
-				<a href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="startseite">Als T-Shirt &amp; Co. im Non-Profit-Shop bestellen&nbsp;<span aria-hidden="true">→</span></a>
-			</p>
-		)}
-	</div>
+	<!-- unter dem Slider stand bis 2026-12-09 ein Knopf „Alle Motive ansehen“ samt Shop-Zeile; beides auf Wunsch von Klaus entfernt -->
 
 	<h1>Wir zeigen Flagge</h1>
 
@@ -249,8 +241,8 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 						Motiv {motiv.nr}
 						{(motiv as { video?: string }).video && <i class="zeichen video" data-nr={motiv.nr} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
 						{qrFremd(motiv) && <i class="zeichen qr" data-qr={qrFremd(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
-						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="startseite" title={shopHellVon(motiv) ? 'Für alle Produkte im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
-						{shopHellVon(motiv) && <i class="zeichen shop" data-shop={shopHellVon(motiv)} data-nr={motiv.nr} data-ort="startseite-hell" title="Für helle Produkte im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, für helle Produkte im Shop</b></i>}
+						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.nr} data-ort="startseite" title={shopHellVon(motiv) ? 'Weißer Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
+						{shopHellVon(motiv) && <i class="zeichen shop" data-shop={shopHellVon(motiv)} data-nr={motiv.nr} data-ort="startseite-hell" title="Transparenter Hintergrund – im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, mit transparentem Hintergrund im Shop</b></i>}
 					</span>
 				</a>
 			</li>
@@ -704,61 +696,6 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 			margin: 0;
 			transform: translateX(-50%);
 		}
-	}
-
-	/* großer goldener Knopf unter dem Bilderwechsel, vor „Wir zeigen Flagge“ */
-	.herunterladen {
-		margin: 8px 0 1.6em;
-		text-align: center;
-	}
-
-	/* am Computer 5 px näher an „Motiv 16“ (der Video-Knopf darüber hat trotzdem Luft) */
-	@media (min-width: 700px) {
-		.herunterladen {
-			margin-top: -5px;
-		}
-	}
-
-	.herunterladen-knopf {
-		display: block;
-		padding: 0.8em 1em;
-		border-radius: 6px;
-		background: var(--gold);
-		color: var(--schwarz);
-		font-size: 1.1rem;
-		font-weight: bold;
-		text-decoration: none;
-	}
-
-	.herunterladen-knopf:hover,
-	.herunterladen-knopf:focus-visible {
-		background: #f2c200;
-	}
-
-	/* auf schmalen Handys etwas kleiner, damit der Text in eine Zeile passt */
-	@media (max-width: 420px) {
-		.herunterladen-knopf {
-			padding-inline: 0.5em;
-			font-size: 0.95rem;
-		}
-	}
-
-	.herunterladen p {
-		margin: 0.5em 0 0;
-		color: var(--grau);
-		font-size: 0.9rem;
-	}
-
-	/* ganze Zeile ist der Link; der Pfeil zeigt es, unterstrichen erst beim Darüberfahren */
-	.herunterladen p a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.herunterladen p a:hover,
-	.herunterladen p a:focus-visible {
-		color: var(--schwarz);
-		text-decoration: underline;
 	}
 
 	/* Zeile unter dem Bild, z. B. „Motiv 3“ (kein Link) */
