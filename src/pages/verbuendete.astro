@@ -215,8 +215,11 @@ const mailto = (betreff: string) => `mailto:info@d-wie-demokratie.de?subject=${e
 				<input name="email" type="email" maxlength="150" autocomplete="email" required />
 			</label>
 
-			<!-- Falle für Spam-Programme, für Menschen unsichtbar -->
-			<input class="falle" name="webseite2" tabindex="-1" autocomplete="off" aria-hidden="true" />
+			<!-- Falle für Spam-Programme, für Menschen unsichtbar. Name ohne „Website“ und ganz ausgeblendet,
+			     damit Browser und Passwort-Manager sie nicht automatisch ausfüllen (bis 2026-12-10 „webseite2“: ein echter Mensch blieb hängen) -->
+			<div class="falle" aria-hidden="true">
+				<input type="text" name="kx7_feld" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other" />
+			</div>
 
 			<label class="haken">
 				<input type="checkbox" name="einwilligung" required />
@@ -315,7 +318,10 @@ const mailto = (betreff: string) => `mailto:info@d-wie-demokratie.de?subject=${e
 				const d = new FormData(formular);
 				const wert = (n: string) => String(d.get(n) ?? '').trim();
 				// Spam-Programme füllen die Falle aus oder schicken in Sekunden ab: so tun, als hätte es geklappt
-				if (wert('webseite2') || Date.now() - geladen < 4000) {
+				const falle = wert('kx7_feld') ? 'feld' : Date.now() - geladen < 4000 ? 'zeit' : '';
+				if (falle) {
+					// mitzählen (ohne Inhalte), damit wir merken, falls echte Menschen hängen bleiben
+					window.umami?.track('formular-falle', { formular: 'verbuendete', grund: falle });
 					fertig();
 					return;
 				}
@@ -672,11 +678,7 @@ const mailto = (betreff: string) => `mailto:info@d-wie-demokratie.de?subject=${e
 
 	/* für Menschen unsichtbar, für Programme ein normales Feld */
 	.falle {
-		position: absolute;
-		left: -9999px;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
+		display: none;
 	}
 
 	.fehler {

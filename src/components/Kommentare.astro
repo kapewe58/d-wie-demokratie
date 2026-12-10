@@ -57,10 +57,11 @@ const motivText = `${nr} – ${name}`;
 				Meine E-Mail-Adresse, mit der ich mich verbündet habe
 				<input type="email" name="email" autocomplete="email" required />
 			</label>
-			{/* Falle für Spam-Programme, für Menschen unsichtbar */}
-			<label class="falle" aria-hidden="true">
-				Website <input type="text" name="webseite2" tabindex="-1" autocomplete="off" />
-			</label>
+			{/* Falle für Spam-Programme, für Menschen unsichtbar; Name ohne „Website“ und ganz ausgeblendet,
+			    damit Browser und Passwort-Manager sie nicht ausfüllen (bis 2026-12-10 „webseite2“) */}
+			<div class="falle" aria-hidden="true">
+				<input type="text" name="kx7_feld" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other" />
+			</div>
 			<label class="haken">
 				<input type="checkbox" name="einwilligung" required />
 				<span>Mein Kommentar darf mit meinem Namen und meiner Tätigkeit bei diesem Motiv erscheinen. Mehr in der <a href="/datenschutz/#kommentare">Datenschutzerklärung</a>.</span>
@@ -205,7 +206,10 @@ const motivText = `${nr} – ${name}`;
 			const d = new FormData(formular);
 			const wert = (n: string) => String(d.get(n) ?? '').trim();
 			// Spam-Programme füllen die Falle aus oder schicken in Sekunden ab: so tun, als hätte es geklappt
-			if (wert('webseite2') || Date.now() - geladen < 4000) {
+			const falle = wert('kx7_feld') ? 'feld' : Date.now() - geladen < 4000 ? 'zeit' : '';
+			if (falle) {
+				// mitzählen (ohne Inhalte), damit wir merken, falls echte Menschen hängen bleiben
+				window.umami?.track('formular-falle', { formular: 'kommentar', grund: falle });
 				fertig();
 				return;
 			}
@@ -478,8 +482,7 @@ const motivText = `${nr} – ${name}`;
 	}
 
 	.kommentar-formular .falle {
-		position: absolute;
-		left: -9999px;
+		display: none;
 	}
 
 	.kommentar-formular .fehler {
