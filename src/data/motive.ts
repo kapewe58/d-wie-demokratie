@@ -446,9 +446,9 @@ const liste = [
 		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
 		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 48 – Freiheitskampf/)
-		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361064210 zeigt noch die alte Fassung.
+		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert.
 		nr: 48,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361064210',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361081092',
 		name: 'Danke Freiheitskämpfer',
 		themen: ['klare-kante'],
 		stichwoerter: ['Freiheitskampf', 'Freiheitskämpfer', 'Danke', 'Geschichte', 'Revolution', 'Barrikade', 'Märzrevolution', '1848', 'Freiheit', 'Flagge', 'Kupferstich', 'Illustration'],
