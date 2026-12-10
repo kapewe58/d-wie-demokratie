@@ -9,7 +9,7 @@ export type Verbuendeter = {
 	// Tätigkeit und/oder Ort, z. B. „Lehrerin, Köln“
 	zusatz?: string;
 	url?: string;
-	// kurzer Satz des Verbündeten, warum er dabei ist (ohne Anführungszeichen eintragen)
+	// kurzer Satz des Verbündeten, warum er dabei ist (ohne Anführungszeichen eintragen; Zeilenumbruch als \n)
 	zitat?: string;
 	// Logo (meist bei Organisationen), Datei in src/assets/verbuendete/
 	logo?: ImageMetadata;
@@ -32,6 +32,7 @@ export const verbuendete: Verbuendeter[] = [
 	{ name: 'Heike L.', art: 'person', seit: '2026-12-05', zusatz: 'Kauffrau, München', zitat: 'Weil nur Demokratie Teilhabe und Rechtsstaatlichkeit sichern kann.' },
 	{ name: 'Knut Amberg', art: 'person', seit: '2026-12-06', zusatz: 'Zahnarzt, München', url: 'https://www.solln44.de', zitat: 'Es ist Zeit Farbe zu bekennen!' },
 	{ name: 'Gregor von Gregory', art: 'person', seit: '2026-12-08', zusatz: 'Jurist, München', zitat: 'Ohne Demokratie gibt es keinen Rechtsstaat.' },
+	{ name: 'Carmela Röck', art: 'person', seit: '2026-12-10', zusatz: 'Huglfing', zitat: 'Wehret den Anfängen...\n...seit Magdeburg erst recht.' },
 ];
 
 // Zahl oben in der Kopfleiste vor „Verbündete“: alle Einträge, Klaus als Initiator eingeschlossen (sein Wunsch, 2026-12-06)
