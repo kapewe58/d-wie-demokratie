@@ -82,8 +82,8 @@ const liste = [
 		stichwoerter: ['Früchte', 'Obst', 'Erdbeeren', 'Aprikosen', 'Johannisbeeren', 'Vielfalt'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360885813',
-		alt: 'Schwarze Johannisbeeren, rote Erdbeeren mit Blüte und goldgelbe Aprikosen mit Blättern, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Gesunde Vielfalt“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090681',
+		alt: 'Schwarze Johannisbeeren, rote Erdbeeren mit Blüte und goldgelbe Aprikosen mit Blättern, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Gesunde Vielfalt“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-06 neu aufgebaut: Schildkröte in Photoshop freigestellt (4-nur-schildkroete.png), in Affinity mit Ring
@@ -137,8 +137,8 @@ const liste = [
 				seit: '2026-11-26',
 			},
 		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360885892',
-		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090683',
+		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 7,
@@ -155,8 +155,8 @@ const liste = [
 				seit: '2026-11-25',
 			},
 		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360885982',
-		alt: 'Ein fröhlicher Dackel mit heraushängender Zunge und Ringelschwanz, sein Fell in Schwarz, Rot und Gold gestreift, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Dackel lieben Demokratie“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090632',
+		alt: 'Ein fröhlicher Dackel mit heraushängender Zunge und Ringelschwanz, sein Fell in Schwarz, Rot und Gold gestreift, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Dackel lieben Demokratie“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 8,
@@ -165,8 +165,8 @@ const liste = [
 		stichwoerter: ['Dackel', 'Hund', 'Teckel', 'Farbeimer', 'Farbe bekennen', 'Hundeliebhaber', 'Tiere', 'lustig', 'Comic'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360886012',
-		alt: 'Ein fröhlicher Dackel hat drei Farbeimer umgeworfen und sich selbst in Schwarz, Rot und Gold angemalt, um ihn herum laufen schwarze, rote und gelbe Farbpfützen aus. Oben im Bogen „Farbe bekennen!“, unten d-wie-demokratie.de, in einem runden Abzeichen.',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090682',
+		alt: 'Ein fröhlicher Dackel hat drei Farbeimer umgeworfen und sich selbst in Schwarz, Rot und Gold angemalt, um ihn herum laufen schwarze, rote und gelbe Farbpfützen aus. Oben im Bogen „Farbe bekennen!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 10,
@@ -175,8 +175,8 @@ const liste = [
 		stichwoerter: ['Hasen', 'Hase', 'Kaninchen', 'Keine Angst', 'Mut', 'Freundschaft', 'Tiere', 'niedlich', 'lustig'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360886023',
-		alt: 'Drei Hasen in Schwarz, Rot und Gold sitzen eng beieinander, der schwarze zeigt den Daumen hoch, der rote zwinkert, der gelbe streckt die Zunge heraus. Darüber „Keine Angst, Hasen!“, darunter d-wie-demokratie.de, in einem runden Abzeichen.',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090707',
+		alt: 'Drei Hasen in Schwarz, Rot und Gold sitzen eng beieinander, der schwarze zeigt den Daumen hoch, der rote zwinkert, der gelbe streckt die Zunge heraus. Darüber „Keine Angst, Hasen!“, darunter d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 11,
