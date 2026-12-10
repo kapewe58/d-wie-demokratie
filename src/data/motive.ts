@@ -268,7 +268,7 @@ const liste = [
 			{
 				name: 'Klaus P. Wolf',
 				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Als Tierfotograf hätte ich in der Natur dieses Motiv nie bekommen. Mit ChatGPT habe ich es geschafft. Mit diesem Prompt:',
+				text: 'Als Tierfotograf hätte ich in der Natur dieses Motiv nie bekommen. Mit KI habe ich es geschafft. Mit diesem Prompt:',
 				anhang: 'motiv-17-prompt',
 				seit: '2026-11-28',
 			},

@@ -14,17 +14,17 @@ export async function getStaticPaths() {
 		params: { nr: String(motiv.nr) },
 		props: {
 			motiv,
-			vorher: fertig[i - 1]?.nr,
-			nachher: fertig[i + 1]?.nr,
+			niedriger: fertig[i - 1]?.nr,
+			hoeher: fertig[i + 1]?.nr,
 			// zum Blättern oben (‹ ›): nach dem letzten Motiv geht es beim ersten weiter und umgekehrt
-			zurueckRund: fertig[(i - 1 + fertig.length) % fertig.length].nr,
-			weiterRund: fertig[(i + 1) % fertig.length].nr,
+			niedrigerRund: fertig[(i - 1 + fertig.length) % fertig.length].nr,
+			hoeherRund: fertig[(i + 1) % fertig.length].nr,
 			anzahl: fertig.length,
 		},
 	}));
 }
 
-const { motiv, vorher, nachher, zurueckRund, weiterRund, anzahl } = Astro.props;
+const { motiv, niedriger, hoeher, niedrigerRund, hoeherRund, anzahl } = Astro.props;
 
 type Ton = { art: string; name: string; xc: string };
 const m = motiv as typeof motiv & { qr?: string; video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
@@ -83,11 +83,13 @@ const klein = (name?: string) =>
 			<div class="bild" style={`background: ${grund(f)}`}>
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
-			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können) */}
+			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
+			    Reihenfolge wie auf /motive/ (seit 2026-12-10): normal „Neueste zuerst“, › führt also zur nächstniedrigeren Nummer;
+			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
 			<nav class="motiv-pfeile" aria-label="Motive blättern">
-				<a class="pfeil" href={`/motive/${zurueckRund}/`} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${zurueckRund})`}>‹</a>
+				<a class="pfeil" href={`/motive/${hoeherRund}/`} data-alt={niedrigerRund} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${hoeherRund})`}>‹</a>
 				<span>Motiv {motiv.nr}</span>
-				<a class="pfeil" href={`/motive/${weiterRund}/`} rel="next" aria-label={`Nächstes Motiv (Motiv ${weiterRund})`}>›</a>
+				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
 			</nav>
 			{/* Fassungen umschalten, mittig unter „‹ Motiv N ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript); neben jedem
 			    Textknopf ein rundes T-Shirt, das direkt die Produkte dieser Fassung im Shop öffnet (grau = für alle, weiß = für helle
@@ -224,14 +226,32 @@ const klein = (name?: string) =>
 		</section>
 	)}
 
-	<nav class="blaettern" aria-label="Weitere Motive">
-		{vorher ? <a href={`/motive/${vorher}/`}>← Motiv {vorher}</a> : <span></span>}
+	{/* unten ebenfalls in der Reihenfolge von /motive/: normal neueste zuerst, die zweite Leiste („Älteste zuerst“) zeigt das Skript statt der ersten */}
+	<nav class="blaettern" data-reihenfolge="neu" aria-label="Weitere Motive">
+		{hoeher ? <a href={`/motive/${hoeher}/`}>← Motiv {hoeher}</a> : <span></span>}
 		<a href="/motive/">Alle Motive</a>
-		{nachher ? <a href={`/motive/${nachher}/`}>Motiv {nachher} →</a> : <span></span>}
+		{niedriger ? <a href={`/motive/${niedriger}/`}>Motiv {niedriger} →</a> : <span></span>}
+	</nav>
+	<nav class="blaettern" data-reihenfolge="alt" aria-label="Weitere Motive" hidden>
+		{niedriger ? <a href={`/motive/${niedriger}/`}>← Motiv {niedriger}</a> : <span></span>}
+		<a href="/motive/">Alle Motive</a>
+		{hoeher ? <a href={`/motive/${hoeher}/`}>Motiv {hoeher} →</a> : <span></span>}
 	</nav>
 </Layout>
 
 <script is:inline>
+	// Reihenfolge „Älteste zuerst“, falls auf /motive/ so gewählt: Pfeile ‹ › und die Leiste unten blättern dann aufwärts
+	(() => {
+		let alt = false;
+		try { alt = localStorage.getItem('motive-sortierung') === 'alt'; } catch (e) {}
+		if (!alt) return;
+		document.querySelectorAll('.motiv-pfeile a[data-alt]').forEach((a) => {
+			const nr = a.dataset.alt;
+			a.href = `/motive/${nr}/`;
+			a.setAttribute('aria-label', `${a.rel === 'prev' ? 'Vorheriges' : 'Nächstes'} Motiv (Motiv ${nr})`);
+		});
+		document.querySelectorAll('.blaettern').forEach((n) => (n.hidden = n.dataset.reihenfolge !== 'alt'));
+	})();
 	// Pfeiltasten ← → blättern zum vorherigen/nächsten Motiv (nicht beim Tippen, nicht mit Zusatztasten)
 	document.addEventListener('keydown', (e) => {
 		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
@@ -819,6 +839,11 @@ const klein = (name?: string) =>
 		height: 10px;
 		border: none;
 		background: var(--rot);
+	}
+
+	/* die zweite Leiste (Älteste zuerst) bleibt verborgen, bis das Skript sie zeigt */
+	.blaettern[hidden] {
+		display: none;
 	}
 
 	.blaettern {
