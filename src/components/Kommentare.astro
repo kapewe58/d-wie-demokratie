@@ -27,7 +27,7 @@ const motivText = `${nr} – ${name}`;
 					    am Computer zeigt es beim Darüberfahren „Link zu diesem Kommentar kopieren“.
 					    Kommentare über 10 Zeilen kürzt das Skript unten („Mehr anzeigen“, 🔗 daneben). */}
 					<blockquote id={`kommentar-${i + 1}-text`}>
-						„{k.text}{!Inhalt && '“'}{Inhalt && <div class="anhang"><Inhalt /></div>}<button
+						„{k.text.split('\n').map((zeile, j) => <>{j > 0 && <br />}{zeile.split(/\[([^\]]+)\]\((https:[^)\s]+)\)/).map((teil, n, teile) => n % 3 === 0 ? teil : n % 3 === 1 ? <a href={teile[n + 1]} target="_blank" rel="noopener">{teil}</a> : null)}</>)}{!Inhalt && '“'}{Inhalt && <div class="anhang"><Inhalt /></div>}<button
 							type="button"
 							class="kommentar-link"
 							data-motiv={motivText}

@@ -456,6 +456,27 @@ const liste = [
 		entstehung: 'Das Bild im Stil eines alten Kupferstichs ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es hochgerechnet. Ring, Verlauf und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
+		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF und Shop-Link.
+		// Kommentartext: Links als [Text](https://…) schreiben.
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
+		nr: 50,
+		name: 'Oberstes Gesetz ist das Allgemeinwohl',
+		themen: ['klassiker'],
+		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Das Motiv habe ich ganz in Affinity gestaltet: Ring, Verlauf und Schrift, ohne KI.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Oberstes Gesetz ist das Allgemeinwohl\nDieser Satz geht auf den römischen Staatsmann und Philosophen Marcus Tullius Cicero (106–43 v. Chr.) zurück. In seinem Werk De legibus (um 51 v. Chr.) formulierte er den Grundsatz:\n\nSalus populi suprema lex esto.\n‚Das Wohl des Volkes soll oberstes Gesetz sein.‘\n\nDer Satz bringt einen bis heute gültigen demokratischen Leitgedanken zum Ausdruck: Staatliche Macht und politisches Handeln sollen dem Gemeinwohl dienen, nicht den Eigeninteressen der Regierenden oder einzelner Interessengruppen.\n\nDieser Gedanke findet sich auch im Amtseid unseres Bundespräsidenten, des Bundeskanzlers und der Bundesminister gemäß Artikel 56 und 64 des Grundgesetzes wieder:\n\n‚Ich schwöre, daß ich meine Kraft dem Wohle des deutschen Volkes widmen, seinen Nutzen mehren, Schaden von ihm wenden, das Grundgesetz und die Gesetze des Bundes wahren und verteidigen, meine Pflichten gewissenhaft erfüllen und Gerechtigkeit gegen jedermann üben werde.‘\n\nAuch der Ministerpräsident und die Minister von Sachsen-Anhalt leisten gemäß Artikel 66 der [Landesverfassung](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/20260601_Landesverfassung_LV1.pdf) einen entsprechenden Amtseid:\n\n‚Ich schwöre, dass ich meine Kraft dem Wohle des Volkes widmen, Verfassung und Gesetz wahren, meine Pflichten gewissenhaft erfüllen und Gerechtigkeit gegen jedermann üben werde.‘\n\nDie Verpflichtung auf das Gemeinwohl, die Verfassung und die Gerechtigkeit gilt für jede Regierung, unabhängig von ihrer politischen Ausrichtung.',
+				seit: '2026-12-10',
+			},
+		],
+		alt: 'Rundes Abzeichen mit Rand in Schwarz, Rot und Gold, innen ein Verlauf von Weiß oben zu Admiralsblau unten. Oben im Bogen „Grundgesetz in einem Satz“, in der Mitte groß „Oberstes Gesetz“ in Schwarz, „ist das“ in Rot und „Allgemeinwohl“ in Gold, unten in Weiß d-wie-demokratie.de.',
+	},
 
 
 
