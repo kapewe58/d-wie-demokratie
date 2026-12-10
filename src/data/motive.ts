@@ -458,11 +458,12 @@ const liste = [
 	},
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
-		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF und Shop-Link.
+		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte).
 		// Kommentartext: Links als [Text](https://…) schreiben.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
 		nr: 50,
 		name: 'Oberstes Gesetz ist das Allgemeinwohl',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361089262',
 		themen: ['klassiker'],
 		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text'],
 		gestalter: 'klaus-p-wolf',
