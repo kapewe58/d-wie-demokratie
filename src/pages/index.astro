@@ -93,6 +93,68 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	title="D wie Demokratie"
 	description="Wir zeigen Flagge für unsere Demokratie und das Grundgesetz: Motive kostenlos herunterladen oder im Shop bestellen."
 >
+	<!-- Klopp-Zitat als Flagge (Schwarz-Rot-Gold); das Video ist nur verlinkt, nicht eingebettet, damit beim Seitenaufruf nichts von YouTube geladen wird -->
+	<div class="zitate" data-sekunden={zitatSekunden}>
+		{zitate.map((z, i) => (
+			<aside id={z.id} class:list={['flaggen-kasten', 'wz', { sichtbar: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+				<Image src={fotoReichstag} alt="" class="wz-bild" widths={[800, 1400]} sizes="(max-width: 680px) 100vw, 680px" />
+				<div class="streifen schwarz">
+					<p class="zitat">„{z.text}“</p>
+				</div>
+				<div class="streifen rot">
+					<p>{z.wer}</p>
+				</div>
+				<div class="streifen gold">
+					<a class="knopf-schwarz" href={z.knopf.url} target="_blank" rel="noopener">{z.knopf.text}</a>
+					<a class="nebenlink" href={z.mehr ?? '/geschichte-unserer-flagge/'}>Mehr in unserer Flaggengeschichte</a>
+				</div>
+			</aside>
+		))}
+	</div>
+	<!-- Punkte zum Weiterschalten (ein Klick hält den automatischen Wechsel an), rechts daneben der Bildnachweis -->
+	<div class="unter-zitaten">
+	<div class="punkte zitat-punkte" hidden>
+		{zitate.map((_, i) => (
+			<button type="button" aria-label={`Zitat ${i + 1} von ${zitate.length}`} aria-current={i === 0 ? 'true' : undefined}></button>
+		))}
+	</div>
+	<!-- Bildnachweis: nur „Foto“, ein Klick zeigt die Angaben (ohne JavaScript stehen sie gleich da) -->
+	<p class="wz-nachweis">
+		<button type="button" class="wz-knopf" aria-expanded="false" aria-controls="wz-lizenz" hidden>Foto</button><span id="wz-lizenz" hidden><span class="wz-ohne-js">Foto</span>:
+			<a href="/geschichte-unserer-flagge/#1990">Flaggen vor dem Reichstag am 3. Oktober 1990</a>.
+			Bundesarchiv, Bild 183-1990-1003-417, Foto: Thomas Uhlemann,
+			<a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>,
+			<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1003-417,_Berlin,_Flaggen_vor_dem_Reichstag.jpg" target="_blank" rel="noopener">Quelle</a><a class="original" href="/geschichte-unserer-flagge/#1990"><Image src={fotoReichstag} alt="Originalfoto: Flaggen vor dem Reichstag am 3. Oktober 1990" widths={[200, 400]} sizes="200px" /></a>
+		</span>
+	</p>
+	<!-- versteckt, damit das Originalfoto erst beim Aufklappen lädt; ohne JavaScript stehen die Angaben gleich da -->
+	<noscript><style is:inline>#wz-lizenz { display: inline; }</style></noscript>
+	</div>
+
+	<!-- Weitere Stimmen: Kampagne „Sommer für Demokratie 2024“ (Artikel 1 – Initiative für Menschenwürde e.V.).
+	     #brxe-idyuix = Überschrift „Erstunterzeichnerinnen und Erstunterzeichner“ (vom Seitenbaukasten vergeben).
+	     Keine Textmarke (:~:text=), die träfe zuerst denselben Wortlaut im PDF-Absatz darüber. Neuer Tab. -->
+	<p class="mehr-stimmen">
+		Viele weitere Stimmen für unsere Demokratie, von Ministerpräsidenten bis zu Künstlerinnen:
+		<a
+			href="https://demokratie-liebe.de/#brxe-idyuix"
+			target="_blank"
+			rel="noopener"
+			data-umami-event="mehr-stimmen">„Sommer für Demokratie“ (2024)&nbsp;↗</a>
+	</p>
+
+	<h1>Wir zeigen Flagge</h1>
+
+	<p class="lead">
+		<strong>Wir schätzen unsere Demokratie und die zentralen Werte unseres Grundgesetzes:</strong>
+	</p>
+
+	<Werte class="lead werte" />
+
+	<p class="lead">
+		<strong>Deshalb bekennen wir in der Öffentlichkeit Farbe. Mit Motiven auf unseren T-Shirts, Taschen, Laptops, Autos, Tassen und vielem mehr.</strong>
+	</p>
+
 	<!-- Bilder liegen übereinander und werden nacheinander eingeblendet; ohne JavaScript bleibt das erste stehen.
 	     Pfeile links und rechts der Zeile „Motiv 3“ blättern und halten den Wechsel an (auch Pfeiltasten). -->
 	<div class="slider" data-sekunden={sekunden} role="region" aria-roledescription="Karussell" aria-label="Unsere Motive">
@@ -162,68 +224,6 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 
 	<!-- unter dem Slider stand bis 2026-12-09 ein Knopf „Alle Motive ansehen“ samt Shop-Zeile; beides auf Wunsch von Klaus entfernt -->
 
-	<h1>Wir zeigen Flagge</h1>
-
-	<p class="lead">
-		<strong>Wir schätzen unsere Demokratie und die zentralen Werte unseres Grundgesetzes:</strong>
-	</p>
-
-	<Werte class="lead werte" />
-
-	<p class="lead">
-		<strong>Deshalb bekennen wir in der Öffentlichkeit Farbe. Mit Motiven auf unseren T-Shirts, Taschen, Laptops, Autos, Tassen und vielem mehr.</strong>
-	</p>
-
-	<!-- Klopp-Zitat als Flagge (Schwarz-Rot-Gold); das Video ist nur verlinkt, nicht eingebettet, damit beim Seitenaufruf nichts von YouTube geladen wird -->
-	<div class="zitate" data-sekunden={zitatSekunden}>
-		{zitate.map((z, i) => (
-			<aside id={z.id} class:list={['flaggen-kasten', 'wz', { sichtbar: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
-				<Image src={fotoReichstag} alt="" class="wz-bild" widths={[800, 1400]} sizes="(max-width: 680px) 100vw, 680px" />
-				<div class="streifen schwarz">
-					<p class="zitat">„{z.text}“</p>
-				</div>
-				<div class="streifen rot">
-					<p>{z.wer}</p>
-				</div>
-				<div class="streifen gold">
-					<a class="knopf-schwarz" href={z.knopf.url} target="_blank" rel="noopener">{z.knopf.text}</a>
-					<a class="nebenlink" href={z.mehr ?? '/geschichte-unserer-flagge/'}>Mehr in unserer Flaggengeschichte</a>
-				</div>
-			</aside>
-		))}
-	</div>
-	<!-- Punkte zum Weiterschalten (ein Klick hält den automatischen Wechsel an), rechts daneben der Bildnachweis -->
-	<div class="unter-zitaten">
-	<div class="punkte zitat-punkte" hidden>
-		{zitate.map((_, i) => (
-			<button type="button" aria-label={`Zitat ${i + 1} von ${zitate.length}`} aria-current={i === 0 ? 'true' : undefined}></button>
-		))}
-	</div>
-	<!-- Bildnachweis: nur „Foto“, ein Klick zeigt die Angaben (ohne JavaScript stehen sie gleich da) -->
-	<p class="wz-nachweis">
-		<button type="button" class="wz-knopf" aria-expanded="false" aria-controls="wz-lizenz" hidden>Foto</button><span id="wz-lizenz" hidden><span class="wz-ohne-js">Foto</span>:
-			<a href="/geschichte-unserer-flagge/#1990">Flaggen vor dem Reichstag am 3. Oktober 1990</a>.
-			Bundesarchiv, Bild 183-1990-1003-417, Foto: Thomas Uhlemann,
-			<a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>,
-			<a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1990-1003-417,_Berlin,_Flaggen_vor_dem_Reichstag.jpg" target="_blank" rel="noopener">Quelle</a><a class="original" href="/geschichte-unserer-flagge/#1990"><Image src={fotoReichstag} alt="Originalfoto: Flaggen vor dem Reichstag am 3. Oktober 1990" widths={[200, 400]} sizes="200px" /></a>
-		</span>
-	</p>
-	<!-- versteckt, damit das Originalfoto erst beim Aufklappen lädt; ohne JavaScript stehen die Angaben gleich da -->
-	<noscript><style is:inline>#wz-lizenz { display: inline; }</style></noscript>
-	</div>
-
-	<!-- Weitere Stimmen: Kampagne „Sommer für Demokratie 2024“ (Artikel 1 – Initiative für Menschenwürde e.V.).
-	     #brxe-idyuix = Überschrift „Erstunterzeichnerinnen und Erstunterzeichner“ (vom Seitenbaukasten vergeben).
-	     Keine Textmarke (:~:text=), die träfe zuerst denselben Wortlaut im PDF-Absatz darüber. Neuer Tab. -->
-	<p class="mehr-stimmen">
-		Viele weitere Stimmen für unsere Demokratie, von Ministerpräsidenten bis zu Künstlerinnen:
-		<a
-			href="https://demokratie-liebe.de/#brxe-idyuix"
-			target="_blank"
-			rel="noopener"
-			data-umami-event="mehr-stimmen">„Sommer für Demokratie“ (2024)&nbsp;↗</a>
-	</p>
-
 	<!-- Vorschau: alle Motive als kleine Bilder, neueste zuerst (wie der Standard auf /motive/; später nur die neuesten),
 	     alles Weitere auf /motive/ -->
 	{/* nur die neuesten Motive; alle stehen auf /motive/ */}
@@ -245,7 +245,7 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 			</li>
 		))}
 	</ul>
-	<p class="alle-motive"><a href="/motive/">Alle {fertigeMotive.length} Motive ansehen →</a></p>
+	<p class="alle-motive"><a href="/motive/">Alle Motive ansehen →</a></p>
 </Layout>
 
 <script is:inline>
@@ -438,15 +438,20 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 
 <style>
 	/* alle Folien liegen in derselben Rasterzelle übereinander; die Höhe richtet sich nach der höchsten, damit beim Wechsel nichts springt */
+	/* seit 2026-12-11 steht der Slider unter den Werten (vorher ganz oben), oben die Fahne mit den Zitaten */
 	.slider {
 		display: grid;
-		/* zusammen mit dem Innenabstand von main (36,8px) genau 40px bis zur Kopfzeile */
+		margin-top: 1.6em;
+	}
+
+	/* Fahne ganz oben: zusammen mit dem Innenabstand von main (36,8px) genau 40px bis zur Kopfzeile */
+	.zitate {
 		margin-top: 3.2px;
 	}
 
-	/* Auf dem Handy rücken die Bilder noch näher an den oberen Rand */
+	/* Auf dem Handy rückt die Fahne noch näher an den oberen Rand */
 	@media (max-width: 680px) {
-		.slider {
+		.zitate {
 			margin-top: -0.125em;
 		}
 	}
@@ -863,7 +868,6 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	/* alle Zitate liegen übereinander, der Kasten ist so hoch wie das längste; ohne JavaScript bleibt das erste stehen */
 	.zitate {
 		display: grid;
-		margin-top: 1.6em;
 	}
 
 	.zitate > .flaggen-kasten {
@@ -937,10 +941,15 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 		line-height: 1.3;
 	}
 
+	/* nicht fett (seit 2026-12-11), damit man zuerst das gelbe Zitat darüber liest */
 	.streifen.rot {
 		background: var(--rot);
 		color: #ffffff;
-		font-weight: bold;
+		font-weight: normal;
+		/* Urheber rechts oben im roten Streifen, damit klar ist: nur die Angabe, wer das Zitat gesagt hat */
+		align-items: flex-start;
+		justify-content: flex-end;
+		text-align: right;
 	}
 
 	.streifen.gold {
@@ -1054,6 +1063,11 @@ const fertigeMotive = motive.filter((m) => !m.bald).sort((a, b) => b.nr - a.nr);
 	/* Vorschau der Motive: kleine Bilder nebeneinander, Name darunter */
 	h2 {
 		margin-top: 2em;
+	}
+
+	/* „Neueste Motive“ direkt unter dem Slider: halber Abstand (seit 2026-12-11) */
+	.unter-slider + h2 {
+		margin-top: 1em;
 	}
 
 	/* Satz direkt unter der Überschrift, mit Abstand zu den Bildern */
