@@ -41,8 +41,9 @@ const bilder: { src: ImageMetadata; motiv: number; foto?: boolean; alt: string; 
 const sekunden = 5;
 
 // Zitate im Flaggen-Kasten, wechseln alle paar Sekunden. Neues Zitat = neuer Eintrag.
+// Ilse Aigner am 2026-12-11 entfernt (Klaus: keine Antwort, Zitat ohne Bezug zu den Farben; Text in Git-Historie).
 // Videos und Reden werden nur verlinkt, nicht eingebettet, damit beim Seitenaufruf nichts von Dritten geladen wird.
-// id: eigene Adresse je Zitat, z. B. /#zitat-aigner zeigt dieses Zitat und hält den Wechsel an
+// id: eigene Adresse je Zitat, z. B. /#zitat-klopp zeigt dieses Zitat und hält den Wechsel an
 const zitate = [
 	{
 		id: 'zitat-klopp',
@@ -73,14 +74,6 @@ const zitate = [
 		wer: 'Bundespräsident Frank-Walter Steinmeier, 18. März 2026, Gastbeitrag zum Tag der Demokratiegeschichte',
 		// #:~:text= springt direkt zur Stelle und hebt sie hervor (Seite hat keine Absatz-Anker); Bindestriche dort als %2D
 		knopf: { text: 'Beitrag nachlesen', url: 'https://www.bundespraesident.de/SharedDocs/Reden/DE/Frank-Walter-Steinmeier/Zeitungsbeitraege/2026/260317-Tag-der-Demokratiegeschichte-RND.html#:~:text=Schwarz%2DRot%2DGold%20sind%20die%20Farben,Nationalisten%20und%20Autorit%C3%A4ren' },
-	},
-	{
-		id: 'zitat-aigner',
-		text: 'Die Feinde der Demokratie sind stark. Aber wir, wir sind viel stärker, weil uns die Freiheit leistungsfähiger, kreativer und solidarischer macht.',
-		// Wahl durch die Bundesversammlung am 30. Januar 2027; wenn gewählt, „Bundespräsidentin“ eintragen
-		wer: 'Ilse Aigner, Präsidentin des Bayerischen Landtags, 6. Juli 2026',
-		// PDF: Textsprung geht dort nicht, #page=23 öffnet die Seite mit dem Zitat
-		knopf: { text: 'Rede nachlesen', url: 'https://www.bayern.landtag.de/fileadmin/Internet_Dokumente/Presse/2026-07-06_Rede_LPin_Ilse_Aigner_anl_Auszeichnung_Gro%C3%9Fe_Aula_LMU_zu_Ort_der_Demokratie.pdf#page=23' },
 	},
 ];
 const zitatSekunden = 8;
