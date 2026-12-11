@@ -56,14 +56,15 @@ const suchtext = (m: (typeof motive)[number]) =>
 			const h = location.hash;
 			const m = h.match(/^#motiv-(\d+)(?:-kommentar-(\d+)|-(kommentare))?$/);
 			if (m) location.replace(`/motive/${m[1]}/` + (m[2] ? `#kommentar-${m[2]}` : m[3] ? '#kommentare' : ''));
-			else if (['#beisteuern', '#herunterladen', '#shop'].includes(h)) location.replace('/haeufige-fragen/' + h);
+			else if (['#beisteuern', '#herunterladen', '#shop', '#buttons'].includes(h)) location.replace('/haeufige-fragen/' + h);
 		})();
 	</script>
 	<h1>Unsere Motive</h1>
 	<p class="lead links">
 		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
-		<a href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
+		<a class="lang" href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
 		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
+		<a href="/haeufige-fragen/#buttons">Buttons selbst machen</a><span aria-hidden="true"> | </span>
 		<a href="/haeufige-fragen/#beisteuern">Selbst Motive liefern</a>
 	</p>
 
@@ -325,9 +326,18 @@ const suchtext = (m: (typeof motive)[number]) =>
 		color: inherit;
 	}
 
-	/* drei Links in einer Zeile, Trennstriche grau */
+	/* Links in einer Zeile, Trennstriche grau; jeder Link bleibt zusammen, umbrochen wird nur an den Strichen */
 	.links span {
 		color: #aaa;
+	}
+	.links a {
+		white-space: nowrap;
+	}
+	/* „Produkte im Non-Profit-Shop bestellen“ ist ungebrochen gut 320 px breit: auf schmalen Handys darf er umbrechen */
+	@media (max-width: 399px) {
+		.links a.lang {
+			white-space: normal;
+		}
 	}
 
 
