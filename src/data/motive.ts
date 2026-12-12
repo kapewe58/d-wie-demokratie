@@ -457,6 +457,28 @@ const liste = [
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
+		// 2026-12-12; echtes Foto (imageBROKER iblarh19521288, Fotograf Arnulf Hettrich; Rechte inkl. Personen laut Klaus geklärt)
+		// im runden Abzeichen, Schrift „Du bist Spitze“ in Schwarz, Rot und Gold, in Affinity gestaltet. Nur weiße Fassung.
+		// Feld foto = Bildnachweis, steht auf der Motivseite unter „Idee und Gestaltung“.
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 49 – Demokratie ist Spitze/)
+		nr: 49,
+		name: 'Du bist Spitze',
+		themen: ['natur', 'demokraten'],
+		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto'],
+		gestalter: 'klaus-p-wolf',
+		foto: 'imageBROKER.com / Arnulf Hettrich',
+		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Demokratie ist Spitze!\n\nDas frisch restaurierte, goldglänzende Gipfelkreuz auf der Zugspitze, Deutschlands höchstem Berg (2.962 m), steht weithin sichtbar für Beständigkeit und Orientierung. Das heutige Kreuz ist eine Nachbildung aus dem Jahr 1993. Ende 2025 wurde es im Tal restauriert: Die Kunstschmiedin Andrea Würzinger, Tochter des Erbauers, entfernte in ihrer Werkstatt in Eschenlohe Hunderte Aufkleber und vergoldete das Kreuz neu, bevor ein Hubschrauber es wieder auf den Gipfel brachte. Das Original von 1851, samt Einschusslöchern, ist im Museum Werdenfels in Garmisch-Partenkirchen zu sehen.\n\nAlso bitte unsere Aufkleber nur auf eigene Sachen kleben oder dort, wo die Aufkleber garantiert nichts beschädigen.\n\nUnser Motiv verbindet dieses Wahrzeichen mit einer klaren Botschaft: Demokratie ist ein hohes Gut. Sie braucht Zusammenhalt, gegenseitige Verantwortung und Menschen, die sich für sie einsetzen. Damit unsere Demokratie auch in Zukunft Spitze bleibt!',
+				seit: '2026-12-12',
+			},
+		],
+		alt: 'Foto: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf einem felsigen Gipfel unter tiefblauem Himmel, rechts ragt ein goldenes Gipfelkreuz mit Strahlenkranz auf. Links groß „Du“ in Schwarz, „bist“ in Rot und „Spitze“ in Gold, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
 		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte).
 		// Kommentartext: Links als [Text](https://…) schreiben.
@@ -477,6 +499,27 @@ const liste = [
 			},
 		],
 		alt: 'Rundes Abzeichen mit Rand in Schwarz, Rot und Gold, innen ein Verlauf von Weiß oben zu Admiralsblau unten. Oben im Bogen „Grundgesetz in einem Satz“, in der Mitte groß „Oberstes Gesetz“ in Schwarz, „ist das“ in Rot und „Allgemeinwohl“ in Gold, unten in Weiß d-wie-demokratie.de.',
+	},
+	{
+		// 2026-12-12; KI-Bild (Rattenfänger in blauem Umhang mit Flöte, dahinter eine Menschenmenge), in Photoshop freigestellt,
+		// in Affinity Ring, Bogenschrift „Kein Märchen“ und Adresse in Weiß. Gegenstück zu Motiv 45 („Von Märchen lernen II“). Nur weiße Fassung,
+		// verlustfrei 16 MB (für Spreadshirt braucht es eine Kopie unter 10 MB).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/von-maerchen-lernen-II.af)
+		nr: 51,
+		name: 'Kein Märchen',
+		themen: ['klare-kante'],
+		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Kein Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Das Märchen vom Rattenfänger von Hameln hat einen wahren Kern: Nach alten Aufzeichnungen verschwanden im Jahr 1284 130 Kinder aus der Stadt. Was genau mit ihnen geschah, weiß bis heute niemand.\n\nDie Sage zeigt, wie leicht Menschen einem Verführer folgen, der sie mit Lügen und Versprechungen lockt. Genau das macht die AfD und wenn wir ihr folgen, führt sie uns ins Verderben.',
+				seit: '2026-12-12',
+			},
+		],
+		alt: 'Zeichnung im Stil eines Kupferstichs: Der Rattenfänger von Hameln in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Oben im Bogen „Kein Märchen“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 
 

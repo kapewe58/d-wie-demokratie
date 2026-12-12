@@ -27,7 +27,7 @@ export async function getStaticPaths() {
 const { motiv, niedriger, hoeher, niedrigerRund, hoeherRund, anzahl } = Astro.props;
 
 type Ton = { art: string; name: string; xc: string };
-const m = motiv as typeof motiv & { qr?: string; video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
+const m = motiv as typeof motiv & { foto?: string; qr?: string; video?: string; tonQuellen?: Ton[]; kommentare?: Kommentar[]; gestalter?: string; shop?: string };
 const gestalter = gestalterAktiv && m.gestalter ? gestalterVon(m.gestalter) : undefined;
 // lokal zeigt Motiv 1 einen Beispiel-Kommentar, damit man die Darstellung sieht
 const kommentare: (Kommentar & { beispiel?: boolean })[] =
@@ -195,9 +195,10 @@ const klein = (name?: string) =>
 
 
 	{/* unten: wer das Motiv gemacht hat und zu welchen Themen es gehört (Links auf /motive/?thema=) */}
-	{(gestalter || meineThemen.length > 0) && (
+	{(gestalter || m.foto || meineThemen.length > 0) && (
 		<div class="angaben">
 			{gestalter && <p>Idee und Gestaltung: <a href={`/gestalter/${m.gestalter}/`}>{gestalter.name}</a></p>}
+			{m.foto && <p>Foto: {m.foto}</p>}
 			{meineThemen.length > 0 && (
 				<p>
 					{meineThemen.length > 1 ? 'Themen' : 'Thema'}:{' '}

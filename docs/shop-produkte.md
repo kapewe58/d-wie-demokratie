@@ -66,6 +66,8 @@ Bei allen Designs, soweit Spreadshirt das Produkt für das Design anbietet:
 - **Sticker:** XS, S, M, L, XL – nur Mattweiß und Weiß glänzend (kein Transparent)
 - **Tassen:** Tasse, Tasse zweifarbig (Weiß/Gelb, Weiß/Schwarz, Weiß/Rot), Große Tasse 440 ml, Emaille-Tasse (Weiß, Weiß/Schwarz, Weiß/Rot)
 - **Kochschürze:** Weiß und Rot (Standard Rot)
+
+Seit 2026-12-11 hat jedes aktuelle Design die Kochschürze (nach dem ersten Verkauf einer roten Schürze mit Motiv 11): Designs mit weißer Scheibe in allen 7 Farben, Standard Rot; helle/transparente Fassungen nur Weiß und Grau, Standard Grau (nie Weiß als Standard).
 - **Extras:** Bucket Hat bei Motiv 1 und 13 „für alle“ (und 2); Regenschirm bei Motiv 2 (nur Grau) und 13 „für alle“ (Motiv 1 hat ihn schon)
 
 ### Farbregeln
