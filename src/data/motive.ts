@@ -463,7 +463,8 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 49 – Demokratie ist Spitze/)
 		nr: 49,
 		name: 'Du bist Spitze',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361111541',
+		// Shop-Design 361111541 (44 Produkte) wird noch von Spreadshirt geprüft; Link nach der Freigabe wieder eintragen:
+		// shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361111541',
 		themen: ['natur', 'demokraten'],
 		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto'],
 		gestalter: 'klaus-p-wolf',
