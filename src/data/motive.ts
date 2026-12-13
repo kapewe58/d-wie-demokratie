@@ -515,7 +515,8 @@ const liste = [
 		nr: 51,
 		name: 'Kein Märchen',
 		themen: ['klare-kante'],
-		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Kein Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration'],
+		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Kein Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/51/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
