@@ -523,6 +523,29 @@ const liste = [
 		],
 		alt: 'Zeichnung im Stil eines Kupferstichs: Der Rattenfänger von Hameln in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Oben im Bogen „Kein Märchen“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
+	{
+		// 2026-12-13; Website-PNG = Export d-wie-demokratie-motiv-52-qr.png (QR-Code zu /motive/52/); Fassung ohne QR liegt im Ordner.
+		// Foto eines Obstkuchens (Erdbeeren, Pfirsich, Heidelbeeren = Rot, Gold, Schwarz) von Claudia, in Photoshop freigestellt,
+		// in Affinity Ring und Bogenschrift. Nur weiße Fassung, 11 MB (für Spreadshirt Kopie unter 10 MB).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 52 – Kuchen/)
+		nr: 52,
+		name: 'Demokratie ist gemeinsam Kuchen essen',
+		themen: ['natur', 'humor'],
+		qr: 'https://d-wie-demokratie.de/motive/52/',
+		stichwoerter: ['Kuchen', 'Obstkuchen', 'Kuchen essen', 'Gemeinsam', 'Gemeinschaft', 'Erdbeeren', 'Heidelbeeren', 'Pfirsich', 'Backen', 'Genuss', 'Foto', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		foto: 'Claudia',
+		entstehung: 'Das Foto stammt von Claudia. Ring und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Danke Claudia für das Foto. Ich hoffe, wir bekommen noch das Rezept.',
+				seit: '2026-12-13',
+			},
+		],
+		alt: 'Foto: Ein runder Obstkuchen von oben, belegt mit Erdbeerstücken, Pfirsichwürfeln und Heidelbeeren in Rot, Gold und Schwarz. Rundherum im Bogen „Demokratie ist gemeinsam Kuchen essen“, unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
 
 
 
