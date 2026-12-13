@@ -97,8 +97,8 @@ const liste = [
 		entstehung: 'Die Schildkröte habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt, in Photoshop hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Eine Schildkröte, deren Panzer in Schwarz, Rot und Gold gestreift ist, blickt wachsam nach vorn, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schutz“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049075', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049079', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123513', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123516', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -120,8 +120,8 @@ const liste = [
 		],
 		alt: 'Ein Igel, dessen Stacheln von Schwarz über Rot zu Gold übergehen, blickt wachsam nach vorn, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Stacheln“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049110', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049155', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123603', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123573', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -369,7 +369,7 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
 		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068192', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123609', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068193', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
 		],
 	},
@@ -462,6 +462,7 @@ const liste = [
 	},
 	{
 		nr: 49,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123443',
 		zusatz: 'a',
 		name: 'Ich bin Spitze',
 		themen: ['natur', 'demokraten'],
@@ -482,7 +483,7 @@ const liste = [
 		// 49a/49b/49c seit 2026-12-13 drei Motive aus demselben Foto; /motive/49/ leitet hierher weiter (src/pages/motive/49.astro)
 		name: 'Du bist Spitze',
 		// Shop-Design 361111541 (44 Produkte) wird noch von Spreadshirt geprüft; Link nach der Freigabe wieder eintragen:
-		// shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361111541',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123447',
 		themen: ['natur', 'demokraten'],
 		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/49b/',
@@ -562,6 +563,7 @@ const liste = [
 		// in Affinity Ring und Bogenschrift. Nur weiße Fassung, 11 MB (für Spreadshirt Kopie unter 10 MB).
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 52 – Kuchen/)
 		nr: 52,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123563',
 		name: 'Demokratie ist gemeinsam Kuchen essen',
 		themen: ['natur', 'humor'],
 		qr: 'https://d-wie-demokratie.de/motive/52/',
