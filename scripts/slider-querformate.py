@@ -4,8 +4,9 @@
 import re, glob
 from PIL import Image
 W, H, RAND = 1800, 1200, 30
-nummern = sorted(int(m.group(1)) for p in glob.glob('src/assets/motive/d-wie-demokratie-motiv-*.png')
-                 if (m := re.search(r'motiv-(\d+)\.png$', p)))
+# Nummer mit optionalem Buchstaben (49a, 49b, 49c seit 2026-12-13)
+nummern = sorted((m.group(1) for p in glob.glob('src/assets/motive/d-wie-demokratie-motiv-*.png')
+                  if (m := re.search(r'motiv-(\d+[a-z]?)\.png$', p))), key=lambda k: (int(re.match(r'\d+', k).group()), k))
 for n in nummern:
     im = Image.new('RGB', (W, H), (255, 255, 255))
     a = Image.open(f'src/assets/motive/d-wie-demokratie-motiv-{n}.png').convert('RGBA')

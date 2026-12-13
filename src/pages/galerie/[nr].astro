@@ -3,7 +3,7 @@
 import { motive } from '../../data/motive';
 
 export function getStaticPaths() {
-	return motive.filter((m) => !m.bald).map((m) => ({ params: { nr: String(m.nr) } }));
+	return motive.filter((m) => !m.bald).map((m) => ({ params: { nr: String(m.kennung) } }));
 }
 return Astro.redirect(`/motive/${Astro.params.nr}/`);
 ---

@@ -6,7 +6,7 @@
 import { kommentarUrl, type Kommentar } from '../data/motive';
 
 interface Props {
-	nr: number;
+	nr: number | string;
 	name: string;
 	kommentare: (Kommentar & { beispiel?: boolean })[];
 }

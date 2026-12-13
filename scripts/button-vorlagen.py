@@ -30,8 +30,11 @@ GROESSEN = [
 def motive_aus_ts():
     text = open(os.path.join(ROOT, 'src/data/motive.ts'), encoding='utf-8').read()
     # name steht nicht immer direkt nach nr (manchmal kommt shop dazwischen)
-    for m in re.finditer(r"\bnr: (\d+),(?:(?!\bnr: ).)*?\bname: '((?:[^'\\]|\\.)*)'", text, re.S):
-        yield int(m.group(1)), m.group(2).replace("\\'", "'")
+    # mit Buchstaben (zusatz: 'a' → 49a, seit 2026-12-13); Ergebnis: (Sortierwert, Kennung, Name)
+    for m in re.finditer(r"\bnr: (\d+),\s*(?:zusatz: '([a-z])',)?(?:(?!\bnr: ).)*?\bname: '((?:[^'\\]|\\.)*)'", text, re.S):
+        z = m.group(2) or ''
+        rang = int(m.group(1)) + ((ord(z) - 96) / 10 if z else 0)
+        yield rang, f'{m.group(1)}{z}', m.group(3).replace("\\'", "'")
 
 
 def ist_rund(im):
@@ -53,10 +56,10 @@ def ist_rund(im):
 
 
 def main():
-    nur = [int(x) for x in sys.argv[1:]]
+    nur = sys.argv[1:]
     tmp = tempfile.mkdtemp(prefix='buttons-')
     seiten = []
-    for nr, name in sorted(motive_aus_ts(), key=lambda t: -t[0]):
+    for _, nr, name in sorted(motive_aus_ts(), key=lambda t: -t[0]):
         if nur and nr not in nur:
             continue
         pfad = os.path.join(MOTIVE, f'd-wie-demokratie-motiv-{nr}.png')

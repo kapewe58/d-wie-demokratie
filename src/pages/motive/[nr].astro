@@ -9,16 +9,16 @@ import Kommentare from '../../components/Kommentare.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
 export async function getStaticPaths() {
-	const fertig = motive.filter((m) => !m.bald).sort((a, b) => a.nr - b.nr);
+	const fertig = motive.filter((m) => !m.bald).sort((a, b) => a.rang - b.rang);
 	return fertig.map((motiv, i) => ({
-		params: { nr: String(motiv.nr) },
+		params: { nr: String(motiv.kennung) },
 		props: {
 			motiv,
-			niedriger: fertig[i - 1]?.nr,
-			hoeher: fertig[i + 1]?.nr,
+			niedriger: fertig[i - 1]?.kennung,
+			hoeher: fertig[i + 1]?.kennung,
 			// zum Blättern oben (‹ ›): nach dem letzten Motiv geht es beim ersten weiter und umgekehrt
-			niedrigerRund: fertig[(i - 1 + fertig.length) % fertig.length].nr,
-			hoeherRund: fertig[(i + 1) % fertig.length].nr,
+			niedrigerRund: fertig[(i - 1 + fertig.length) % fertig.length].kennung,
+			hoeherRund: fertig[(i + 1) % fertig.length].kennung,
 			anzahl: fertig.length,
 		},
 	}));
@@ -37,7 +37,7 @@ const kommentare: (Kommentar & { beispiel?: boolean })[] =
 
 // Vorschaubild beim Teilen: das Querformat der Startseite (Motiv auf Weiß), sonst das PNG selbst
 const querformate = import.meta.glob<{ default: ImageMetadata }>('../../assets/slider/motiv-*.jpg', { eager: true });
-const quer = querformate[`../../assets/slider/motiv-${motiv.nr}.jpg`]?.default;
+const quer = querformate[`../../assets/slider/motiv-${motiv.kennung}.jpg`]?.default;
 const vorschauBild = await getImage({ src: quer ?? motiv.fassungen[0].bild!, width: 1200, format: 'jpg' });
 
 // Hintergrund hinter dem großen Bild, wie auf /motive/: helle Fassungen Schachbrett, dunkle im Stoffton
@@ -52,7 +52,7 @@ const grund = (f: (typeof motiv.fassungen)[number]) =>
 const meineThemen = themen.filter((t) => themenVon(motiv).includes(t.id));
 const erstesThema = meineThemen[0];
 const verwandte = erstesThema
-	? motive.filter((x) => !x.bald && x.nr !== motiv.nr && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.nr - x.nr).slice(0, 8)
+	? motive.filter((x) => !x.bald && x.kennung !== motiv.kennung && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.rang - x.rang).slice(0, 8)
 	: [];
 // Shop-Link je Fassung für das runde T-Shirt: erste Fassung notfalls mit dem Link des Motivs, weitere nur mit eigenem Link
 const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g.shop ?? m.shop) : g.shop) ?? '') : '');
@@ -68,8 +68,8 @@ const klein = (name?: string) =>
 ---
 
 <Layout
-	title={`${motiv.name} – Motiv ${motiv.nr} – D wie Demokratie`}
-	description={`Motiv ${motiv.nr} „${motiv.name}“ von D wie Demokratie: kostenlos herunterladen, selbst drucken oder im Non-Profit-Shop bestellen.`}
+	title={`${motiv.name} – Motiv ${motiv.kennung} – D wie Demokratie`}
+	description={`Motiv ${motiv.kennung} „${motiv.name}“ von D wie Demokratie: kostenlos herunterladen, selbst drucken oder im Non-Profit-Shop bestellen.`}
 	vorschau={{ src: vorschauBild.src, width: Number(vorschauBild.attributes.width ?? 1200), height: Number(vorschauBild.attributes.height ?? 800) }}
 >
 	<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
@@ -88,7 +88,7 @@ const klein = (name?: string) =>
 			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
 			<nav class="motiv-pfeile" aria-label="Motive blättern">
 				<a class="pfeil" href={`/motive/${hoeherRund}/`} data-alt={niedrigerRund} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${hoeherRund})`}>‹</a>
-				<span>Motiv {motiv.nr}</span>
+				<span>Motiv {motiv.kennung}</span>
 				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
 			</nav>
 			{/* Fassungen umschalten, mittig unter „‹ Motiv N ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript); neben jedem
@@ -100,14 +100,14 @@ const klein = (name?: string) =>
 					{motiv.fassungen.map((g, k) => {
 						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{kurzName(g.name) ? <><span class="name-lang">{beschriftung(g.name)}</span><span class="name-kurz">{kurzName(g.name)}</span></> : beschriftung(g.name)}</button>;
 						const shirt = shopVon(g, k) && (
-							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${beschriftung(g.name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${beschriftung(g.name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={g.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
 								<span class="sr-only">{beschriftung(g.name)} – im Non-Profit-Shop ansehen</span>
 							</a>
 						);
 						if (motiv.fassungen.length === 2) {
 							if (k === 0) return <>{knopf}<span class="shirts">{shirt}{shopVon(motiv.fassungen[1], 1) && (
-								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={motiv.fassungen[1].name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
 									<span class="sr-only">{beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen</span>
 								</a>
@@ -121,7 +121,7 @@ const klein = (name?: string) =>
 			{/* nur eine Fassung: an derselben Stelle nur das graue T-Shirt zum Shop */}
 			{motiv.fassungen.length === 1 && shopVon(f, 0) && (
 				<p class="fassung-knoepfe">
-					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title={f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.nr} data-umami-event-ort={f.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
+					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title={f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={f.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={f.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
 						<span class="sr-only">{f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}</span>
 					</a>
@@ -132,7 +132,7 @@ const klein = (name?: string) =>
 			    16/17 → Video dieser Seite) braucht es den Knopf nicht, da ist man schon */}
 			{qrFremd(m) && (
 				<p class="qr-zeile">
-					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.nr}>
+					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.kennung}>
 						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
 						Link im QR-Code öffnen
 					</a>
@@ -142,7 +142,7 @@ const klein = (name?: string) =>
 			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
 			{m.video && (
 				<div class="video-knoepfe" hidden>
-					<button type="button" class="abspielen" data-video={m.video} aria-label={`Video abspielen: Motiv ${motiv.nr}`}>
+					<button type="button" class="abspielen" data-video={m.video} aria-label={`Video abspielen: Motiv ${motiv.kennung}`}>
 						<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
 					</button>
 					<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
@@ -168,14 +168,14 @@ const klein = (name?: string) =>
 				{/* seit 2026-12-09 unter jeder Fassung die Downloads aller Fassungen: erst alle PNGs, dann alle PDFs */}
 				{motiv.fassungen.map((g) => (
 					<li>
-						<a href={g.bild!.src} download={`d-wie-demokratie-motiv-${motiv.nr}${g.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.nr}${g.endung}`}>
+						<a href={g.bild!.src} download={`d-wie-demokratie-motiv-${motiv.kennung}${g.endung}.png`} data-umami-event="download-png" data-umami-event-motiv={`${motiv.kennung}${g.endung}`}>
 							PNG{klein(g.name) || ' herunterladen'} <span aria-hidden="true">↓</span>
 						</a>
 					</li>
 				))}
-				{motiv.fassungen.map((g) => pdfLink(motiv.nr, g.endung) && (
+				{motiv.fassungen.map((g) => pdfLink(motiv.kennung, g.endung) && (
 					<li>
-						<a href={pdfLink(motiv.nr, g.endung)} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}${g.endung}`}>
+						<a href={pdfLink(motiv.kennung, g.endung)} download data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.kennung}${g.endung}`}>
 							PDF{klein(g.name) || ' für Druckereien'} <span aria-hidden="true">↓</span>
 						</a>
 					</li>
@@ -184,18 +184,18 @@ const klein = (name?: string) =>
 				    Schnittlinie als Sonderfarbe „CUT“, für WENZEL) und Ø 9,5 cm (99 mm mit 2 mm Beschnitt, rund gestanzt, für Flyeralarm,
 				    scripts/aufkleber-flyeralarm.py). Jede Größe erscheint, sobald public/download/d-wie-demokratie-motiv-<nr>-aufkleber-9cm.pdf
 				    bzw. -aufkleber-9-5cm.pdf existiert */}
-				{i === 0 && (pdfLink(motiv.nr, '-aufkleber-9cm') || pdfLink(motiv.nr, '-aufkleber-9-5cm')) && (
+				{i === 0 && (pdfLink(motiv.kennung, '-aufkleber-9cm') || pdfLink(motiv.kennung, '-aufkleber-9-5cm')) && (
 					<li class="aufkleber-pdfs">
 						Aufkleber-PDF für Druckereien:{' '}
 						{[
 							{ endung: '-aufkleber-9cm', text: 'Ø 9 cm', titel: 'Rund, Ø 9 cm, mit Schnittlinie als Sonderfarbe' },
 							{ endung: '-aufkleber-9-5cm', text: 'Ø 9,5 cm', titel: 'Rund, Ø 9,5 cm, rund gestanzt, ohne Schnittlinie' },
 						]
-							.filter((g) => pdfLink(motiv.nr, g.endung))
+							.filter((g) => pdfLink(motiv.kennung, g.endung))
 							.map((g, k) => (
 								<>
 									{k > 0 && ' · '}
-									<a href={pdfLink(motiv.nr, g.endung)} download title={g.titel} data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.nr}${g.endung}`}>
+									<a href={pdfLink(motiv.kennung, g.endung)} download title={g.titel} data-umami-event="download-pdf" data-umami-event-motiv={`${motiv.kennung}${g.endung}`}>
 										{g.text} <span aria-hidden="true">↓</span>
 									</a>
 								</>
@@ -221,7 +221,7 @@ const klein = (name?: string) =>
 		</div>
 	)}
 
-	{kommentareAktiv && <Kommentare nr={motiv.nr} name={motiv.name} kommentare={kommentare} />}
+	{kommentareAktiv && <Kommentare nr={motiv.kennung} name={motiv.name} kommentare={kommentare} />}
 
 	{verwandte.length > 0 && (
 		<section class="verwandte" aria-label={`Mehr aus dem Thema ${erstesThema!.name}`}>
@@ -229,9 +229,9 @@ const klein = (name?: string) =>
 			<ul>
 				{verwandte.map((x) => (
 					<li>
-						<a href={`/motive/${x.nr}/`}>
+						<a href={`/motive/${x.kennung}/`}>
 							<Image src={x.fassungen[0].bild!} alt={x.alt} width={160} widths={[160, 320]} sizes="120px" loading="lazy" class={ohneSchatten.includes(x.nr) ? undefined : 'schatten'} />
-							<span>Motiv {x.nr}</span>
+							<span>Motiv {x.kennung}</span>
 						</a>
 					</li>
 				))}

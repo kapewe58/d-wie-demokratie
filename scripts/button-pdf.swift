@@ -56,7 +56,7 @@ func text(_ teile: [(String, NSFont, NSColor)], in r: CGRect) {
 
 
 for seite in seiten {
-	let nr = (seite["nr"] as! NSNumber).intValue
+	let nr = "\(seite["nr"]!)"
 	let name = seite["name"] as! String
 	let pfad = (seite["bilder"] as! [String: String])[gName]!
 	let quelle = CGImageSourceCreateWithURL(URL(fileURLWithPath: pfad) as CFURL, nil)!

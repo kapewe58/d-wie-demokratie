@@ -418,10 +418,10 @@ const liste = [
 		nr: 45,
 		name: 'Von Märchen lernen I',
 		themen: ['klare-kante', 'humor'],
-		stichwoerter: ['Märchen', 'Hexe', 'Von Märchen lernen', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration'],
+		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Von Märchen lernen', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
-		alt: 'Eine alte Hexe mit rotem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit rotem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049128', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049096', text: 'Motiv mit transparentem Hintergrund.' },
@@ -461,16 +461,31 @@ const liste = [
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
+		nr: 49,
+		zusatz: 'a',
+		name: 'Ich bin Spitze',
+		themen: ['natur', 'demokraten'],
+		stichwoerter: ['Spitze', 'Ich bin Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Selbstvertrauen'],
+		qr: 'https://d-wie-demokratie.de/motive/49a/',
+		gestalter: 'klaus-p-wolf',
+		foto: 'imageBROKER.com / Arnulf Hettrich',
+		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
+		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Ich“ in Schwarz, „bin“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-12; echtes Foto (imageBROKER iblarh19521288, Fotograf Arnulf Hettrich; Rechte inkl. Personen laut Klaus geklärt)
 		// im runden Abzeichen, Schrift „Du bist Spitze“ in Schwarz, Rot und Gold, in Affinity gestaltet. Nur weiße Fassung.
 		// Feld foto = Bildnachweis, steht auf der Motivseite unter „Idee und Gestaltung“.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 49 – Demokratie ist Spitze/)
 		nr: 49,
+		zusatz: 'b',
+		// 49a/49b/49c seit 2026-12-13 drei Motive aus demselben Foto; /motive/49/ leitet hierher weiter (src/pages/motive/49.astro)
 		name: 'Du bist Spitze',
 		// Shop-Design 361111541 (44 Produkte) wird noch von Spreadshirt geprüft; Link nach der Freigabe wieder eintragen:
 		// shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361111541',
 		themen: ['natur', 'demokraten'],
-		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto'],
+		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/49b/',
 		gestalter: 'klaus-p-wolf',
 		foto: 'imageBROKER.com / Arnulf Hettrich',
 		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
@@ -482,7 +497,19 @@ const liste = [
 				seit: '2026-12-12',
 			},
 		],
-		alt: 'Foto: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf einem felsigen Gipfel unter tiefblauem Himmel, rechts ragt ein goldenes Gipfelkreuz mit Strahlenkranz auf. Links groß „Du“ in Schwarz, „bist“ in Rot und „Spitze“ in Gold, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Du“ in Schwarz, „bist“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		nr: 49,
+		zusatz: 'c',
+		name: 'Wir sind Spitze',
+		themen: ['natur', 'demokraten'],
+		stichwoerter: ['Spitze', 'Wir sind Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Zusammenhalt'],
+		qr: 'https://d-wie-demokratie.de/motive/49c/',
+		gestalter: 'klaus-p-wolf',
+		foto: 'imageBROKER.com / Arnulf Hettrich',
+		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
+		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Wir“ in Schwarz, „sind“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
@@ -527,7 +554,7 @@ const liste = [
 				seit: '2026-12-12',
 			},
 		],
-		alt: 'Zeichnung im Stil eines Kupferstichs: Der Rattenfänger von Hameln in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Oben im Bogen „Kein Märchen“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Kein Märchen“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-13; Website-PNG = Export d-wie-demokratie-motiv-52-qr.png (QR-Code zu /motive/52/); Fassung ohne QR liegt im Ordner.
@@ -573,17 +600,22 @@ const vorschauen = import.meta.glob<{ default: ImageMetadata }>('../assets/motiv
 // je Motiv die Fassungen, deren PNG da ist; ohne Angabe nur die eine Standardfassung
 export const motive = liste
 	.map((motiv) => {
-		const { bald, id, nr } = motiv as { bald?: boolean; id?: string; nr?: number };
+		const { bald, id, nr, zusatz } = motiv as { bald?: boolean; id?: string; nr?: number; zusatz?: string };
+		// kennung: Nummer mit Buchstabe, wenn es zu einer Nummer mehrere Motive gibt (49a, 49b, 49c, seit 2026-12-13);
+		// steht in Adresse (/motive/49a/), Dateinamen und „Motiv 49a“. rang: zum Sortieren (49a < 49b < 49c < 50)
+		const kennung = `${nr ?? 0}${zusatz ?? ''}`;
 		return {
 			...motiv,
 			nr: nr ?? 0,
+			kennung,
+			rang: (nr ?? 0) + (zusatz ? (zusatz.charCodeAt(0) - 96) / 10 : 0),
 			// Sprungmarke: fertige Motive #motiv-<nr>, Entwürfe #<id>
-			anker: bald ? id! : `motiv-${nr}`,
+			anker: bald ? id! : `motiv-${kennung}`,
 			bald: bald ?? false,
 			fassungen: bald
 				? [{ endung: '', bild: vorschauen[`../assets/motive/bald/${id}.png`]?.default } as Variante & { bild?: ImageMetadata }]
 				: ((motiv as { varianten?: Variante[] }).varianten ?? [{ endung: '' }])
-						.map((v: Variante) => ({ ...v, bild: pngs[`../assets/motive/d-wie-demokratie-motiv-${motiv.nr}${v.endung}.png`]?.default }))
+						.map((v: Variante) => ({ ...v, bild: pngs[`../assets/motive/d-wie-demokratie-motiv-${kennung}${v.endung}.png`]?.default }))
 						.filter((v) => v.bild && !v.versteckt),
 		};
 	})
@@ -615,7 +647,7 @@ export const qrFremd = (motiv: object) => {
 
 // ?v= mit einem Fingerabdruck der Datei: ändert sich das PDF, ist es eine neue Adresse und kein Browser zeigt die alte
 // Fassung aus seinem Zwischenspeicher (der Server erlaubt dort einen Tag)
-export const pdfLink = (nr: number, endung = '') => {
+export const pdfLink = (nr: number | string, endung = '') => {
 	const datei = `public/download/d-wie-demokratie-motiv-${nr}${endung}.pdf`;
 	if (!existsSync(datei)) return '';
 	const fingerabdruck = createHash('md5').update(readFileSync(datei)).digest('hex').slice(0, 8);
