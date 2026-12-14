@@ -66,7 +66,7 @@ Colors (CSS variables in `Layout.astro`): `--schwarz: #000000`, `--rot: #dd0000`
 
 ## Offline motifs
 
-Since 2026-12-03, motifs 9, 14, 15, 20–22, 24, 26, 28 and 30–41 are offline. Their data entries and published image files have been removed; `/motive/<nr>/` redirects to `/motive/`. Keep these numbers offline unless Klaus explicitly requests restoring them.
+Since 2026-12-03, motifs 9, 14, 15, 20–22, 24, 26, 28 and 30–41 are offline; since 2026-12-14 also motif 11 („Entchen gut, alles gut“, redirect `src/pages/motive/11.astro`; its Spreadshop design 360861765 is still published). Their data entries and published image files have been removed; `/motive/<nr>/` redirects to `/motive/`. Keep these numbers offline unless Klaus explicitly requests restoring them.
 
 Motif 25 updated locally on 2026-12-04 from the current Affinity folder: blue arrows, white and transparent PNG variants (4000 × 4000, sRGB). Slider regenerated. Old shop link removed pending matching shop designs. No PDF exports supplied.
 

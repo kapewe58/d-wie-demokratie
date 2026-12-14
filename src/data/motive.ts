@@ -181,27 +181,21 @@ const liste = [
 		alt: 'Drei Hasen in Schwarz, Rot und Gold sitzen eng beieinander, der schwarze zeigt den Daumen hoch, der rote zwinkert, der gelbe streckt die Zunge heraus. Darüber „Keine Angst, Hasen!“, darunter d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		nr: 11,
-		name: 'Entchen gut, alles gut',
-		themen: ['tiere', 'kinder', 'humor'],
-		stichwoerter: ['Entchen', 'Enten', 'Küken', 'Entenküken', 'Ende gut, alles gut', 'Zuversicht', 'Wortspiel', 'Tiere', 'niedlich', 'Kupferstich'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360861765',
-		alt: 'Drei flauschige Entenküken in Schwarz, Rot und Gold sitzen dicht nebeneinander und schnattern fröhlich, gezeichnet im Stil eines alten Kupferstichs. Darüber im Bogen „Entchen gut, alles gut“, darunter d-wie-demokratie.de, in einem Oval.',
-	},
-	{
 		// 2026-12-09 neu aus Affinity: Ring in Schwarz-Rot-Gold, Schrift in zwei Bögen; nur mit weißem Hintergrund (Klaus).
 		// Shop-Design 361077177 (2026-12-09, 6 Produkte); altes Design 360886052 depubliziert
 		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 12 – Hinschauen Zuhören Mund aufmachen/Drei Schimpansen für Demokratie.af)
 		nr: 12,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077177',
 		name: 'Hinschauen. Zuhören. Mund aufmachen.',
 		themen: ['tiere'],
-		stichwoerter: ['Zivilcourage', 'drei Affen', 'Affen', 'Schimpansen', 'Meinungsfreiheit', 'Mitreden', 'drei Weisheiten', 'Tiere', 'Kupferstich'],
+		stichwoerter: ['Zivilcourage', 'drei Affen', 'Affen', 'Schimpansen', 'Meinungsfreiheit', 'Mitreden', 'drei Weisheiten', 'Tiere', 'Kupferstich', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/12/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Das Bild habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring und Schrift habe ich in Affinity gestaltet.',
-		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben in zwei Bögen „Hinschauen. Zuhören“ und „Mund aufmachen“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Das Bild habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben in zwei Bögen „Hinschauen. Zuhören“ und „Mund aufmachen“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077177', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 	{
 		// 2026-12-06 neu als rundes Abzeichen mit Ring in Schwarz-Rot-Gold, oben „Artikel 8 GG“ (vorher Querformat mit
