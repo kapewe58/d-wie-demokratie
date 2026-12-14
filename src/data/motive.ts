@@ -737,7 +737,7 @@ export const themen = [
 ] as const;
 // Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
 // (Flyeralarm-Auftrag vom 15.12.2026, je 1000). Kein normales Thema, erscheint nicht auf den Motivseiten.
-export const hitparade = ['4', '5', '7', '12', '13', '16', '17', '19', '25', '27', '29', '42', '46', '48', '50', '53'];
+export const hitparade = ['4', '5', '7', '12', '13', '16', '17', '25', '27', '29', '42', '46', '48', '50', '53'];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
 // Motive, die nicht rund oder oval sind, bekommen in Vorschauen keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
