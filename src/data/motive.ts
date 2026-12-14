@@ -428,30 +428,12 @@ const liste = [
 		],
 	},
 	{
-		// 2026-12-09; KI-Bild einer wehenden Flagge mit eingestickter Schrift „Ich wehe für Demokratie“, in Photoshop auf 4000 px
-		// hochgerechnet; in Affinity Ring, Schrift und Kreismaske. Zwei Fassungen; die Fahne in der transparenten Fassung voll deckend
-		// (Quelle hatte 98,8 % Deckkraft, in Affinity doppelt gelegt und zusammengelegt). Beide PNGs über 10 MB: für Spreadshirt Kopien mit leicht gerundeten Farbwerten (8,2/8,4 MB) hochgeladen, Designs 361077181 (weiß) / 361077253 (hell)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/flagge-weht.af)
+		// 2026-12-14 neu: wehende Flagge mit eingestickter Schrift „Ich wehe für Demokratie“ (KI-Bild, in Photoshop hochgerechnet),
+		// ohne Bogenschrift und ohne Fahnenstange, darunter QR-Code. Ersetzt die Fassung vom 09.12. („Flagge zeigen gegen Blau“,
+		// Shop-Designs 361077181/361077253) und das kurzzeitige 46a/46b. Der QR-Code führt zu /motive/46b/, das hierher weiterleitet
+		// (src/pages/motive/46b.astro; ebenso 46a.astro). Weiße und transparente Fassung, noch ohne Shop und PDF.
+		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/46-flagge-weht.af)
 		nr: 46,
-		zusatz: 'a',
-		// bis 2026-12-14 „Motiv 46“; seitdem 46a, /motive/46/ leitet hierher weiter (src/pages/motive/46.astro)
-		name: 'Ich wehe für Demokratie',
-		themen: ['klassiker', 'klare-kante'],
-		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'gegen Blau', 'Blau', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Die wehende Flagge mit der Schrift ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet. Ring und Schrift im Bogen habe ich in Affinity gestaltet.',
-		alt: 'Eine wehende Flagge in Schwarz, Rot und Gold an einer Fahnenstange, darauf wie eingestickt „Ich wehe für Demokratie“, „Ich“ in Gold, der Rest in Schwarz. Oben in zwei Bögen „Flagge zeigen gegen Blau“, „Blau“ in hellem Blau, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077181', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077253', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		// 2026-12-14; dieselbe Flagge wie 46a, aber ohne Bogenschrift „Flagge zeigen gegen Blau“ und ohne Fahnenstange,
-		// größer, darunter QR-Code zur eigenen Motivseite. Weiße und transparente Fassung, noch ohne Shop und PDF.
-		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46b – Ich wehe für Demokratie/46b-flagge-weht.af)
-		nr: 46,
-		zusatz: 'b',
 		name: 'Ich wehe für Demokratie',
 		themen: ['klassiker', 'klare-kante'],
 		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei', 'QR-Code'],
