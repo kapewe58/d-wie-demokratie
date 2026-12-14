@@ -364,7 +364,7 @@ const liste = [
 		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123609', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068193', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133412', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
 		],
 	},
 
@@ -452,9 +452,9 @@ const liste = [
 		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
 		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 48 – Freiheitskampf/)
-		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert.
+		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert. Seit 2026-12-14 Design 361133658 mit QR-Code (44 Produkte).
 		nr: 48,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361081092',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133658',
 		name: 'Danke Freiheitskämpfer',
 		themen: ['klare-kante'],
 		stichwoerter: ['Freiheitskampf', 'Freiheitskämpfer', 'Danke', 'Geschichte', 'Revolution', 'Barrikade', 'Märzrevolution', '1848', 'Freiheit', 'Flagge', 'Kupferstich', 'Illustration', 'QR-Code'],
@@ -517,12 +517,12 @@ const liste = [
 	},
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
-		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte).
+		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte). Seit 2026-12-14 Design 361134386 mit QR-Code (44 Produkte).
 		// Kommentartext: Links als [Text](https://…) schreiben.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
 		nr: 50,
 		name: 'Oberstes Gesetz ist das Allgemeinwohl',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361089262',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361134386',
 		themen: ['klassiker'],
 		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/50/',
