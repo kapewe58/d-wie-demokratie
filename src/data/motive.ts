@@ -143,12 +143,15 @@ const liste = [
 		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
+		// 2026-12-14 neu aus Affinity mit QR-Code zur Motivseite, weiß und transparent; Shop-Design 361090632 (ohne QR) bleibt
+		// für die weiße Fassung verlinkt, bis ein QR-Design da ist. (Arbeitsdatei: Motiv 7 – Dackel lieben Demokratie/7-dackel-lieben-demokratie.af)
 		nr: 7,
 		name: 'Dackel lieben Demokratie',
 		themen: ['tiere', 'kinder'],
-		stichwoerter: ['Dackel', 'Hund', 'Hunde', 'Teckel', 'Dackelliebe', 'Hundeliebhaber', 'Tiere', 'niedlich', 'lustig', 'Kupferstich'],
+		stichwoerter: ['Dackel', 'Hund', 'Hunde', 'Teckel', 'Dackelliebe', 'Hundeliebhaber', 'Tiere', 'niedlich', 'lustig', 'Kupferstich', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/7/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
+		entstehung: 'Den Dackel habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet und freigestellt. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
 		kommentare: [
 			{
 				name: 'Klaus P. Wolf',
@@ -157,8 +160,11 @@ const liste = [
 				seit: '2026-11-25',
 			},
 		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090632',
-		alt: 'Ein fröhlicher Dackel mit heraushängender Zunge und Ringelschwanz, sein Fell in Schwarz, Rot und Gold gestreift, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Dackel lieben Demokratie“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Ein fröhlicher Dackel mit heraushängender Zunge und Ringelschwanz, sein Fell in Schwarz, Rot und Gold gestreift, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Dackel lieben Demokratie“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090632', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 	{
 		nr: 8,
