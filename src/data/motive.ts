@@ -309,13 +309,16 @@ const liste = [
 	},
 	{
 		// Wieder online am 04.12.2026: neue weiße und transparente Fassung mit blauen Pfeilen; Shop folgt.
+		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite, nur noch ein blauer Pfeil oben
+		// (Arbeitsdatei: Motiv 23 – Wähle nicht blau/23-waehle-nicht-blau.af)
 		nr: 23,
 		name: 'Wähle nicht blauäugig!',
 		themen: ['klare-kante'],
-		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Pfeile', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut'],
+		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Pfeile', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/23/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
-		alt: '„Wähle nicht BLAUÄUGIG“ in großer, schwarzer Schrift auf zwei Zeilen, „BLAU“ in Hellblau. Darunter „Was war beim letzten Mal?“ in schwarzer Kursivschrift. Darüber und darunter jeweils ein gebogener blauer Pfeil. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		alt: '„Wähle nicht BLAUÄUGIG“ in großer, schwarzer Schrift auf zwei Zeilen, „BLAU“ in Hellblau. Darunter „Was war beim letzten Mal?“ in schwarzer Kursivschrift. Darüber ein gebogener blauer Pfeil, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz und hellblau.' },
@@ -323,16 +326,19 @@ const liste = [
 	},
 	{
 		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop seit 09.12.2026 nur hell (361068191), weiß 361068283 wird noch von Spreadshirt geprüft.
+		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite: nur noch ein blauer Pfeil oben, dazu rot „ABER“; Shop-Link
+		// (361068191 zeigt die alte Fassung) entfernt. (Arbeitsdatei: Motiv 25 – Demokratisch gewählt/demokratisch-gewaehlt.af)
 		nr: 25,
 		name: 'Demokratisch gewählt / undemokratische Ziele',
 		themen: ['klare-kante'],
-		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeile', 'Haltung'],
+		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeil', 'aber', 'Haltung', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/25/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
-		alt: '„Demokratisch gewählt undemokratische Ziele“ in schwarzer, fetter Schrift auf vier Zeilen, darüber und darunter jeweils ein gebogener blauer Pfeil. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		alt: '„Demokratisch gewählt ABER undemokratische Ziele“ in schwarzer, fetter Schrift auf fünf Zeilen, „ABER“ in Rot, darüber ein gebogener blauer Pfeil. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361068191', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
 		],
 	},
 	{
@@ -370,14 +376,21 @@ const liste = [
 
 	{
 		// Wieder online am 04.12.2026 mit dem aktuellen Export aus „Motiv 42 – Klimawahn II“; nur weiße Fassung.
+		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite: „Spürst DU was?“ (DU rot) statt „Was spürst du“ mit
+		// Flaggen-Fragezeichen; weiß und transparent. Altes Shop-Design 361064169 (zeigt die alte Fassung) nicht mehr verlinkt.
+		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 42 – Klimawahn II /klimawahn-II.af)
 		nr: 42,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361064169',
-		name: '„Klimawahn!!!“ – Was spürst du?',
+		name: '„Klimawahn!!!“ – Spürst du was?',
 		themen: ['klare-kante', 'natur'],
-		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Klimaerwärmung', 'Hitze', 'Spüren', 'Umwelt', 'Fragezeichen', 'Haltung'],
+		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Klimaerwärmung', 'Hitze', 'Spüren', 'Umwelt', 'Haltung', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/42/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter „Was spürst du“ in großer schwarzer Schrift und ein großes Fragezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Spürst DU was?“, „DU“ in Rot, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 	{
 		// 2026-12-02 abends; der Wahlspruch „Endlich frei sein“ in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
