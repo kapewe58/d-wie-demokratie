@@ -433,6 +433,8 @@ const liste = [
 		// (Quelle hatte 98,8 % Deckkraft, in Affinity doppelt gelegt und zusammengelegt). Beide PNGs über 10 MB: für Spreadshirt Kopien mit leicht gerundeten Farbwerten (8,2/8,4 MB) hochgeladen, Designs 361077181 (weiß) / 361077253 (hell)
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/flagge-weht.af)
 		nr: 46,
+		zusatz: 'a',
+		// bis 2026-12-14 „Motiv 46“; seitdem 46a, /motive/46/ leitet hierher weiter (src/pages/motive/46.astro)
 		name: 'Ich wehe für Demokratie',
 		themen: ['klassiker', 'klare-kante'],
 		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'gegen Blau', 'Blau', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei'],
@@ -442,6 +444,24 @@ const liste = [
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077181', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361077253', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// 2026-12-14; dieselbe Flagge wie 46a, aber ohne Bogenschrift „Flagge zeigen gegen Blau“ und ohne Fahnenstange,
+		// größer, darunter QR-Code zur eigenen Motivseite. Weiße und transparente Fassung, noch ohne Shop und PDF.
+		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46b – Ich wehe für Demokratie/46b-flagge-weht.af)
+		nr: 46,
+		zusatz: 'b',
+		name: 'Ich wehe für Demokratie',
+		themen: ['klassiker', 'klare-kante'],
+		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/46b/',
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die wehende Flagge mit der Schrift ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet. Ring, QR-Code und Schrift im Bogen habe ich in Affinity gestaltet.',
+		alt: 'Eine große wehende Flagge in Schwarz, Rot und Gold, darauf wie eingestickt „Ich wehe für Demokratie“, „Ich“ in Gold, der Rest in Schwarz. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -580,6 +600,30 @@ const liste = [
 			},
 		],
 		alt: 'Foto: Ein runder Obstkuchen von oben, belegt mit Erdbeerstücken, Pfirsichwürfeln und Heidelbeeren in Rot, Gold und Schwarz. Rundherum im Bogen „Demokratie ist gemeinsam Kuchen essen“, unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-14; reines Textmotiv aus Affinity (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 53 – GG vorgelesen/53-gg-vorgelesen.af),
+		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
+		nr: 53,
+		name: 'Unser Grundgesetz: Art. 1 bis 5 hören',
+		themen: ['klassiker'],
+		qr: 'https://d-wie-demokratie.de/motive/53/',
+		stichwoerter: ['Grundgesetz', 'GG', 'Artikel 1 bis 5', 'Grundrechte', 'Menschenwürde', 'hören', 'vorgelesen', 'Hörbuch', 'Audio', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Hier kannst du bald die Artikel 1 bis 5 unseres Grundgesetzes vorgelesen hören. Die Audiodatei kommt in den nächsten Tagen.',
+				seit: '2026-12-14',
+			},
+		],
+		alt: 'Textmotiv: Oben im Bogen „Unser Grundgesetz“, darunter „GG“ in Schwarz, „Art. 1 bis 5“ in Rot und „hören“ in Gold. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 
 
