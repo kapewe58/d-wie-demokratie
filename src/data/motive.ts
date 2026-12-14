@@ -393,16 +393,22 @@ const liste = [
 		alt: 'Oben „Endlich frei sein“ in Anführungszeichen, in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Zu Straftaten“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-02 abends; Aufbau wie 43: Spruch in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 44 – Endlich wieder sagen/)
+		// 2026-12-02 abends; Aufbau wie 43: Spruch in hellblauer Pinselschrift. Seit 2026-12-14 neue Fassung mit QR-Code zur
+		// Motivseite: statt „Ungestrafte Beleidigungen?“ mit Fragezeichen jetzt „→ NS-Parolen“; weiß und transparent.
+		// Altes Shop-Design 360998887 (zeigt noch die Frage) nicht mehr verlinkt.
+		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 44 – Endlich wieder sagen/Endlich wieder sagen.af)
 		nr: 44,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360998887',
-		name: '„Endlich wieder sagen dürfen, was man will“ – Ungestrafte Beleidigungen?',
-		themen: ['klare-kante', 'fragen'],
-		stichwoerter: ['Meinungsfreiheit', 'Sagen dürfen', 'Beleidigung', 'Beleidigungen', 'Hetze', 'Respekt', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
+		name: '„Endlich wieder sagen dürfen, was man will“ → NS-Parolen',
+		themen: ['klare-kante'],
+		stichwoerter: ['Meinungsfreiheit', 'Sagen dürfen', 'NS-Parolen', 'Parolen', 'Nazi-Parolen', 'Hetze', 'Rechtsstaat', 'Haltung', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/44/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben „Endlich wieder sagen dürfen, was man will“ in Anführungszeichen, in hellblauer Pinselschrift auf drei Zeilen. Darunter in schwarzer Schrift „Ungestrafte Beleidigungen“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		alt: 'Oben „Endlich wieder sagen dürfen, was man will“ in Anführungszeichen, in hellblauer Pinselschrift auf vier Zeilen. Darunter in großer schwarzer Schrift ein Pfeil und „NS-Parolen“, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 	{
 		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
