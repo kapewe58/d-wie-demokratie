@@ -206,17 +206,20 @@ const liste = [
 	{
 		// 2026-12-06 neu als rundes Abzeichen mit Ring in Schwarz-Rot-Gold, oben „Artikel 8 GG“ (vorher Querformat mit
 		// Fassung -dunkel auf weißem Rechteck; alte Shop-Designs 360870008/360869973 zeigen noch das Querformat)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 13 – DEMO/13-Motiv.af, banner-4000.af)
+		// 2026-12-14 neu mit QR-Code zur Motivseite (unten), Adresse rechts im Bogen, weiß und transparent; Shop-Links der alten
+		// Designs 361062316/361062369 (ohne QR) entfernt.
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 13 – DEMO/13-Motiv.af, motiv-13-qr-transparent.af)
 		nr: 13,
 		name: 'DEMO',
 		themen: ['klare-kante'],
-		stichwoerter: ['Demo', 'Demonstration', 'Artikel 8', 'Versammlungsfreiheit', 'Grundgesetz', 'Banner', 'Megafon', 'Mitmachen', 'Humor', 'lustig'],
+		stichwoerter: ['Demo', 'Demonstration', 'Artikel 8', 'Versammlungsfreiheit', 'Grundgesetz', 'Banner', 'Megafon', 'Mitmachen', 'Humor', 'lustig', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/13/',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring und Schrift habe ich in Affinity gestaltet.',
-		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, rechts d-wie-demokratie.de, unten ein QR-Code, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062316', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062369', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -536,12 +539,12 @@ const liste = [
 	},
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
-		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte). Seit 2026-12-14 Design 361134386 mit QR-Code (44 Produkte).
+		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte). 2026-12-14 Design 361134386 mit QR-Code;
+		// am selben Abend neu exportiert mit „ALLGEMEINWOHL“ in Großbuchstaben, Shop-Link entfernt (Design zeigt die alte Schreibweise).
 		// Kommentartext: Links als [Text](https://…) schreiben.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
 		nr: 50,
 		name: 'Oberstes Gesetz ist das Allgemeinwohl',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361134386',
 		themen: ['klassiker'],
 		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/50/',
