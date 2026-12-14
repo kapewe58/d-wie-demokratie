@@ -6,7 +6,7 @@
 // #beisteuern, #herunterladen und #shop auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, themen, themenVon, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
+import { motive, ohneSchatten, themen, themenVon, hitparade, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
@@ -78,6 +78,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<div class="leiste">
 		<nav class="themen" aria-label="Themen">
 			<a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>
+			<a href="/motive/?thema=hitparade" data-thema="hitparade">Hitparade</a>
 			{themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
 			))}
@@ -88,7 +89,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 	<ul class="raster">
 		{[...fertig].sort((a, b) => b.rang - a.rang).map((motiv) => (
-			<li data-nr={motiv.kennung} data-rang={motiv.rang} data-such={suchtext(motiv)} data-themen={themenVon(motiv).join(' ')}>
+			<li data-nr={motiv.kennung} data-rang={motiv.rang} data-such={suchtext(motiv)} data-themen={[...themenVon(motiv), ...(hitparade.includes(motiv.kennung) ? ['hitparade'] : [])].join(' ')}>
 				<a href={`/motive/${motiv.kennung}/`}>
 					<Image
 						src={motiv.fassungen[0].bild!}

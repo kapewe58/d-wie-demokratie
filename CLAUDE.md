@@ -116,3 +116,5 @@ Depublished (not deleted) on 2026-12-14 after the switch to QR designs: 4 361049
 
 Motif 13 replaced on 2026-12-14 by a version with QR code to /motive/13/ (bottom), address on the right, white and transparent; old shop links 361062316/361062369 (no QR) removed, 9.5 cm sticker PDF rebuilt (old one in „Alte Fassungen“).
 Motif 50 re-exported on 2026-12-14 evening with „ALLGEMEINWOHL“ in capitals (same QR code); shop link 361134386 removed (old spelling), 9.5 cm sticker PDF rebuilt.
+
+Filter „Hitparade“ on /motive/ (since 2026-12-14, `?thema=hitparade`, chip right after „Alle Motive“): list `hitparade` in motive.ts = the motifs printed as stickers (Flyeralarm order 15.12.2026); not a normal theme, so it does not show on motif pages. Update the list when the print selection changes.
