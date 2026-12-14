@@ -158,6 +158,11 @@ const suchtext = (m: (typeof motive)[number]) =>
 			if (q) url.searchParams.set('suche', feld.value.trim()); else url.searchParams.delete('suche');
 			if (thema) url.searchParams.set('thema', thema); else url.searchParams.delete('thema');
 			history.replaceState(null, '', url);
+			// mit Thema führt der Klick aufs Motiv zu /motive/<nr>/?thema=<id>: dort blättern ‹ › dann nur im Thema (seit 2026-12-14)
+			for (const k of kacheln) {
+				const a = k.dataset.nr !== '0' && k.querySelector('a');
+				if (a) a.href = `/motive/${k.dataset.nr}/` + (thema ? `?thema=${thema}` : '');
+			}
 		};
 		document.querySelector('.themen').addEventListener('click', (e) => {
 			const a = e.target.closest('a');

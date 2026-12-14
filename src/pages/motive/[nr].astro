@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, hitparade, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
@@ -54,6 +54,14 @@ const erstesThema = meineThemen[0];
 const verwandte = erstesThema
 	? motive.filter((x) => !x.bald && x.kennung !== motiv.kennung && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.rang - x.rang).slice(0, 8)
 	: [];
+// Blättern im Thema (seit 2026-12-14): kommt man von /motive/?thema=<id> (Link /motive/<nr>/?thema=<id>), blättern ‹ ›, die
+// Pfeiltasten und die Leiste unten nur durch die Motive dieses Themens (auch „Hitparade“). Je Thema die Motive aufsteigend.
+const fertigeMotive = motive.filter((x) => !x.bald).sort((x, y) => x.rang - y.rang);
+const themenListen: Record<string, { name: string; nrn: string[] }> = {
+	hitparade: { name: 'Hitparade', nrn: fertigeMotive.filter((x) => hitparade.includes(x.kennung)).map((x) => x.kennung) },
+};
+for (const t of themen) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => themenVon(x).includes(t.id)).map((x) => x.kennung) };
+const ich = motiv.kennung;
 // Shop-Link je Fassung für das runde T-Shirt: erste Fassung notfalls mit dem Link des Motivs, weitere nur mit eigenem Link
 const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g.shop ?? m.shop) : g.shop) ?? '') : '');
 // sichtbare Beschriftung der Fassungs-Links (die Namen in motive.ts bleiben, an ihnen hängt die Farbe der T-Shirts)
@@ -266,6 +274,51 @@ const klein = (name?: string) =>
 		});
 		document.querySelectorAll('.blaettern').forEach((n) => (n.hidden = n.dataset.reihenfolge !== 'alt'));
 	})();
+</script>
+
+<script is:inline define:vars={{ themenListen, ich }}>
+	// Blättern im Thema: mit ?thema=<id> führen ‹ ›, die Pfeiltasten und die Leiste unten nur durch dieses Thema (Reihenfolge
+	// wie auf /motive/, nach dem letzten wieder das erste); darunter „Hitparade · 5 von 15 · alle Motive“
+	(() => {
+		const id = new URL(location.href).searchParams.get('thema');
+		const liste = id && themenListen[id];
+		if (!liste || !liste.nrn.includes(ich)) return;
+		let alt = false;
+		try { alt = localStorage.getItem('motive-sortierung') === 'alt'; } catch (e) {}
+		const reihe = alt ? [...liste.nrn] : [...liste.nrn].reverse();
+		const n = reihe.length;
+		const i = reihe.indexOf(ich);
+		const ziel = (nr) => `/motive/${nr}/?thema=${id}`;
+		const vor = reihe[(i - 1 + n) % n];
+		const nach = reihe[(i + 1) % n];
+		document.querySelectorAll('.motiv-pfeile').forEach((nav) => {
+			const [zurueck, weiter] = nav.querySelectorAll('a.pfeil');
+			zurueck.href = ziel(vor);
+			zurueck.setAttribute('aria-label', `Vorheriges Motiv in „${liste.name}“ (Motiv ${vor})`);
+			weiter.href = ziel(nach);
+			weiter.setAttribute('aria-label', `Nächstes Motiv in „${liste.name}“ (Motiv ${nach})`);
+			const zeile = document.createElement('p');
+			zeile.className = 'im-thema';
+			zeile.innerHTML = `<a href="/motive/?thema=${id}"></a> · ${i + 1} von ${n} · <a href="/motive/${ich}/">alle Motive</a>`;
+			zeile.firstChild.textContent = liste.name;
+			nav.after(zeile);
+		});
+		const leisten = document.querySelectorAll('.blaettern');
+		leisten.forEach((l, k) => (l.hidden = k > 0));
+		const unten = leisten[0];
+		unten.innerHTML = '';
+		const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; return a; };
+		unten.append(
+			i > 0 ? link(ziel(reihe[i - 1]), `← Motiv ${reihe[i - 1]}`) : document.createElement('span'),
+			link(`/motive/?thema=${id}`, `Alle in „${liste.name}“`),
+			i < n - 1 ? link(ziel(reihe[i + 1]), `Motiv ${reihe[i + 1]} →`) : document.createElement('span'),
+		);
+		const oben = document.querySelector('.zurueck a');
+		if (oben) { oben.href = `/motive/?thema=${id}`; oben.textContent = `← Alle in „${liste.name}“`; }
+	})();
+</script>
+
+<script is:inline>
 	// Pfeiltasten ← → blättern zum vorherigen/nächsten Motiv (nicht beim Tippen, nicht mit Zusatztasten)
 	document.addEventListener('keydown', (e) => {
 		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
@@ -395,7 +448,7 @@ const klein = (name?: string) =>
 	}
 
 	.zurueck a,
-	.blaettern a {
+	.blaettern :global(a) {
 		color: inherit;
 	}
 
@@ -853,6 +906,18 @@ const klein = (name?: string) =>
 		height: 10px;
 		border: none;
 		background: var(--rot);
+	}
+
+	/* „Hitparade · 5 von 15 · alle Motive“ unter ‹ Motiv N ›, nur beim Blättern im Thema */
+	:global(.im-thema) {
+		margin: 0.3em 0 0;
+		text-align: center;
+		color: #6b6b6b;
+		font-size: 0.85em;
+	}
+
+	:global(.im-thema a) {
+		color: inherit;
 	}
 
 	/* die zweite Leiste (Älteste zuerst) bleibt verborgen, bis das Skript sie zeigt */
