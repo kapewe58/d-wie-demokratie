@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, hitparade, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, hitparade, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
@@ -55,11 +55,12 @@ const verwandte = erstesThema
 	? motive.filter((x) => !x.bald && x.kennung !== motiv.kennung && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.rang - x.rang).slice(0, 8)
 	: [];
 // Blättern im Thema (seit 2026-12-14): kommt man von /motive/?thema=<id> (Link /motive/<nr>/?thema=<id>), blättern ‹ ›, die
-// Pfeiltasten und die Leiste unten nur durch die Motive dieses Themens (auch „Hitparade“). Je Thema die Motive aufsteigend.
+// Pfeiltasten und die Leiste unten nur durch die Motive dieses Themens (auch „Hitparade“, „Set 1“, „Set 2“). Je Thema die Motive aufsteigend.
 const fertigeMotive = motive.filter((x) => !x.bald).sort((x, y) => x.rang - y.rang);
 const themenListen: Record<string, { name: string; nrn: string[] }> = {
 	hitparade: { name: 'Hitparade', nrn: fertigeMotive.filter((x) => hitparade.includes(x.kennung)).map((x) => x.kennung) },
 };
+for (const t of sets) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => t.nrn.includes(x.kennung)).map((x) => x.kennung) };
 for (const t of themen) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => themenVon(x).includes(t.id)).map((x) => x.kennung) };
 const ich = motiv.kennung;
 // Shop-Link je Fassung für das runde T-Shirt: erste Fassung notfalls mit dem Link des Motivs, weitere nur mit eigenem Link

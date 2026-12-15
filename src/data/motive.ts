@@ -750,6 +750,12 @@ export const themen = [
 // Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
 // (Flyeralarm-Auftrag vom 15.12.2026, je 1000). Kein normales Thema, erscheint nicht auf den Motivseiten.
 export const hitparade = ['4', '5', '7', '12', '13', '16', '17', '25', '27', '29', '42', '45', '46', '48', '50', '51', '53'];
+// Filterknöpfe „Set 1“ und „Set 2“ hinter „Hitparade“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets (geplant für den Verkauf),
+// beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (Set 2 noch unvollständig). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
+export const sets = [
+	{ id: 'set-1', name: 'Set 1', nrn: ['1', '3', '4', '5', '7', '12', '13', '16', '17', '25', '27', '29'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53'] },
+];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
 // Motive, die nicht rund oder oval sind, bekommen in Vorschauen keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
