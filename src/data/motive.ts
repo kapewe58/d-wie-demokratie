@@ -29,7 +29,7 @@ const liste = [
 			{
 				name: 'Klaus P. Wolf',
 				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Ich bin mit dem D-Oval am Auto aufgewachsen. Für mich stand das D immer für Deutschland und Deutschland für Demokratie.',
+				text: 'Ich bin mit dem D-Oval am VW-Käfer aufgewachsen. Für mich stand dieses D immer für Deutschland und Deutschland für Demokratie. Jetzt erlebe ich zum ersten Mal das Gefühl, dass meine geliebte Demokratie gefährdet ist – meine geliebte Demokratie, die mir so viel ermöglicht hat, und für die ich bisher nichts getan habe. Daher spüre ich das Bedürfnis, etwas zu tun, um zum Schutz unserer gefährdeten Demokratie beizutragen. Diese Initiative ist mein kleiner Beitrag dazu.',
 				seit: '2026-11-25',
 			},
 		],
@@ -218,8 +218,8 @@ const liste = [
 		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
 		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, rechts d-wie-demokratie.de, unten ein QR-Code, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148836', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148914', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -446,10 +446,18 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/45/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Hänsel und Gretel – die Verführung durch falsche Versprechungen\nIm Märchen der Brüder Grimm lockt die Hexe Hänsel und Gretel mit einem verführerischen Lebkuchenhaus an. Sie verspricht Nahrung, Geborgenheit und Sicherheit. Doch hinter der freundlichen Fassade verbergen sich ganz andere Absichten.\n\nMit diesem Motiv möchte ich auf politische Verführung, falsche Versprechungen und die Gefahren aufmerksam machen, die entstehen, wenn Menschen vermeintlich einfachen Lösungen vertrauen.\n\nDabei unterscheide ich ausdrücklich zwischen der fiktiven Märchenfigur und den historischen Opfern der Hexenverfolgung. Über Jahrhunderte wurden unschuldige Menschen, überwiegend Frauen, der Hexerei bezichtigt, verfolgt, gefoltert und ermordet. Auch weibliches Wissen, Selbstbestimmung und Unabhängigkeit wurden in patriarchalisch geprägten Gesellschaften unterdrückt. Dieses Unrecht darf nicht vergessen oder verharmlost werden.\n\nHexenverfolgung ist jedoch keineswegs nur ein dunkles Kapitel der Vergangenheit. Noch heute werden in zahlreichen Ländern Menschen, insbesondere Frauen, der Hexerei beschuldigt, ausgegrenzt, vertrieben und sogar ermordet. Die eindrucksvolle Ausstellung [„Witches in Exile“](https://muenchen-ausstellungen.de/museum-fuenf-kontinente-witches-in-exile/) im Museum Fünf Kontinente in München widmete sich 2023 und 2024 diesem bis heute bestehenden Unrecht.\n\nMit meinem Motiv greife ich ausschließlich die literarische Figur aus dem Märchen „Hänsel und Gretel“ auf. Es richtet sich weder gegen Frauen noch gegen Menschen, die sich heute als Hexen verstehen. Sollte das Motiv dennoch als respektlos oder verletzend empfunden werden, tut mir das leid.\n\nMeine Botschaft lautet: Nicht alles, was verlockend erscheint, dient unserem Wohl. Kritisches Denken, Zusammenhalt und der Mut zum selbstbestimmten Handeln sind wesentliche Voraussetzungen für eine wehrhafte Demokratie.',
+				seit: '2026-12-15',
+			},
+		],
 		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Hänsel und Gretel“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148747', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148830', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -542,7 +550,7 @@ const liste = [
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
 		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte). 2026-12-14 Design 361134386 mit QR-Code;
-		// am selben Abend neu exportiert mit „ALLGEMEINWOHL“ in Großbuchstaben, Shop-Link entfernt (Design zeigt die alte Schreibweise).
+		// am selben Abend neu exportiert mit „ALLGEMEINWOHL“ in Großbuchstaben, Shop-Link entfernt (Design zeigt die alte Schreibweise). Seit 2026-12-15 neues Design 361148882.
 		// Kommentartext: Links als [Text](https://…) schreiben.
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
 		nr: 50,
@@ -550,6 +558,7 @@ const liste = [
 		themen: ['klassiker'],
 		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/50/',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148882',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Motiv habe ich ganz in Affinity gestaltet: Ring, Verlauf und Schrift, ohne KI.',
 		kommentare: [
@@ -629,8 +638,8 @@ const liste = [
 		],
 		alt: 'Textmotiv: Oben im Bogen „Unser Grundgesetz“, darunter „GG“ in Schwarz, „Art. 1 bis 5“ in Rot und „hören“ in Gold. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148885', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148849', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 
