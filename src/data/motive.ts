@@ -436,18 +436,20 @@ const liste = [
 		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
 		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
 		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Von Märchen lernen I/)
+		// 2026-12-15 neu: Umhang blau statt rot (in Photoshop auf 6000 px hochgerechnet), Bogentext „Hänsel und Gretel“ statt
+		// „Von Märchen lernen“; Shop-Links der alten Designs 361135451/361135380 entfernt (zeigen den roten Umhang).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Haensel und Gretel/45-haensel-und-gretel.af)
 		nr: 45,
-		name: 'Von Märchen lernen I',
+		name: 'Hänsel und Gretel',
 		themen: ['klare-kante', 'humor'],
-		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Von Märchen lernen', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
+		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/45/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
-		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit rotem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Hänsel und Gretel“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135451', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135380', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -562,13 +564,14 @@ const liste = [
 	},
 	{
 		// 2026-12-12; KI-Bild (Rattenfänger in blauem Umhang mit Flöte, dahinter eine Menschenmenge), in Photoshop freigestellt,
-		// in Affinity Ring, Bogenschrift „Kein Märchen“ und Adresse in Weiß. Gegenstück zu Motiv 45 („Von Märchen lernen II“). Nur weiße Fassung,
+		// in Affinity Ring, Bogenschrift (bis 2026-12-15 „Kein Märchen“, seitdem „Rattenfänger“) und Adresse in Weiß. Gegenstück zu Motiv 45 (heute „Hänsel und Gretel“). Nur weiße Fassung,
 		// verlustfrei 16 MB (für Spreadshirt braucht es eine Kopie unter 10 MB).
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/von-maerchen-lernen-II.af)
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/rattenfaenger.af)
+		// Shop-Design 361123554 zeigt noch „Kein Märchen“: nicht verlinken, neues Design hochladen.
 		nr: 51,
-		name: 'Kein Märchen',
+		name: 'Rattenfänger',
 		themen: ['klare-kante'],
-		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Kein Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
+		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/51/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
@@ -580,7 +583,7 @@ const liste = [
 				seit: '2026-12-12',
 			},
 		],
-		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Kein Märchen“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Rattenfänger“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-13; Website-PNG = Export d-wie-demokratie-motiv-52-qr.png (QR-Code zu /motive/52/); Fassung ohne QR liegt im Ordner.
