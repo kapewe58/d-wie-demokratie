@@ -666,6 +666,20 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		nr: 56,
+		name: 'Putin will unser Bestes',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/motive/56/',
+		stichwoerter: ['Putin', 'Russland', 'unser Bestes', 'nicht bekommen', 'Freiheit', 'Einflussnahme', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Textmotiv: „Putin will unser Bestes“ in hellblauer Schrägschrift, darunter in schwarzen Großbuchstaben „DAS SOLL ER NICHT BEKOMMEN“, das Wort „NICHT“ in Rot. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
@@ -772,10 +786,10 @@ export const themen = [
 	{ id: 'klassiker', name: 'Klassiker' },
 ] as const;
 // Filterknöpfe „Set 1“ und „Set 2“ hinter „Hitparade“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets (geplant für den Verkauf),
-// beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (Set 2 noch unvollständig). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
+// beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (beide seit 2026-12-16 voll). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 export const sets = [
 	{ id: 'set-1', name: 'Set 1', nrn: ['1', '3', '4', '5', '7', '12', '13', '16', '17', '25', '27', '29'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53', '54', '55'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53', '54', '55', '56'] },
 ];
 // Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
 // (Flyeralarm-Auftrag vom 15.12.2026, je 1000), dazu seit 2026-12-15 automatisch alle Motive aus Set 1 und Set 2.
