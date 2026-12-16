@@ -438,9 +438,10 @@ const liste = [
 		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
 		// 2026-12-15 neu: Umhang blau statt rot (in Photoshop auf 6000 px hochgerechnet), Bogentext „Hänsel und Gretel“ statt
 		// „Von Märchen lernen“; Shop-Links der alten Designs 361135451/361135380 entfernt (zeigen den roten Umhang).
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Haensel und Gretel/45-haensel-und-gretel.af)
+		// 2026-12-16 Bogentext wieder „Von Märchen lernen“ (Titel ebenso); Shop-Links 361148747/361148830 entfernt (zeigen „Hänsel und Gretel“).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Von Märchen lernen/45-haensel-und-gretel.af)
 		nr: 45,
-		name: 'Hänsel und Gretel',
+		name: 'Von Märchen lernen',
 		themen: ['klare-kante', 'humor'],
 		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/45/',
@@ -454,10 +455,10 @@ const liste = [
 				seit: '2026-12-15',
 			},
 		],
-		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Hänsel und Gretel“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148747', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148830', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
