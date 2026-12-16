@@ -643,6 +643,29 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148849', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		nr: 54,
+		name: 'All we need is Love',
+		themen: ['klassiker'],
+		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Textmotiv auf Lila: Oben im Bogen „All we need is“ in Dunkelblau, darunter dreimal „Love“, jedes Mal größer und schräg ansteigend: in schwarzer Schreibschrift, in Rot und in großen goldenen Buchstaben. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		nr: 55,
+		name: 'Diese Alternative macht’s schlimmer',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/motive/55/',
+		stichwoerter: ['Alternative', 'schlimmer', 'macht’s schlimmer', 'Blau', 'Wahl', 'Rechts', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Textmotiv: „Diese Alternative“ in Hellblau, darunter „macht’s“ in Schwarz und „SCHLIMMER“ in großen roten Buchstaben. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
@@ -752,7 +775,7 @@ export const themen = [
 // beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (Set 2 noch unvollständig). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 export const sets = [
 	{ id: 'set-1', name: 'Set 1', nrn: ['1', '3', '4', '5', '7', '12', '13', '16', '17', '25', '27', '29'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53', '54', '55'] },
 ];
 // Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
 // (Flyeralarm-Auftrag vom 15.12.2026, je 1000), dazu seit 2026-12-15 automatisch alle Motive aus Set 1 und Set 2.
