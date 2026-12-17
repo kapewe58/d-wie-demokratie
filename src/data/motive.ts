@@ -677,7 +677,7 @@ const liste = [
 		stichwoerter: ['Putin', 'Russland', 'unser Bestes', 'nicht bekommen', 'Freiheit', 'Einflussnahme', 'Schriftzug', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
-		alt: 'Textmotiv: „Putin will unser Bestes“ in hellblauer Schrägschrift, darunter in schwarzen Großbuchstaben „DAS SOLL ER NICHT BEKOMMEN“, das Wort „NICHT“ in Rot. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Textmotiv: „Putin will unser Bestes“ in hellblauer Schrägschrift, darunter in schwarzen Großbuchstaben „DAS SOLL ER NICHT BEKOMMEN“; die Wörter „DAS SOLL ER NICHT“ werden von links nach rechts größer, „NICHT“ in Rot. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
