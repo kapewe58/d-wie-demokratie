@@ -33,6 +33,7 @@ export const verbuendete: Verbuendeter[] = [
 	{ name: 'Knut Amberg', art: 'person', seit: '2026-12-06', zusatz: 'Zahnarzt, München', url: 'https://www.solln44.de', zitat: 'Es ist Zeit Farbe zu bekennen!' },
 	{ name: 'Gregor von Gregory', art: 'person', seit: '2026-12-08', zusatz: 'Jurist, München', zitat: 'Ohne Demokratie gibt es keinen Rechtsstaat.' },
 	{ name: 'Carmela Röck', art: 'person', seit: '2026-12-10', zusatz: 'Huglfing', zitat: 'Wehret den Anfängen...\n...seit Magdeburg erst recht.' },
+	{ name: 'Roswitha Zapf', art: 'person', seit: '2026-12-17', zusatz: 'Mitglied von OMAS GEGEN RECHTS- Lingen', zitat: 'Nie wieder! Wenn nicht jetzt - wann dann?!!\nTolle Aktion, um vereinnahmte Begriffe/Symbole zurückzugewinnen.' },
 ];
 
 // Zahl oben in der Kopfleiste vor „Verbündete“: alle Einträge, Klaus als Initiator eingeschlossen (sein Wunsch, 2026-12-06)
