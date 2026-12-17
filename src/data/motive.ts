@@ -398,7 +398,7 @@ const liste = [
 		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Spürst DU was?“, „DU“ in Rot, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361179457', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
