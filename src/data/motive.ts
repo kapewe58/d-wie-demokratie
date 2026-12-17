@@ -200,7 +200,7 @@ const liste = [
 		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben in zwei Bögen „Hinschauen. Zuhören“ und „Mund aufmachen“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135456', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166993', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -397,7 +397,7 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
 		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Spürst DU was?“, „DU“ in Rot, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166944', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
@@ -457,8 +457,8 @@ const liste = [
 		],
 		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361167047', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166992', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -543,6 +543,7 @@ const liste = [
 		themen: ['natur', 'demokraten'],
 		stichwoerter: ['Spitze', 'Wir sind Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Zusammenhalt'],
 		qr: 'https://d-wie-demokratie.de/motive/49c/',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123399',
 		gestalter: 'klaus-p-wolf',
 		foto: 'imageBROKER.com / Arnulf Hettrich',
 		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
@@ -577,12 +578,13 @@ const liste = [
 		// in Affinity Ring, Bogenschrift (bis 2026-12-15 „Kein Märchen“, seitdem „Rattenfänger“) und Adresse in Weiß. Gegenstück zu Motiv 45 (heute „Hänsel und Gretel“). Nur weiße Fassung,
 		// verlustfrei 16 MB (für Spreadshirt braucht es eine Kopie unter 10 MB).
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/rattenfaenger.af)
-		// Shop-Design 361123554 zeigt noch „Kein Märchen“: nicht verlinken, neues Design hochladen.
+		// Altes Shop-Design 361123554 („Kein Märchen“) am 2026-12-17 depubliziert; neues Design 361148873.
 		nr: 51,
 		name: 'Rattenfänger',
 		themen: ['klare-kante'],
 		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/51/',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148873',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
@@ -645,6 +647,7 @@ const liste = [
 	},
 	{
 		nr: 54,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166989',
 		name: 'All we need is Love',
 		themen: ['klassiker'],
 		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
