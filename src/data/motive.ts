@@ -397,7 +397,7 @@ const liste = [
 		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
 		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Spürst DU was?“, „DU“ in Rot, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166944', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
