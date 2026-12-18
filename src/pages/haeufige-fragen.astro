@@ -83,11 +83,90 @@ const kategorien = [
 				<a class="knopf-schwarz" href={shopStart} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="frage">Zum Shop</a>
 			</p>
 		</details>
+		{/* seit 2026-12-18 zusammengefasst aus „Was ist d-wie-demokratie.de?“ (#warum) und „Wer steckt hinter d-wie-demokratie.de?“ (#wer);
+		    #wer und #lebenslauf sind Sprungmarken darin, öffnen die Frage und den Lebenslauf */}
 		<details data-kategorie="allgemein" id="warum" open>
-			<summary><h2>Was ist d-wie-demokratie.de?</h2></summary>
+			<summary><h2>Was ist d-wie-demokratie.de und wer steckt dahinter?</h2></summary>
 
-		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen. Ich beabsichtige, regelmäßig neue Motive online zu stellen.
+		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen.
 		</p>
+
+		<p id="wer">
+			Hinter d-wie-demokratie.de stehe ich,
+			<span class="nobr"><button type="button" class="name" aria-expanded="false" aria-controls="lebenslauf" hidden>Klaus P. Wolf</button><span class="name-text">Klaus P. Wolf</span>.</span>
+			Ich habe diese Initiative im Oktober 2026 gestartet, weil ich mir so macht- und hilflos vorkam gegen den
+			Rechtsrutsch. Ich verspüre ein starkes inneres Bedürfnis, etwas für den Erhalt unserer wunderbaren Demokratie,
+			der ich so viel zu verdanken habe, zu tun.
+		</p>
+
+		<!-- Lebenslauf mit Porträt: ohne JavaScript offen, sonst eingeklappt bis zum Klick auf den Namen -->
+		<div class="lebenslauf" id="lebenslauf">
+			<div class="lebenslauf-innen">
+				<div class="lebenslauf-karte">
+				<Image
+					src={portrait}
+					alt="Porträtfoto von Klaus P. Wolf"
+					class="portrait"
+				/>
+
+				<p>
+					Klaus P. Wolf wurde 1958 in München geboren und studierte dort Jura. Nach kurzer Zeit als Anwalt
+					widmete er sich ganz der Fotografie. Als Tier-, Natur- und Reisefotografen bereisen
+					seine Frau und er seitdem die Welt. 2003 gründete er die Bildagentur <a href="https://www.imagebroker.com" target="_blank" rel="noopener">imageBROKER.com</a>, die mittlerweile sein Sohn leitet. Momentan schreibt er auf <a href="https://5-finger.com" target="_blank" rel="noopener">5-finger.com</a> an seinem ersten Buch.
+				Er hat einiges von der Welt gesehen und lebt sehr gerne in unserem wunderbaren Land. Er ist in keiner politischen Partei.</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- steht direkt hinter dem Abschnitt und läuft sofort, damit der Lebenslauf nicht kurz aufblitzt -->
+		<script is:inline>
+			(() => {
+				const knopf = document.querySelector('.name');
+				const bereich = document.getElementById('lebenslauf');
+				const innen = bereich.firstElementChild;
+
+				knopf.hidden = false;
+				document.querySelector('.name-text').remove();
+				bereich.classList.add('zu');
+				// „until-found“: die Suche im Browser (Strg+F) klappt den Abschnitt bei einem Treffer auf
+				innen.setAttribute('hidden', 'until-found');
+
+				function oeffnen() {
+					knopf.setAttribute('aria-expanded', 'true');
+					innen.hidden = false;
+					bereich.offsetHeight; // erst einblenden, dann aufschieben, sonst springt es ohne Animation auf
+					bereich.classList.remove('zu');
+				}
+
+				function schliessen() {
+					knopf.setAttribute('aria-expanded', 'false');
+					bereich.classList.add('zu');
+					setTimeout(() => {
+						if (bereich.classList.contains('zu')) innen.setAttribute('hidden', 'until-found');
+					}, 300); // Dauer der Animation
+				}
+
+				knopf.addEventListener('click', () => {
+					if (knopf.getAttribute('aria-expanded') === 'true') {
+						schliessen();
+					} else {
+						oeffnen();
+						// nur das Aufklappen zählen, nicht das Zuklappen
+						window.umami?.track('lebenslauf-aufklappen');
+					}
+				});
+
+				innen.addEventListener('beforematch', oeffnen);
+
+				// …/haeufige-fragen/#wer und #lebenslauf öffnen den Lebenslauf gleich mit
+				function perAdresse() {
+					if (['#wer', '#lebenslauf'].includes(location.hash) &&knopf.getAttribute('aria-expanded') !== 'true') oeffnen();
+				}
+				addEventListener('hashchange', perAdresse);
+				addEventListener('pageshow', perAdresse);
+				perAdresse();
+			})();
+		</script>
 		</details>
 
 		<details data-kategorie="allgemein" id="farben">
@@ -209,91 +288,6 @@ const kategorien = [
 				und <a href="/download/d-wie-demokratie-buttons-38mm.pdf" data-umami-event="download-pdf" data-umami-event-motiv="buttons-38mm">Buttons 38 mm</a> (20 pro Seite).
 				Druck sie in Originalgröße (100 %), schneide an der grauen Linie aus und mach erst einen Probebutton.
 			</p>
-		</details>
-
-		<details data-kategorie="allgemein" id="seit-wann">
-			<summary><h2>Seit wann gibt es d-wie-demokratie.de?</h2></summary>
-
-		<p>
-			Seit Oktober 2026. Die Initiative steckt also noch
-			 in den Kinderschuhen. Hilf mit, dass sie laufen lernt!
-		</p>
-		</details>
-
-		<details data-kategorie="allgemein" id="wer">
-			<summary><h2>Wer steckt hinter d-wie-demokratie.de?</h2></summary>
-
-		<p>
-			d-wie-demokratie.de ist eine Initiative von
-			<span class="nobr"><button type="button" class="name" aria-expanded="false" aria-controls="lebenslauf" hidden>Klaus P. Wolf</button><span class="name-text">Klaus P. Wolf</span>.</span>
-		</p>
-
-		<!-- Lebenslauf mit Porträt: ohne JavaScript offen, sonst eingeklappt bis zum Klick auf den Namen -->
-		<div class="lebenslauf" id="lebenslauf">
-			<div class="lebenslauf-innen">
-				<Image
-					src={portrait}
-					alt="Porträtfoto von Klaus P. Wolf"
-					class="portrait"
-				/>
-
-				<p>
-					Klaus P. Wolf wurde 1958 in München geboren und studierte dort Jura. Nach kurzer Zeit als Anwalt
-					widmete er sich ganz der Fotografie. Als Tier-, Natur- und Reisefotografen bereisen
-					seine Frau und er seitdem die Welt. 2003 gründete er die Bildagentur <a href="https://www.imagebroker.com" target="_blank" rel="noopener">imageBROKER.com</a>, die mittlerweile sein Sohn leitet. Momentan schreibt er auf <a href="https://5-finger.com" target="_blank" rel="noopener">5-finger.com</a> an seinem ersten Buch.
-				Er hat einiges von der Welt gesehen und lebt sehr gerne in unserem wunderbaren Land. Er ist in keiner politischen Partei.</p>
-			</div>
-		</div>
-
-		<!-- steht direkt hinter dem Abschnitt und läuft sofort, damit der Lebenslauf nicht kurz aufblitzt -->
-		<script is:inline>
-			(() => {
-				const knopf = document.querySelector('.name');
-				const bereich = document.getElementById('lebenslauf');
-				const innen = bereich.firstElementChild;
-
-				knopf.hidden = false;
-				document.querySelector('.name-text').remove();
-				bereich.classList.add('zu');
-				// „until-found“: die Suche im Browser (Strg+F) klappt den Abschnitt bei einem Treffer auf
-				innen.setAttribute('hidden', 'until-found');
-
-				function oeffnen() {
-					knopf.setAttribute('aria-expanded', 'true');
-					innen.hidden = false;
-					bereich.offsetHeight; // erst einblenden, dann aufschieben, sonst springt es ohne Animation auf
-					bereich.classList.remove('zu');
-				}
-
-				function schliessen() {
-					knopf.setAttribute('aria-expanded', 'false');
-					bereich.classList.add('zu');
-					setTimeout(() => {
-						if (bereich.classList.contains('zu')) innen.setAttribute('hidden', 'until-found');
-					}, 300); // Dauer der Animation
-				}
-
-				knopf.addEventListener('click', () => {
-					if (knopf.getAttribute('aria-expanded') === 'true') {
-						schliessen();
-					} else {
-						oeffnen();
-						// nur das Aufklappen zählen, nicht das Zuklappen
-						window.umami?.track('lebenslauf-aufklappen');
-					}
-				});
-
-				innen.addEventListener('beforematch', oeffnen);
-
-				// …/haeufige-fragen/#wer und #lebenslauf öffnen den Lebenslauf gleich mit
-				function perAdresse() {
-					if (['#wer', '#lebenslauf'].includes(location.hash) &&knopf.getAttribute('aria-expanded') !== 'true') oeffnen();
-				}
-				addEventListener('hashchange', perAdresse);
-				addEventListener('pageshow', perAdresse);
-				perAdresse();
-			})();
-		</script>
 		</details>
 
 		{/* seit 2026-12-18 statt „Hat d-wie-demokratie.de ein kommerzielles Ziel?“ (Anker vorher #kommerziell) */}
@@ -489,6 +483,23 @@ const kategorien = [
 	/* der Abstand zum Satz darüber kommt schon von dessen Absatz */
 	.lebenslauf-innen p:first-of-type {
 		margin-top: 0;
+	}
+
+	/* aufgeklappter Lebenslauf (seit 2026-12-18): als weiße Karte mit goldenem Strich links, etwas kleiner und grauer,
+	   damit er sich vom Text der Antwort abhebt; display: flow-root hält das umflossene Porträt in der Karte */
+	.lebenslauf-karte {
+		display: flow-root;
+		margin-bottom: 1em;
+		padding: 1em 1.1em;
+		background: #fff;
+		border-left: 4px solid var(--gold);
+		border-radius: 0 6px 6px 0;
+		font-size: 0.93em;
+		color: #444;
+	}
+
+	.lebenslauf-karte p {
+		margin-bottom: 0;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
