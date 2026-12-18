@@ -47,6 +47,12 @@ const kategorien = [
 			<p>
 				Wir schenken dir Aufkleber mit unseren Motiven, in der Anzahl, die du brauchst. Das gilt für dich allein genauso wie für deinen Verein, deine Schule, deine Initiative oder deine Firma.
 			</p>
+			{/* seit 2026-12-18: aus organisatorischen Gründen nur noch Sets, keine einzelnen Motive; Sets in src/data/motive.ts */}
+			<p>
+				Aus organisatorischen Gründen verschicken wir die Aufkleber nur noch als Sets, nicht mehr einzelne Motive.
+				Es gibt zwei Sets mit je 12 Motiven: <a href="/motive/?thema=set-1">Set&nbsp;1</a> und <a href="/motive/?thema=set-2">Set&nbsp;2</a>.
+				Schreib, von welchem Set du wie viele möchtest und an welche Adresse wir sie schicken sollen.
+			</p>
 			<p>
 				Du kannst die Aufkleber an Familie und Freunde weitergeben, bei Demos, Infoständen und Festen verteilen, in euren Räumen auslegen oder eurer Zeitschrift beilegen. Abdrucken darfst du die Motive natürlich sowieso.
 				Schreib einfach an <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">info@d-wie-demokratie.de</a>
@@ -80,7 +86,7 @@ const kategorien = [
 		<details data-kategorie="allgemein" id="warum" open>
 			<summary><h2>Was ist d-wie-demokratie.de?</h2></summary>
 
-		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen. Wir beabsichtigen, regelmäßig neue Motive mit unseren Nationalfarben online zu stellen und in den sozialen Medien vorzustellen.
+		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen. Ich beabsichtige, regelmäßig neue Motive online zu stellen.
 		</p>
 		</details>
 
@@ -160,45 +166,6 @@ const kategorien = [
 			<p>
 				Lachen ist gesund. Und wenn die drei kleinen Entchen Menschen zum Schmunzeln bringen und sie dieses positive
 				Gefühl mit unserer Demokratie verbinden – umso besser!
-			</p>
-		</details>
-
-		<details data-kategorie="motive" id="beisteuern">
-			<summary><h2>Kann ich selbst Motive beisteuern?</h2></summary>
-			<p>
-				<strong>Ja!</strong> Wir wünschen uns viele Motive von kleinen und großen Künstlern. Gemalt,
-				gezeichnet, fotografiert oder am Computer entworfen, alles ist erlaubt.
-			</p>
-			<p>
-				Es muss nicht perfekt sein. Eine gute Idee oder eine Skizze genügt für den Anfang. Gemeinsam machen wir daraus
-				ein Motiv, das sich gut drucken lässt.
-			</p>
-			<p>
-				Wichtig ist nur: Dein Motiv passt zu unseren
-				<button type="button" class="aufklappen" aria-expanded="false" aria-controls="werte-ziele" hidden>Werten und Zielen</button><span class="aufklappen-text">Werten und Zielen</span>
-				und stammt von dir.
-			</p>
-			<!-- wie auf /verbuendete/: ohne JavaScript gleich offen -->
-			<div class="werte-ziele" id="werte-ziele">
-				<div class="werte-ziele-innen">
-					<p><strong>Unsere Werte</strong> sind die zentralen Werte unseres Grundgesetzes:</p>
-					<Werte />
-					<p><strong>Unsere Ziele:</strong></p>
-					<Ziele />
-				</div>
-			</div>
-			<p>
-				Wenn wir dein Motiv aufnehmen, erscheint daneben ein kleines <span class="info-zeichen" aria-hidden="true">i</span>.
-				Ein Klick darauf zeigt Infos zu dir und deinem Motiv.
-			</p>
-			<p>
-				Wie alle unsere Motive darf es dann jeder kostenlos drucken und teilen. Die Einzelheiten besprechen wir gemeinsam
-				mit dir.
-			</p>
-			<p>
-				Nimm einfach Kontakt auf: Schreib uns an
-				<a href="mailto:info@d-wie-demokratie.de?subject=Mein%20Motiv%20f%C3%BCr%20D%20wie%20Demokratie" data-umami-event="email-design" data-umami-event-seite="fragen">info@d-wie-demokratie.de</a>
-				und erzähl uns von deiner Idee, gern mit einem Foto oder einer Skizze.
 			</p>
 		</details>
 
@@ -329,17 +296,23 @@ const kategorien = [
 		</script>
 		</details>
 
-		<details data-kategorie="allgemein" id="kommerziell">
-			<summary><h2>Hat d-wie-demokratie.de ein kommerzielles Ziel?</h2></summary>
-
+		{/* seit 2026-12-18 statt „Hat d-wie-demokratie.de ein kommerzielles Ziel?“ (Anker vorher #kommerziell) */}
+		<details data-kategorie="allgemein" id="spenden">
+			<summary><h2>Nimmt d-wie-demokratie.de Spenden entgegen?</h2></summary>
 		<p>
-			Nein. d-wie-demokratie.de verfolgt ausschließlich ideelle Ziele. Es besteht keine
-			finanzielle Gewinnerzielungsabsicht. 
+			<strong>Bald ja.</strong> Weil ich bisher keine Spenden annehme, wurde ich mehrfach gefragt, ob ich denn zu den
+			„Millionären gegen Rechts“ gehöre. Das würde mich sehr freuen, und ich musste sehr darüber lachen.
 		</p>
-
 		<p>
-			Wir nehmen keine Spenden an, und auch am <a href="#shop">Shop</a> verdienen wir nichts: Er ist als Non-Profit-Shop
-			eingerichtet, du zahlst nur den Preis von Spreadshirt, ohne Aufschlag für uns.
+			Tatsächlich wollte ich keine Einnahmen, damit ich auf keinen Fall Steuererklärungen dafür abgeben muss. So gern
+			ich Aufkleber gestalte, so ungern beschäftige ich mich mit Steuerkram. Inzwischen habe ich mit meinem
+			Steuerberater gesprochen, und er hat grünes Licht gegeben. Deshalb nehme ich demnächst auch Spenden an. Sie
+			fließen zu 100 % in den Druck und den Versand der Aufkleber.
+		</p>
+		<p>
+			Gewinn will ich damit nicht machen: d-wie-demokratie.de verfolgt ausschließlich ideelle Ziele. Auch am
+			<a href="#shop">Shop</a> verdiene ich nichts. Er ist als Non-Profit-Shop eingerichtet, du zahlst nur den Preis
+			von Spreadshirt, ohne Aufschlag für mich.
 		</p>
 		</details>
 
@@ -409,7 +382,7 @@ const kategorien = [
 		if (start && !location.hash && knoepfe.some((k) => k.dataset.kategorie === start)) zeigeKategorie(start);
 		aufklappen();
 
-		// „Werte und Ziele“ in den Fragen #aufkleber und #beisteuern: klappt auf wie auf /verbuendete/
+		// „Werte und Ziele“ in der Frage #aufkleber: klappt auf wie auf /verbuendete/ (#beisteuern seit 2026-12-18 entfernt: keine fremden Motive mehr)
 		document.querySelectorAll<HTMLButtonElement>('.aufklappen').forEach((knopf) => {
 			const bereich = document.getElementById(knopf.getAttribute('aria-controls') ?? '');
 			const innen = bereich?.firstElementChild as HTMLElement | null;

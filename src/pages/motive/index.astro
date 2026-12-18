@@ -3,7 +3,7 @@
 // src/pages/_motive-alt.astro beiseite liegt): alle Motive als dichtes Raster mit Suche, Sortierung und Themen-Knöpfen;
 // ein Klick führt zur eigenen Seite des Motivs (/motive/<nr>/). Die Motive stehen in src/data/motive.ts.
 // Alte Links /motive/#motiv-<nr> (auch …-kommentar-<n>) leitet das Skript unten auf /motive/<nr>/ weiter,
-// #beisteuern, #herunterladen und #shop auf /haeufige-fragen/.
+// #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { motive, ohneSchatten, themen, themenVon, hitparade, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
@@ -56,7 +56,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			const h = location.hash;
 			const m = h.match(/^#motiv-(\d+)(?:-kommentar-(\d+)|-(kommentare))?$/);
 			if (m) location.replace(`/motive/${m[1]}/` + (m[2] ? `#kommentar-${m[2]}` : m[3] ? '#kommentare' : ''));
-			else if (['#beisteuern', '#herunterladen', '#shop', '#buttons'].includes(h)) location.replace('/haeufige-fragen/' + h);
+			else if (['#herunterladen', '#shop', '#buttons'].includes(h)) location.replace('/haeufige-fragen/' + h);
 		})();
 	</script>
 	<h1>Unsere Motive</h1>
@@ -64,8 +64,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
 		<a class="lang" href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
 		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
-		<a href="/haeufige-fragen/#buttons">Buttons selbst machen</a><span aria-hidden="true"> | </span>
-		<a href="/haeufige-fragen/#beisteuern">Selbst Motive liefern</a>
+		<a href="/haeufige-fragen/#buttons">Buttons selbst machen</a>
 	</p>
 
 	<label class="suche">
