@@ -439,6 +439,13 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 
 		nav {
 			gap: 0.45em;
+			/* seit 2026-12-19: freien Platz gleichmäßig zwischen die Reiter verteilen (gap bleibt der Mindestabstand);
+			   das leere ::after ist das letzte Element, so bleibt hinter dem letzten Reiter derselbe Abstand zum ☰ */
+			justify-content: space-between;
+		}
+
+		nav::after {
+			content: '';
 		}
 	}
 
