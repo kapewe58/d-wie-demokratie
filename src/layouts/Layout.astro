@@ -24,6 +24,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(vorschau?.src ?? '/aufkleber-d-wie-demokratie.png', Astro.site);
 // Zahlen vor „Antworten“ und „Motive“ in der Leiste (fertige Motive ohne Entwürfe, wie auf /motive/)
 const anzahlMotive = motive.filter((m) => !m.bald).length;
+// Reiter „211 Jahre“ (seit 2026-12-19): Jahre seit 1815 (Urburschenschaft), wie „vor … Jahren“ im Artikel;
+// beim Bauen berechnet, im Browser per Skript unter der Leiste aufs aktuelle Jahr nachgeführt
+const flaggeJahre = new Date().getFullYear() - 1815;
 // Reihenfolge der Reiter, für das Wischen auf dem Handy und die Richtung der Animation
 // Seit 2026-12-19 ist „Geschichte“ ein fester Reiter statt „Verbündete“ (Verbündete nur noch im Menü ☰)
 const reiter = ['/', '/haeufige-fragen/', '/motive/', '/geschichte-unserer-flagge/'];
@@ -165,7 +168,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; Zahlen vor „Antworten“, „Verbündete“ und „Motive“; Platz dafür schafft das schmale Logo (nur „D“) */}
 						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
-					<a href="/geschichte-unserer-flagge/" aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}>Geschichte</a>
+					<a href="/geschichte-unserer-flagge/" class="flagge-jahre" title={`${flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`} aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}><span aria-hidden="true"><span class="flagge-zahl">{flaggeJahre}</span> Jahre</span><span class="sr-only">{flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -173,6 +176,17 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						</a>
 					)}
 				</nav>
+				<script is:inline>
+					// „211 Jahre“ aufs aktuelle Jahr nachführen, falls die Seite in einem früheren Jahr gebaut wurde
+					(function () {
+						var a = document.querySelector('.flagge-jahre');
+						if (!a) return;
+						var n = new Date().getFullYear() - 1815;
+						a.querySelector('.flagge-zahl').textContent = n;
+						a.querySelector('.sr-only').textContent = n + ' Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge';
+						a.title = a.querySelector('.sr-only').textContent;
+					})();
+				</script>
 
 				<!-- Menü mit allen Seiten; <details> klappt auch ohne JavaScript auf -->
 				<details class:list={['menue', { hier: ohneReiter && !aktuell }]}>
