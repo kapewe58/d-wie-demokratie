@@ -77,7 +77,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<div class="leiste">
 		<nav class="themen" aria-label="Themen">
 			<a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>
-			{sets.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
+			{sets.filter((t) => t.nrn.length).map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
 			{themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
 			))}

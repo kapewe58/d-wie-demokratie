@@ -53,24 +53,6 @@ const liste = [
 		],
 	},
 	{
-		nr: 6,
-		name: 'Demokratie braucht Schärfe',
-		themen: ['natur', 'klassiker'],
-		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Demokratie ist kein lauwarmer Eintopf. Sie lebt vom Streit um die beste Lösung, mit Respekt, aber gern mit Würze.',
-				seit: '2026-11-26',
-			},
-		],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090683',
-		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-14 neu aus Affinity mit QR-Code zur Motivseite, weiß und transparent; Shop-Designs mit QR-Code seit
 		// 2026-12-14: 361135349 (weiß), 361135369 (hell); altes 361090632 depubliziert. (Arbeitsdatei: Motiv 7 – Dackel lieben Demokratie/7-dackel-lieben-demokratie.af)
 		nr: 7,
@@ -592,10 +574,11 @@ export const themen = [
 // Set 1 = 12 Motive ab Motiv 3 (seit dem Offline-Nehmen von 52 und 3 ab Motiv 4), Set 2 = die nächsten 12, Set 3 = die übrigen (noch weniger als 12); ohne Motiv 1. Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 // Der Filter „Hitparade“ wurde am 2026-12-19 entfernt (alte Links ?thema=hitparade zeigen einfach alle Motive).
 export const sets = [
-	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '6', '7', '10', '12', '13', '16', '17', '19', '23', '25'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['27', '29', '45', '46', '48', '50', '51', '53', '54', '55', '57', '58'] },
+	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '7', '10', '12', '13', '16', '17', '19', '23', '25', '27'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['29', '45', '46', '48', '50', '51', '53', '54', '55', '57', '58', '59'] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
-	{ id: 'set-3', name: 'Set 3', nrn: ['59'] },
+	// Seit dem Offline-Nehmen von Motiv 6 (19.12.2026) leer: Chip ausgeblendet, FAQ nennt zwei Sets; beim nächsten neuen Motiv wieder füllen und FAQ anpassen.
+	{ id: 'set-3', name: 'Set 3', nrn: [] as string[] },
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
