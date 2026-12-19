@@ -18,7 +18,7 @@ const liste = [
 		// Schwarz-Rot-Gold und neuer Schrift (4-motiv.af); weiß und transparent. Alter Shop-Link 360885974 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 4,
 		name: 'Demokratie braucht Schutz',
-		themen: ['tiere', 'klassiker'],
+		themen: ['tiere'],
 		stichwoerter: ['Schildkröte', 'Schutz', 'wehrhafte Demokratie', 'Tiere', 'Natur', 'Kupferstich', 'Vintage', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/4/',
 		gestalter: 'klaus-p-wolf',
@@ -33,7 +33,7 @@ const liste = [
 		// 2026-12-06 neu aufgebaut: Igel freigestellt (5-nur-igel.png), in Affinity mit Ring Schwarz-Rot-Gold und neuer Schrift (5-Motiv.af); alter Shop-Link 360885979 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 5,
 		name: 'Demokratie braucht Stacheln',
-		themen: ['tiere', 'klassiker'],
+		themen: ['tiere'],
 		stichwoerter: ['Igel', 'Stacheln', 'wehrhafte Demokratie', 'Tiere', 'Natur', 'Kupferstich', 'Vintage', 'niedlich', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/5/',
 		gestalter: 'klaus-p-wolf',
@@ -303,7 +303,7 @@ const liste = [
 		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 46 – Ich wehe für Demokratie/46-flagge-weht.af)
 		nr: 46,
 		name: 'Ich wehe für Demokratie',
-		themen: ['klassiker', 'klare-kante'],
+		themen: ['klare-kante'],
 		stichwoerter: ['Flagge', 'Fahne', 'Schwarz-Rot-Gold', 'Flagge zeigen', 'wehen', 'Wortspiel', 'Haltung', 'Stickerei', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/46b/',
 		gestalter: 'klaus-p-wolf',
@@ -338,7 +338,7 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
 		nr: 50,
 		name: 'Oberstes Gesetz ist das Allgemeinwohl',
-		themen: ['klassiker'],
+		themen: [],
 		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text', 'QR-Code'],
 		qr: 'https://d-wie-demokratie.de/motive/50/',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148882',
@@ -383,7 +383,7 @@ const liste = [
 		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
 		nr: 53,
 		name: 'Unser Grundgesetz: Art. 1 bis 5 hören',
-		themen: ['klassiker'],
+		themen: [],
 		qr: 'https://d-wie-demokratie.de/motive/53/',
 		stichwoerter: ['Grundgesetz', 'GG', 'Artikel 1 bis 5', 'Grundrechte', 'Menschenwürde', 'hören', 'vorgelesen', 'Hörbuch', 'Audio', 'Schriftzug', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
@@ -406,7 +406,7 @@ const liste = [
 		nr: 54,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166989',
 		name: 'All we need is Love',
-		themen: ['klassiker'],
+		themen: [],
 		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
@@ -429,7 +429,7 @@ const liste = [
 	{
 		nr: 57,
 		name: 'Gute Karten',
-		themen: ['klassiker'],
+		themen: [],
 		qr: 'https://d-wie-demokratie.de/motive/57/',
 		stichwoerter: ['Gute Karten', 'Karten', 'Spielkarten', 'Europa', 'EU', 'Europäische Union', 'Sterne', 'Deutschland', 'Schwarz-Rot-Gold', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
@@ -445,7 +445,7 @@ const liste = [
 		// seit 18:15 Fassung v2 (58-fahne-v2.af): gelbe Scheibe #FFCE00, „ZURÜCKHOLEN“ schwarz, Ring Schwarz und Rot doppelt so breit; nur eine Fassung. QR-Code zum Klopp-Video (YouTube _jfi8T6pU0I ab 17:32, wie Startseite und FAQ #farben).
 		nr: 58,
 		name: 'Die Fahne zurückholen',
-		themen: ['klassiker'],
+		themen: [],
 		qr: 'https://www.youtube.com/watch?v=_jfi8T6pU0I&t=1052s',
 		stichwoerter: ['Fahne', 'Flagge', 'Zurückholen', 'Jürgen Klopp', 'Klopp', 'Bundestrainer', 'Fußball', 'Nationalmannschaft', 'Schwarz-Rot-Gold', 'Video', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
@@ -567,7 +567,7 @@ export const themen = [
 	{ id: 'wer-ist-demokrat', name: 'Demokraten' },
 	{ id: 'fragen', name: 'Fragen' },
 	{ id: 'klare-kante', name: 'Klare Kante' },
-	{ id: 'klassiker', name: 'Klassiker' },
+	// „Klassiker“ am 2026-12-19 auf Klaus' Wunsch entfernt (Filterknopf und Thema); 50, 53, 54, 57, 58 haben seitdem kein Thema.
 ] as const;
 // Filterknöpfe „Set 1“ und „Set 2“ direkt hinter „Alle Motive“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets,
 // je 12 Motive, durchgezählt nach Nummer. Seit 2026-12-19 (nach dem Offline-Nehmen von 18, 42, 43, 44, 49, 56) auf Klaus' Wunsch:
