@@ -14,86 +14,6 @@ import type { ImageMetadata } from 'astro';
 
 const liste = [
 	{
-		nr: 1,
-		name: 'D wie Demokratie',
-		themen: ['klassiker'],
-		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto'],
-		// 2026-12-08 ersetzt durch v2 (nur D im Oval + Adresse, ohne QR-Code; 145 × 95 mm wie der Flyeralarm-Aufkleber).
-		// Die alten Fassungen sind ausgeblendet; vorher: qr 'https://d-wie-demokratie.de', Stichwort 'QR-Code',
-		// shop 360830677 (alte Fassung) und 360830721 (-dunkel). Shop-Designs v2 seit 2026-12-08: 361061817 (weiß), 361061858 (hell); die alten sind depubliziert.
-		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
-		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Ich habe das Motiv als Vektorgrafik in Affinity gezeichnet, damit es in jeder Größe gestochen scharf bleibt, vom kleinen Aufkleber bis zum Banner.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Ich bin mit dem D-Oval am VW-Käfer aufgewachsen. Für mich stand dieses D immer für Deutschland und Deutschland für Demokratie. Jetzt erlebe ich zum ersten Mal das Gefühl, dass meine geliebte Demokratie gefährdet ist – meine geliebte Demokratie, die mir so viel ermöglicht hat, und für die ich bisher nichts getan habe. Daher spüre ich das Bedürfnis, etwas zu tun, um zum Schutz unserer gefährdeten Demokratie beizutragen. Diese Initiative ist mein kleiner Beitrag dazu.',
-				seit: '2026-11-25',
-			},
-		],
-		alt: 'Ein großes D in Schwarz-Rot-Gold, darunter die Adresse D-wie-Demokratie.de, in einem schwarz umrandeten weißen Oval wie beim Länderkennzeichen am Auto.',
-		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-v2.png / .pdf
-		varianten: [
-			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
-			{ endung: '-v2', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061817', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
-			{ endung: '-v2-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061858', text: 'Motiv mit transparentem Hintergrund.' },
-			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
-			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
-			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
-			{ endung: '-farbig', name: 'Für mittlere Produkte', versteckt: true, text: 'Rand und Schrift weiß, QR-Code auf weißem Feld. Für farbige Textilien wie Blau, Grün oder Grau.' },
-			{ endung: '-dunkel', name: 'Für dunkle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund. Rand und Schrift weiß, QR-Code auf weißem Feld und ein feiner weißer Rand um das D.' },
-		],
-	},
-	{
-		nr: 2,
-		name: 'Drei Entchen für die Demokratie',
-		themen: ['tiere', 'kinder'],
-		stichwoerter: ['Entchen', 'Enten', 'Badeenten', 'Tiere', 'Humor', 'lustig'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Umriss der Entchen habe ich nach meinen Vorgaben mit KI (ChatGPT) entwerfen lassen und das Motiv dann als Vektorgrafik in Affinity ausgearbeitet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Wer Loriots „Herren im Bad“ kennt, weiß, wie wichtig Entchen sind.',
-				seit: '2026-11-25',
-			},
-		],
-		alt: 'Drei Badeenten nebeneinander, gezeichnet in Schwarz, Rot und Gold, darunter die Adresse d-wie-demokratie.de.',
-		// eine Fassung erscheint erst, wenn ihr PNG da ist (die schwarze folgt noch)
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360826940',
-		varianten: [
-			{ endung: '', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift und Augen schwarz.' },
-			{ endung: '-farbig', name: 'Für mittlere Produkte', versteckt: true, text: 'Schrift und Augen weiß. Für farbige Textilien wie Blau, Grün oder Grau.' },
-			{
-				endung: '-dunkel',
-				name: 'Für dunkle Produkte',
-				shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360830490',
-				text: 'Motiv mit transparentem Hintergrund. Schrift und Augen weiß und ein feiner weißer Rand um die schwarze Ente.',
-			},
-		],
-	},
-	{
-		nr: 3,
-		name: 'Gesunde Vielfalt',
-		themen: ['natur'],
-		stichwoerter: ['Früchte', 'Obst', 'Erdbeeren', 'Aprikosen', 'Johannisbeeren', 'Vielfalt'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090681',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Schwarze Johannisbeeren, rote Erdbeeren, goldene Aprikosen: Das sieht nach Obst aus dem deutschen Garten aus. Doch zwei der drei Früchte sind eingewandert.\n\nDie Aprikose stammt aus Zentralasien und China und kam über Armenien und die Römer zu uns. Ihr botanischer Name Prunus armeniaca bedeutet „armenische Pflaume“. Die Gartenerdbeere entstand im 18. Jahrhundert in Frankreich, als sich in den Gärten eine Erdbeere aus Chile mit einer aus Nordamerika kreuzte. Nur die Schwarze Johannisbeere ist bei uns heimisch.\n\nWas wir heute für typisch deutsch halten, ist oft durch Austausch entstanden. Gesunde Vielfalt eben.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Schwarze Johannisbeeren, rote Erdbeeren mit Blüte und goldgelbe Aprikosen mit Blättern, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Gesunde Vielfalt“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-06 neu aufgebaut: Schildkröte in Photoshop freigestellt (4-nur-schildkroete.png), in Affinity mit Ring
 		// Schwarz-Rot-Gold und neuer Schrift (4-motiv.af); weiß und transparent. Alter Shop-Link 360885974 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 4,
@@ -173,16 +93,6 @@ const liste = [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135349', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135369', text: 'Motiv mit transparentem Hintergrund.' },
 		],
-	},
-	{
-		nr: 8,
-		name: 'Farbe bekennen!',
-		themen: ['tiere', 'humor'],
-		stichwoerter: ['Dackel', 'Hund', 'Teckel', 'Farbeimer', 'Farbe bekennen', 'Hundeliebhaber', 'Tiere', 'lustig', 'Comic'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090682',
-		alt: 'Ein fröhlicher Dackel hat drei Farbeimer umgeworfen und sich selbst in Schwarz, Rot und Gold angemalt, um ihn herum laufen schwarze, rote und gelbe Farbpfützen aus. Oben im Bogen „Farbe bekennen!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 10,
@@ -487,30 +397,6 @@ const liste = [
 		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Rattenfänger“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
-		// 2026-12-13; Website-PNG = Export d-wie-demokratie-motiv-52-qr.png (QR-Code zu /motive/52/); Fassung ohne QR liegt im Ordner.
-		// Foto eines Obstkuchens (Erdbeeren, Pfirsich, Heidelbeeren = Rot, Gold, Schwarz) von Claudia, in Photoshop freigestellt,
-		// in Affinity Ring und Bogenschrift. Nur weiße Fassung, 11 MB (für Spreadshirt Kopie unter 10 MB).
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 52 – Kuchen/)
-		nr: 52,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123563',
-		name: 'Demokratie ist gemeinsam Kuchen essen',
-		themen: ['natur', 'humor'],
-		qr: 'https://d-wie-demokratie.de/motive/52/',
-		stichwoerter: ['Kuchen', 'Obstkuchen', 'Kuchen essen', 'Gemeinsam', 'Gemeinschaft', 'Erdbeeren', 'Heidelbeeren', 'Pfirsich', 'Backen', 'Genuss', 'Foto', 'QR-Code'],
-		gestalter: 'klaus-p-wolf',
-		foto: 'Claudia',
-		entstehung: 'Das Foto stammt von Claudia. Ring und Schrift habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Danke Claudia für das Foto. Ich hoffe, wir bekommen noch das Rezept.',
-				seit: '2026-12-13',
-			},
-		],
-		alt: 'Foto: Ein runder Obstkuchen von oben, belegt mit Erdbeerstücken, Pfirsichwürfeln und Heidelbeeren in Rot, Gold und Schwarz. Rundherum im Bogen „Demokratie ist gemeinsam Kuchen essen“, unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-14; reines Textmotiv aus Affinity (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 53 – GG vorgelesen/53-gg-vorgelesen.af),
 		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
 		nr: 53,
@@ -703,13 +589,13 @@ export const themen = [
 ] as const;
 // Filterknöpfe „Set 1“ und „Set 2“ direkt hinter „Alle Motive“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets,
 // je 12 Motive, durchgezählt nach Nummer. Seit 2026-12-19 (nach dem Offline-Nehmen von 18, 42, 43, 44, 49, 56) auf Klaus' Wunsch:
-// Set 1 = 12 Motive ab Motiv 3, Set 2 = die nächsten 12, Set 3 = die übrigen (noch weniger als 12); ohne Motiv 1. Keine normalen Themen, erscheinen nicht auf den Motivseiten.
+// Set 1 = 12 Motive ab Motiv 3 (seit dem Offline-Nehmen von 52 und 3 ab Motiv 4), Set 2 = die nächsten 12, Set 3 = die übrigen (noch weniger als 12); ohne Motiv 1. Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 // Der Filter „Hitparade“ wurde am 2026-12-19 entfernt (alte Links ?thema=hitparade zeigen einfach alle Motive).
 export const sets = [
-	{ id: 'set-1', name: 'Set 1', nrn: ['3', '4', '5', '6', '7', '8', '10', '12', '13', '16', '17', '19'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['23', '25', '27', '29', '45', '46', '48', '50', '51', '52', '53', '54'] },
+	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '6', '7', '10', '12', '13', '16', '17', '19', '23', '25'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['27', '29', '45', '46', '48', '50', '51', '53', '54', '55', '57', '58'] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
-	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57', '58', '59'] },
+	{ id: 'set-3', name: 'Set 3', nrn: ['59'] },
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
