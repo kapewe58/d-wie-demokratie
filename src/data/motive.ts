@@ -497,32 +497,15 @@ const liste = [
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
+		// seit 2026-12-19 das einzige Motiv 49 (vorher 49c „Wir sind Spitze“; 49a „Ich bin Spitze“ und 49b „Du bist Spitze“ entfernt).
+		// Der QR-Code im Bild führt weiter zu /motive/49c/; 49a, 49b und 49c leiten zu /motive/49/ weiter. Kommentar von 49b übernommen.
+		// Foto: imageBROKER iblarh19521288, Fotograf Arnulf Hettrich; Rechte inkl. Personen laut Klaus geklärt.
 		nr: 49,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123443',
-		zusatz: 'a',
-		name: 'Ich bin Spitze',
+		name: 'Wir sind Spitze',
 		themen: ['natur', 'demokraten'],
-		stichwoerter: ['Spitze', 'Ich bin Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Selbstvertrauen'],
-		qr: 'https://d-wie-demokratie.de/motive/49a/',
-		gestalter: 'klaus-p-wolf',
-		foto: 'imageBROKER.com / Arnulf Hettrich',
-		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
-		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Ich“ in Schwarz, „bin“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		// 2026-12-12; echtes Foto (imageBROKER iblarh19521288, Fotograf Arnulf Hettrich; Rechte inkl. Personen laut Klaus geklärt)
-		// im runden Abzeichen, Schrift „Du bist Spitze“ in Schwarz, Rot und Gold, in Affinity gestaltet. Nur weiße Fassung.
-		// Feld foto = Bildnachweis, steht auf der Motivseite unter „Idee und Gestaltung“.
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 49 – Demokratie ist Spitze/)
-		nr: 49,
-		zusatz: 'b',
-		// 49a/49b/49c seit 2026-12-13 drei Motive aus demselben Foto; /motive/49/ leitet hierher weiter (src/pages/motive/49.astro)
-		name: 'Du bist Spitze',
-		// Shop-Design 361123447 mit QR-Code; altes 361111541 (ohne QR) depubliziert.
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123447',
-		themen: ['natur', 'demokraten'],
-		stichwoerter: ['Spitze', 'Du bist Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/49b/',
+		stichwoerter: ['Spitze', 'Wir sind Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Zusammenhalt'],
+		qr: 'https://d-wie-demokratie.de/motive/49c/',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123399',
 		gestalter: 'klaus-p-wolf',
 		foto: 'imageBROKER.com / Arnulf Hettrich',
 		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
@@ -534,19 +517,6 @@ const liste = [
 				seit: '2026-12-12',
 			},
 		],
-		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Du“ in Schwarz, „bist“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		nr: 49,
-		zusatz: 'c',
-		name: 'Wir sind Spitze',
-		themen: ['natur', 'demokraten'],
-		stichwoerter: ['Spitze', 'Wir sind Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Zusammenhalt'],
-		qr: 'https://d-wie-demokratie.de/motive/49c/',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123399',
-		gestalter: 'klaus-p-wolf',
-		foto: 'imageBROKER.com / Arnulf Hettrich',
-		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Wir“ in Schwarz, „sind“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
@@ -683,6 +653,20 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		nr: 57,
+		name: 'Gute Karten',
+		themen: ['klassiker'],
+		qr: 'https://d-wie-demokratie.de/motive/57/',
+		stichwoerter: ['Gute Karten', 'Karten', 'Spielkarten', 'Europa', 'EU', 'Europäische Union', 'Sterne', 'Deutschland', 'Schwarz-Rot-Gold', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die Idee hatte ich selbst, Motiv und Text habe ich in Affinity gestaltet.',
+		alt: 'Oben im Bogen „GUTE KARTEN“ in schwarzen Großbuchstaben, darunter zwei Spielkarten, leicht gefächert: links eine Karte in Schwarz, Rot und Gold, rechts davor eine blaue Karte mit dem Sternenkreis der Europaflagge. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
@@ -792,7 +776,7 @@ export const themen = [
 // beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (beide seit 2026-12-16 voll). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 export const sets = [
 	{ id: 'set-1', name: 'Set 1', nrn: ['1', '3', '4', '5', '7', '12', '13', '16', '17', '25', '27', '29'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49c', '50', '51', '53', '54', '55', '56'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49', '50', '51', '53', '54', '55', '56'] },
 ];
 // Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
 // (Flyeralarm-Auftrag vom 15.12.2026, je 1000), dazu seit 2026-12-15 automatisch alle Motive aus Set 1 und Set 2.
