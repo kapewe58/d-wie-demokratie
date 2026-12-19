@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, hitparade, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
@@ -55,11 +55,9 @@ const verwandte = erstesThema
 	? motive.filter((x) => !x.bald && x.kennung !== motiv.kennung && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.rang - x.rang).slice(0, 8)
 	: [];
 // Blättern im Thema (seit 2026-12-14): kommt man von /motive/?thema=<id> (Link /motive/<nr>/?thema=<id>), blättern ‹ ›, die
-// Pfeiltasten und die Leiste unten nur durch die Motive dieses Themens (auch „Hitparade“, „Set 1“, „Set 2“). Je Thema die Motive aufsteigend.
+// Pfeiltasten und die Leiste unten nur durch die Motive dieses Themens (auch „Set 1“, „Set 2“). Je Thema die Motive aufsteigend.
 const fertigeMotive = motive.filter((x) => !x.bald).sort((x, y) => x.rang - y.rang);
-const themenListen: Record<string, { name: string; nrn: string[] }> = {
-	hitparade: { name: 'Hitparade', nrn: fertigeMotive.filter((x) => hitparade.includes(x.kennung)).map((x) => x.kennung) },
-};
+const themenListen: Record<string, { name: string; nrn: string[] }> = {};
 for (const t of sets) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => t.nrn.includes(x.kennung)).map((x) => x.kennung) };
 for (const t of themen) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => themenVon(x).includes(t.id)).map((x) => x.kennung) };
 const ich = motiv.kennung;
@@ -279,7 +277,7 @@ const klein = (name?: string) =>
 
 <script is:inline define:vars={{ themenListen, ich }}>
 	// Blättern im Thema: mit ?thema=<id> führen ‹ ›, die Pfeiltasten und die Leiste unten nur durch dieses Thema (Reihenfolge
-	// wie auf /motive/, nach dem letzten wieder das erste); darunter „Hitparade · 5 von 15 · alle Motive“
+	// wie auf /motive/, nach dem letzten wieder das erste); darunter „Set 1 · 5 von 12 · alle Motive“
 	(() => {
 		const id = new URL(location.href).searchParams.get('thema');
 		const liste = id && themenListen[id];
@@ -909,7 +907,7 @@ const klein = (name?: string) =>
 		background: var(--rot);
 	}
 
-	/* „Hitparade · 5 von 15 · alle Motive“ unter ‹ Motiv N ›, nur beim Blättern im Thema */
+	/* „Set 1 · 5 von 12 · alle Motive“ unter ‹ Motiv N ›, nur beim Blättern im Thema */
 	:global(.im-thema) {
 		margin: 0.3em 0 0;
 		text-align: center;

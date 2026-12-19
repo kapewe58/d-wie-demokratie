@@ -83,6 +83,14 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090681',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Schwarze Johannisbeeren, rote Erdbeeren, goldene Aprikosen: Das sieht nach Obst aus dem deutschen Garten aus. Doch zwei der drei Früchte sind eingewandert.\n\nDie Aprikose stammt aus Zentralasien und China und kam über Armenien und die Römer zu uns. Ihr botanischer Name Prunus armeniaca bedeutet „armenische Pflaume“. Die Gartenerdbeere entstand im 18. Jahrhundert in Frankreich, als sich in den Gärten eine Erdbeere aus Chile mit einer aus Nordamerika kreuzte. Nur die Schwarze Johannisbeere ist bei uns heimisch.\n\nWas wir heute für typisch deutsch halten, ist oft durch Austausch entstanden. Gesunde Vielfalt eben.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Schwarze Johannisbeeren, rote Erdbeeren mit Blüte und goldgelbe Aprikosen mit Blättern, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Gesunde Vielfalt“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
@@ -285,23 +293,6 @@ const liste = [
 		],
 	},
 	{
-		// 2026-11-30, für die PRÜF-Demo in München am 12.12.2026 (Sticker); Schilder als Vektorgrafik von ChatGPT,
-		// Pfeile und Text entfernt, Schrift „Prüfen!“ in Knewave (hellblau mit schwarzem Rand, bewusst wie das Blau der AfD)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 18 – Prüfen/)
-		nr: 18,
-		name: 'Keine Prüfungsangst!',
-		themen: ['klare-kante'],
-		stichwoerter: ['Prüfen', 'Prüfung', 'Prüfungsangst', 'Demo', 'Demonstration', 'Protest', 'Schilder', 'Plakate', 'Grundgesetz', 'Verfassung', 'Bundesverfassungsgericht', 'Rechtsstaat', 'Wehrhafte Demokratie', 'Mut', 'Haltung', 'Engagement'],
-		gestalter: 'klaus-p-wolf',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968384',
-		entstehung: 'Die drei Schilder hat ChatGPT nach meinen Vorgaben als Vektorgrafik gezeichnet. Die Schrift auf den Schildern, Ring und Bogenschrift habe ich in Affinity gestaltet.',
-		alt: 'Drei Demo-Schilder in Schwarz, Rot und Gold an Holzstäben, auf jedem steht in hellblauer Pinselschrift mit schwarzem Rand „Prüfen!“. Oben im Bogen „Keine Prüfungsangst!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360968383', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
 		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 19 – Wir bleiben Demokraten“; Shop folgt.
 		// 2026-12-06 Text geändert: vorher „Wir bleiben Demokraten“ (Arbeitsdatei: Motiv 19 – Wir sind Demokraten/19-wir-sind-demokraten.af)
 		nr: 19,
@@ -384,55 +375,6 @@ const liste = [
 	},
 
 	{
-		// Wieder online am 04.12.2026 mit dem aktuellen Export aus „Motiv 42 – Klimawahn II“; nur weiße Fassung.
-		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite: „Spürst DU was?“ (DU rot) statt „Was spürst du“ mit
-		// Flaggen-Fragezeichen; weiß und transparent. Altes Shop-Design 361064169 (zeigt die alte Fassung) nicht mehr verlinkt.
-		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 42 – Klimawahn II /klimawahn-II.af)
-		nr: 42,
-		name: '„Klimawahn!!!“ – Spürst du was?',
-		themen: ['klare-kante', 'natur'],
-		stichwoerter: ['Klimawahn', 'Klimakrise', 'Klimawandel', 'Klima', 'Klimaerwärmung', 'Hitze', 'Spüren', 'Umwelt', 'Haltung', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/42/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
-		alt: 'Oben „KLIMA-WAHN!!!“ in Anführungszeichen in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Spürst DU was?“, „DU“ in Rot, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361179457', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		// 2026-12-02 abends; der Wahlspruch „Endlich frei sein“ in hellblauer Pinselschrift, darunter die Frage; nur weiße Fassung
-		// (seit 20:36 Fassung V2 ohne Sprechblase; V1 mit Sprechblase in Alte Fassungen)
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 43 – Endlich frei sein/)
-		nr: 43,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360998960',
-		name: '„Endlich frei sein“ – Zu Straftaten?',
-		themen: ['klare-kante', 'fragen'],
-		stichwoerter: ['Endlich frei sein', 'Freiheit', 'Frei sein', 'Straftaten', 'Recht', 'Gesetz', 'Rechtsstaat', 'Fragezeichen', 'Haltung'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt. Das Fragezeichen in den Farben unserer Flagge hat ChatGPT nach meinen Vorgaben gezeichnet.',
-		alt: 'Oben „Endlich frei sein“ in Anführungszeichen, in hellblauer Pinselschrift auf zwei Zeilen. Darunter in großer schwarzer Schrift „Zu Straftaten“, darunter ein großes Fragezeichen, das wie eine wehende Flagge schwarz, rot und gold gestreift ist. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		// 2026-12-02 abends; Aufbau wie 43: Spruch in hellblauer Pinselschrift. Seit 2026-12-14 neue Fassung mit QR-Code zur
-		// Motivseite: statt „Ungestrafte Beleidigungen?“ mit Fragezeichen jetzt „→ NS-Parolen“; weiß und transparent.
-		// Altes Shop-Design 360998887 (zeigt noch die Frage) nicht mehr verlinkt.
-		// (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 44 – Endlich wieder sagen/Endlich wieder sagen.af)
-		nr: 44,
-		name: '„Endlich wieder sagen dürfen, was man will“ → NS-Parolen',
-		themen: ['klare-kante'],
-		stichwoerter: ['Meinungsfreiheit', 'Sagen dürfen', 'NS-Parolen', 'Parolen', 'Nazi-Parolen', 'Hetze', 'Rechtsstaat', 'Haltung', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/44/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
-		alt: 'Oben „Endlich wieder sagen dürfen, was man will“ in Anführungszeichen, in hellblauer Pinselschrift auf vier Zeilen. Darunter in großer schwarzer Schrift ein Pfeil und „NS-Parolen“, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
 		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
 		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
 		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
@@ -495,29 +437,6 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild im Stil eines alten Kupferstichs ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es hochgerechnet. Ring, Verlauf und Schrift habe ich in Affinity gestaltet.',
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		// seit 2026-12-19 das einzige Motiv 49 (vorher 49c „Wir sind Spitze“; 49a „Ich bin Spitze“ und 49b „Du bist Spitze“ entfernt).
-		// Der QR-Code im Bild führt weiter zu /motive/49c/; 49a, 49b und 49c leiten zu /motive/49/ weiter. Kommentar von 49b übernommen.
-		// Foto: imageBROKER iblarh19521288, Fotograf Arnulf Hettrich; Rechte inkl. Personen laut Klaus geklärt.
-		nr: 49,
-		name: 'Wir sind Spitze',
-		themen: ['natur', 'demokraten'],
-		stichwoerter: ['Spitze', 'Wir sind Spitze', 'Gipfel', 'Gipfelkreuz', 'Zugspitze', 'Deutschlands höchster Berg', 'Berg', 'Berge', 'Bergsteigen', 'Klettersteig', 'Wandern', 'Alpen', 'Gemeinschaft', 'Foto', 'QR-Code', 'Zusammenhalt'],
-		qr: 'https://d-wie-demokratie.de/motive/49c/',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123399',
-		gestalter: 'klaus-p-wolf',
-		foto: 'imageBROKER.com / Arnulf Hettrich',
-		entstehung: 'Das Foto stammt von Arnulf Hettrich (imageBROKER.com). Ring und Schrift habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Demokratie ist Spitze!\n\nDas frisch restaurierte, goldglänzende Gipfelkreuz auf der Zugspitze, Deutschlands höchstem Berg (2.962 m), steht weithin sichtbar für Beständigkeit und Orientierung. Das heutige Kreuz ist eine Nachbildung aus dem Jahr 1993. Ende 2025 wurde es im Tal restauriert: Die Kunstschmiedin Andrea Würzinger, Tochter des Erbauers, entfernte in ihrer Werkstatt in Eschenlohe Hunderte Aufkleber und vergoldete das Kreuz neu, bevor ein Hubschrauber es wieder auf den Gipfel brachte. Das Original von 1851, samt Einschusslöchern, ist im Museum Werdenfels in Garmisch-Partenkirchen zu sehen.\n\nAlso bitte unsere Aufkleber nur auf eigene Sachen kleben oder dort, wo die Aufkleber garantiert nichts beschädigen.\n\nUnser Motiv verbindet dieses Wahrzeichen mit einer klaren Botschaft: Demokratie ist ein hohes Gut. Sie braucht Zusammenhalt, gegenseitige Verantwortung und Menschen, die sich für sie einsetzen. Damit unsere Demokratie auch in Zukunft Spitze bleibt!',
-				seit: '2026-12-12',
-			},
-		],
-		alt: 'Foto vom Gipfel der Zugspitze, Deutschlands höchstem Berg: Eine Gruppe von Bergsteigern mit Kletterhelmen und Gurten steht auf dem felsigen Gipfel unter tiefblauem Himmel, rechts ragt das goldene Gipfelkreuz der Zugspitze mit Strahlenkranz auf. Links groß „Wir“ in Schwarz, „sind“ in Rot und „Spitze“ in Gold, daneben ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
@@ -634,20 +553,6 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
 		alt: 'Textmotiv: „Diese Alternative“ in Hellblau, darunter „macht’s“ in Schwarz und „SCHLIMMER“ in großen roten Buchstaben. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		nr: 56,
-		name: 'Putin will unser Bestes',
-		themen: ['klare-kante'],
-		qr: 'https://d-wie-demokratie.de/motive/56/',
-		stichwoerter: ['Putin', 'Russland', 'unser Bestes', 'nicht bekommen', 'Freiheit', 'Einflussnahme', 'Schriftzug', 'QR-Code'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
-		alt: 'Textmotiv: „Putin will unser Bestes“ in hellblauer Schrägschrift, darunter in schwarzen Großbuchstaben „DAS SOLL ER NICHT BEKOMMEN“; die Wörter „DAS SOLL ER NICHT“ werden von links nach rechts größer, „NICHT“ in Rot. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
@@ -772,17 +677,16 @@ export const themen = [
 	{ id: 'klare-kante', name: 'Klare Kante' },
 	{ id: 'klassiker', name: 'Klassiker' },
 ] as const;
-// Filterknöpfe „Set 1“ und „Set 2“ hinter „Hitparade“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets (geplant für den Verkauf),
-// beide mit Motiv 1, je 12 Motive; durchgezählt nach Nummer: die niedrigsten in Set 1 (beide seit 2026-12-16 voll). Keine normalen Themen, erscheinen nicht auf den Motivseiten.
+// Filterknöpfe „Set 1“ und „Set 2“ direkt hinter „Alle Motive“ (?thema=set-1 / set-2, seit 2026-12-15): Aufkleber-Sets,
+// je 12 Motive, durchgezählt nach Nummer. Seit 2026-12-19 (nach dem Offline-Nehmen von 18, 42, 43, 44, 49, 56) auf Klaus' Wunsch:
+// Set 1 = 12 Motive ab Motiv 3, Set 2 = die nächsten 12, Set 3 = die übrigen (noch weniger als 12); ohne Motiv 1. Keine normalen Themen, erscheinen nicht auf den Motivseiten.
+// Der Filter „Hitparade“ wurde am 2026-12-19 entfernt (alte Links ?thema=hitparade zeigen einfach alle Motive).
 export const sets = [
-	{ id: 'set-1', name: 'Set 1', nrn: ['1', '3', '4', '5', '7', '12', '13', '16', '17', '25', '27', '29'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['1', '42', '45', '46', '48', '49', '50', '51', '53', '54', '55', '56'] },
+	{ id: 'set-1', name: 'Set 1', nrn: ['3', '4', '5', '6', '7', '8', '10', '12', '13', '16', '17', '19'] },
+	{ id: 'set-2', name: 'Set 2', nrn: ['23', '25', '27', '29', '45', '46', '48', '50', '51', '52', '53', '54'] },
+	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
+	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57'] },
 ];
-// Filterknopf „Hitparade“ auf /motive/ (?thema=hitparade): die Motive, von denen wir Aufkleber drucken lassen
-// (Flyeralarm-Auftrag vom 15.12.2026, je 1000), dazu seit 2026-12-15 automatisch alle Motive aus Set 1 und Set 2.
-// Kein normales Thema, erscheint nicht auf den Motivseiten.
-const hitparadeDruck = ['4', '5', '7', '12', '13', '16', '17', '25', '27', '29', '42', '45', '46', '48', '50', '51', '53'];
-export const hitparade = [...new Set([...hitparadeDruck, ...sets.flatMap((t) => t.nrn)])];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
 // Motive, die nicht rund oder oval sind, bekommen in Vorschauen keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
