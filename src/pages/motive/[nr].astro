@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenZeigen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
@@ -49,7 +49,7 @@ const karo = (farbe: string) => {
 const grund = (f: (typeof motiv.fassungen)[number]) =>
 	f.stoff ? karo(f.stoff) : stoff[f.endung] ? karo(stoff[f.endung]) : motiv.fassungen.length === 1 ? '#ffffff' : grundStoff;
 // Themen dieses Motivs und bis zu 8 weitere Motive aus dem ersten Thema (neueste zuerst)
-const meineThemen = themen.filter((t) => themenVon(motiv).includes(t.id));
+const meineThemen = themenZeigen ? themen.filter((t) => themenVon(motiv).includes(t.id)) : [];
 const erstesThema = meineThemen[0];
 const verwandte = erstesThema
 	? motive.filter((x) => !x.bald && x.kennung !== motiv.kennung && themenVon(x).includes(erstesThema.id)).sort((x, y) => y.rang - x.rang).slice(0, 8)

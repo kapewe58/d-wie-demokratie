@@ -23,6 +23,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/4/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Schildkröte habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt, in Photoshop hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Die Schildkröte trägt ihren Schutz immer bei sich. Unsere Demokratie hat auch einen Panzer: das Grundgesetz, unabhängige Gerichte und eine freie Presse. Aber der muss gepflegt werden, sonst bekommt er Risse.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Eine Schildkröte, deren Panzer in Schwarz, Rot und Gold gestreift ist, blickt wachsam nach vorn, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schutz“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123513', text: 'Motiv mit weißem Hintergrund.' },
@@ -84,6 +92,14 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090707',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Angsthasen? Von wegen. Zusammen sind meine drei ziemlich frech. Angst ist ein schlechter Ratgeber, gerade bei Wahlen. Wer sich nicht einschüchtern lässt, bleibt frei.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Drei Hasen in Schwarz, Rot und Gold sitzen eng beieinander, der schwarze zeigt den Daumen hoch, der rote zwinkert, der gelbe streckt die Zunge heraus. Darüber „Keine Angst, Hasen!“, darunter d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
@@ -97,6 +113,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/12/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Die drei Affen kennt jeder: nichts sehen, nichts hören, nichts sagen. Meine drei machen es genau umgekehrt. Das brauchen wir jetzt: hinschauen, zuhören und den Mund aufmachen, wenn etwas schiefläuft.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Drei Schimpansen mit Halstüchern in Schwarz, Rot und Gold, gezeichnet im Stil eines alten Kupferstichs: Der linke formt mit den Händen ein Fernglas vor den Augen, der mittlere legt die Hände hinter die Ohren, der rechte ruft mit den Händen am Mund. Oben in zwei Bögen „Hinschauen. Zuhören“ und „Mund aufmachen“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135456', text: 'Motiv mit weißem Hintergrund.' },
@@ -116,6 +140,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/13/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die laufenden Buchstaben habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Artikel 8 des Grundgesetzes gibt allen Deutschen das Recht, sich friedlich und ohne Waffen zu versammeln. Eine Demokratie erkennt man auch daran, dass man für oder gegen etwas auf die Straße gehen darf. Ohne Demo keine Demokratie.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Die Buchstaben K, R, A, T, I, E in Schwarz, Rot und Gold laufen auf Armen und Beinen in Turnschuhen nebeneinander her und tragen ein Banner mit der Aufschrift „DEMO“, zusammen „DEMOKRATIE“; ganz links ruft einer durch ein Megafon. Oben im Bogen „Artikel 8 GG“, rechts d-wie-demokratie.de, unten ein QR-Code, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148836', text: 'Motiv mit weißem Hintergrund.' },
@@ -193,6 +225,14 @@ const liste = [
 		stichwoerter: ['Wir', 'Demokraten', 'Demokrat', 'sind', 'Bekenntnis', 'Standhaft', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt', 'D'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Lange dachte ich, das müsse man nicht extra sagen. Heute finde ich: Man muss es sagen, laut und sichtbar.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: '„WIR SIND DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „SIND“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes D in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062319', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -210,6 +250,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/23/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Blauäugig heißt naiv. Bevor wir unser Kreuz machen, lohnt sich ein Blick zurück: Als in Deutschland das letzte Mal eine Partei an die Macht kam, die die Demokratie verachtete, endete es in Diktatur und Krieg.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: '„Wähle nicht BLAUÄUGIG“ in großer, schwarzer Schrift auf zwei Zeilen, „BLAU“ in Hellblau. Darunter „Was war beim letzten Mal?“ in schwarzer Kursivschrift. Darüber ein gebogener blauer Pfeil, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -227,6 +275,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/25/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Auch Hitler kam 1933 nicht durch einen Putsch an die Macht, sondern weil seine Partei die stärkste im Reichstag war und Konservative ihn zum Reichskanzler machten. Wenige Monate später war die Demokratie abgeschafft. Wer gewählt ist, ist deshalb noch lange kein Demokrat.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: '„Demokratisch gewählt ABER undemokratische Ziele“ in schwarzer, fetter Schrift auf fünf Zeilen, „ABER“ in Rot, darüber ein gebogener blauer Pfeil. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -243,6 +299,14 @@ const liste = [
 		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Wer hasst, sieht nur noch den Feind und nicht mehr den Menschen. Hass ist bequem, er erspart das Nachdenken. Ich wünsche mir, dass wir wieder genauer hinschauen.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Oben im Bogen „Hassen macht blind“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062371', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -259,6 +323,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/29/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Wir Demokraten streiten gern, über Steuern, Klima oder Migration. Das ist gut so. Aber wenn es um die Demokratie selbst geht, halten wir zusammen, egal welche demokratische Partei wir wählen.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123609', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -308,6 +380,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/46b/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die wehende Flagge mit der Schrift ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet. Ring, QR-Code und Schrift im Bogen habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Schwarz-Rot-Gold sind die Farben der Demokratie, spätestens seit dem Hambacher Fest 1832 und der Revolution von 1848. Ich möchte sie nicht denen überlassen, die sie missbrauchen. Deshalb weht meine Flagge für die Demokratie.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Eine große wehende Flagge in Schwarz, Rot und Gold, darauf wie eingestickt „Ich wehe für Demokratie“, „Ich“ in Gold, der Rest in Schwarz. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135402', text: 'Motiv mit weißem Hintergrund.' },
@@ -328,6 +408,14 @@ const liste = [
 		qr: 'https://d-wie-demokratie.de/motive/48/',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Das Bild im Stil eines alten Kupferstichs ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es hochgerechnet. Ring, Verlauf und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: '1848 kämpften Bürger, Handwerker und Studenten auf den Barrikaden für Freiheit, Einheit und eine Verfassung, unter Schwarz-Rot-Gold. Viele bezahlten dafür mit ihrem Leben. Ihnen verdanken wir unsere Farben und manches, was heute im Grundgesetz steht.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
@@ -410,6 +498,14 @@ const liste = [
 		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Frei nach den Beatles (1967). Gegen Hass hilft am Ende nur Liebe. Ich weiß, das klingt naiv. Ist es aber nicht.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Textmotiv auf Lila: Oben im Bogen „All we need is“ in Dunkelblau, darunter dreimal „Love“, jedes Mal größer und schräg ansteigend: in schwarzer Schreibschrift, in Rot und in großen goldenen Buchstaben. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
@@ -420,6 +516,14 @@ const liste = [
 		stichwoerter: ['Alternative', 'schlimmer', 'macht’s schlimmer', 'Blau', 'Wahl', 'Rechts', 'Schriftzug', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Viele Menschen sind unzufrieden, und das verstehe ich. Aber eine Partei, die vor allem Wut schürt, macht nichts besser, sondern vieles schlimmer.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Textmotiv: „Diese Alternative“ in Hellblau, darunter „macht’s“ in Schwarz und „SCHLIMMER“ in großen roten Buchstaben. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -434,6 +538,14 @@ const liste = [
 		stichwoerter: ['Gute Karten', 'Karten', 'Spielkarten', 'Europa', 'EU', 'Europäische Union', 'Sterne', 'Deutschland', 'Schwarz-Rot-Gold', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Idee hatte ich selbst, Motiv und Text habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Mit Deutschland und Europa haben wir gute Karten: Frieden in der Mitte Europas seit über 80 Jahren, Freiheit, offene Grenzen. Diese Karten sollten wir nicht leichtfertig aus der Hand geben.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Oben im Bogen „GUTE KARTEN“ in schwarzen Großbuchstaben, darunter zwei Spielkarten, leicht gefächert: links eine Karte in Schwarz, Rot und Gold, rechts davor eine blaue Karte mit dem Sternenkreis der Europaflagge. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
@@ -450,6 +562,14 @@ const liste = [
 		stichwoerter: ['Fahne', 'Flagge', 'Zurückholen', 'Jürgen Klopp', 'Klopp', 'Bundestrainer', 'Fußball', 'Nationalmannschaft', 'Schwarz-Rot-Gold', 'Video', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Satz hat Jürgen Klopp gesagt; Text und Gestaltung habe ich in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Jürgen Klopp hat als Bundestrainer gesagt, er würde sich gern die Fahne zurückholen. Genau darum geht es mir auch: Schwarz-Rot-Gold gehört allen Demokraten. Das Video findest du hinter dem QR-Code.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Textmotiv auf gelbem Grund: „DIE“ in Schwarz, „FAHNE“ in Rot und „ZURÜCKHOLEN“ in Schwarz, darunter „BUNDESTRAINER JÜRGEN KLOPP:“ und ein QR-Code zu seinem Video. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit breitem Rand in Schwarz und Rot.',
 	},
 	{
@@ -462,6 +582,14 @@ const liste = [
 		stichwoerter: ['Jesus', 'Flüchtling', 'Flucht', 'Geflüchtete', 'Matthäus', 'Bibel', 'Ägypten', 'Weihnachten', 'Christen', 'Kirche', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'In der Bibel steht es klar: Josef musste mit Maria und dem Jesuskind vor König Herodes nach Ägypten fliehen (Matthäus 2,13–15). Gerade an Weihnachten sollten wir daran denken, wenn über Geflüchtete gesprochen wird.',
+				seit: '2026-12-19',
+			},
+		],
 		alt: 'Textmotiv: oben auf weißem Grund „Jesus“ in Schwarz und „FLÜCHTLING“ in Rot, darunter auf gelbem Grund „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 	},
 
@@ -559,6 +687,9 @@ export const shopStart = 'https://d-wie-demokratie.myspreadshop.de/';
 
 // Themen für die Motive-Seite (Knöpfe über dem Raster, /motive/?thema=<id>); jedes Motiv hat 1–3 davon im Feld `themen`.
 // Reihenfolge hier = Reihenfolge der Knöpfe. Neues Motiv: beim Einbauen gleich die passenden Themen eintragen.
+// Themen-Filter seit 2026-12-19 ausgeblendet (Klaus: bei 24 Motiven in zwei Sets sinnlos): keine Themenknöpfe auf /motive/,
+// keine Zeile „Thema: …“ und kein „Mehr aus dem Thema“ auf den Motivseiten. Die Themen bleiben in den Daten; true holt alles zurück.
+export const themenZeigen = false;
 export const themen = [
 	{ id: 'tiere', name: 'Tiere' },
 	{ id: 'natur', name: 'Natur und Genuss' },

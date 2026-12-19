@@ -6,7 +6,7 @@
 // #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, themen, themenVon, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
+import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
@@ -78,7 +78,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<nav class="themen" aria-label="Themen">
 			<a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>
 			{sets.filter((t) => t.nrn.length).map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
-			{themen.filter((t) => anzahl(t.id) > 0).map((t) => (
+			{themenZeigen && themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
 			))}
 		</nav>
