@@ -572,6 +572,18 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-12-19; reines Textmotiv in Affinity (Ordner „Motiv 58 – Die Fahne zurückholen“, 58-fahne.af; Exporte motiv-58-qr*.png),
+		// seit 18:15 Fassung v2 (58-fahne-v2.af): gelbe Scheibe #FFCE00, „ZURÜCKHOLEN“ schwarz, Ring Schwarz und Rot doppelt so breit; nur eine Fassung. QR-Code zum Klopp-Video (YouTube _jfi8T6pU0I ab 17:32, wie Startseite und FAQ #farben).
+		nr: 58,
+		name: 'Die Fahne zurückholen',
+		themen: ['klassiker'],
+		qr: 'https://www.youtube.com/watch?v=_jfi8T6pU0I&t=1052s',
+		stichwoerter: ['Fahne', 'Flagge', 'Zurückholen', 'Jürgen Klopp', 'Klopp', 'Bundestrainer', 'Fußball', 'Nationalmannschaft', 'Schwarz-Rot-Gold', 'Video', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Satz hat Jürgen Klopp gesagt; Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Textmotiv auf gelbem Grund: „DIE“ in Schwarz, „FAHNE“ in Rot und „ZURÜCKHOLEN“ in Schwarz, darunter „BUNDESTRAINER JÜRGEN KLOPP:“ und ein QR-Code zu seinem Video. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit breitem Rand in Schwarz und Rot.',
+	},
 
 
 
@@ -685,7 +697,7 @@ export const sets = [
 	{ id: 'set-1', name: 'Set 1', nrn: ['3', '4', '5', '6', '7', '8', '10', '12', '13', '16', '17', '19'] },
 	{ id: 'set-2', name: 'Set 2', nrn: ['23', '25', '27', '29', '45', '46', '48', '50', '51', '52', '53', '54'] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
-	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57'] },
+	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57', '58'] },
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
