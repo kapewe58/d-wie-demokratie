@@ -2,7 +2,6 @@
 // Gemeinsamer Rahmen für alle Seiten: <head>, Farbstreifen oben, Fußzeile.
 import aufkleber from '../assets/aufkleber.png';
 import { Image } from 'astro:assets';
-import { anzahlVerbuendete } from '../data/verbuendete';
 import { anzahlAntworten } from '../data/fragen';
 import { motive } from '../data/motive';
 // seit 2026-12-06 nur das „D“ in Schwarz-Rot-Gold (aus menu1.jpeg ohne „wie Demokratie“ ausgeschnitten), spart Platz in der Leiste
@@ -23,17 +22,18 @@ const { title, description, noindex = false, teilen = true, vorschau } = Astro.p
 const pfad = Astro.url.pathname;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(vorschau?.src ?? '/aufkleber-d-wie-demokratie.png', Astro.site);
-// Zahlen vor „Verbündete“ und „Motive“ in der Leiste (fertige Motive ohne Entwürfe, wie auf /motive/)
+// Zahlen vor „Antworten“ und „Motive“ in der Leiste (fertige Motive ohne Entwürfe, wie auf /motive/)
 const anzahlMotive = motive.filter((m) => !m.bald).length;
 // Reihenfolge der Reiter, für das Wischen auf dem Handy und die Richtung der Animation
-const reiter = ['/', '/haeufige-fragen/', '/motive/', '/verbuendete/'];
+// Seit 2026-12-19 ist „Geschichte“ ein fester Reiter statt „Verbündete“ (Verbündete nur noch im Menü ☰)
+const reiter = ['/', '/haeufige-fragen/', '/motive/', '/geschichte-unserer-flagge/'];
 // Menü ☰ oben rechts: alle Seiten, auch die ohne eigenen Reiter. Neue Seite = neuer Eintrag hier.
 const menue = [
 	{ href: '/', text: 'Startseite' },
 	{ href: '/haeufige-fragen/', text: 'Antworten' },
 	{ href: '/motive/', text: 'Motive' },
+	{ href: '/geschichte-unserer-flagge/', text: 'Kleine Geschichte unserer Flagge' },
 	{ href: '/verbuendete/', text: 'Verbündete' },
-	{ href: '/geschichte-unserer-flagge/', text: 'Kleine Geschichte unserer Flagge', kurz: 'Geschichte', handy: 'Geschichte' },
 	// Anmeldung steht unten auf jeder Seite mit Teilen-Kasten; auf den anderen (Impressum usw.) zur Startseite
 	{ href: teilen ? '#neuigkeiten' : '/#neuigkeiten', text: 'Neuigkeiten per E-Mail' },
 ].filter((m) => !('entwurf' in m && m.entwurf) || import.meta.env.DEV);
@@ -165,7 +165,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						{/* seit 2026-12-02 nur „Motive“ (vorher „Motive & Shop“), seit 2026-12-06 mit Zahl; Zahlen vor „Antworten“, „Verbündete“ und „Motive“; Platz dafür schafft das schmale Logo (nur „D“) */}
 						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
-					<a href="/verbuendete/" aria-current={pfad.startsWith('/verbuendete') ? 'page' : undefined}><span class="zahl">{anzahlVerbuendete} </span>Verbündete</a>
+					<a href="/geschichte-unserer-flagge/" aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}>Geschichte</a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -584,7 +584,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 	}
 
 
-	/* Zahlen vor „Antworten“, „Verbündete“, „Motive“ (gemessen 2026-12-06 mit dem schmalen Logo): auf schmalen Handys fällt
+	/* Zahlen vor „Antworten“ und „Motive“ (bis 2026-12-19 auch „Verbündete“) (gemessen 2026-12-06 mit dem schmalen Logo): auf schmalen Handys fällt
 	   die Zahl vor „Antworten“ weg (unter 360 px), mit Reiter für die aktuelle Seite (z. B. „Datenschutz“) unter 390 px alle Zahlen */
 	@media (max-width: 359px) {
 		.zahl-antworten {
