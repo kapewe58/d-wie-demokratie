@@ -584,6 +584,18 @@ const liste = [
 		entstehung: 'Den Satz hat Jürgen Klopp gesagt; Text und Gestaltung habe ich in Affinity gesetzt.',
 		alt: 'Textmotiv auf gelbem Grund: „DIE“ in Schwarz, „FAHNE“ in Rot und „ZURÜCKHOLEN“ in Schwarz, darunter „BUNDESTRAINER JÜRGEN KLOPP:“ und ein QR-Code zu seinem Video. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit breitem Rand in Schwarz und Rot.',
 	},
+	{
+		// 2026-12-19; reines Textmotiv in Affinity (Ordner „Motiv 59 – Jesus“, 59-Jesus.af; Export motiv-59-qr.png), nur eine Fassung (weiß/gelb).
+		// Matthäus 2,13–15 = Flucht nach Ägypten. QR-Code zur eigenen Motivseite /motive/59/.
+		nr: 59,
+		name: 'Jesus Flüchtling',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/motive/59/',
+		stichwoerter: ['Jesus', 'Flüchtling', 'Flucht', 'Geflüchtete', 'Matthäus', 'Bibel', 'Ägypten', 'Weihnachten', 'Christen', 'Kirche', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Textmotiv: oben auf weißem Grund „Jesus“ in Schwarz und „FLÜCHTLING“ in Rot, darunter auf gelbem Grund „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+	},
 
 
 
@@ -697,7 +709,7 @@ export const sets = [
 	{ id: 'set-1', name: 'Set 1', nrn: ['3', '4', '5', '6', '7', '8', '10', '12', '13', '16', '17', '19'] },
 	{ id: 'set-2', name: 'Set 2', nrn: ['23', '25', '27', '29', '45', '46', '48', '50', '51', '52', '53', '54'] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
-	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57', '58'] },
+	{ id: 'set-3', name: 'Set 3', nrn: ['55', '57', '58', '59'] },
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 
