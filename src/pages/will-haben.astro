@@ -239,7 +239,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				.filter((z) => liste[z.dataset.nr!] > 0)
 				.sort((a, b) => parseFloat(a.dataset.nr!) - parseFloat(b.dataset.nr!))
 				.map((z) => `${liste[z.dataset.nr!]} × Motiv ${z.dataset.nr} „${z.dataset.name}“`);
-			return [...teile, `Zusammen: ${summe(liste)} Aufkleber`].join('\n');
+			return [...teile, `${summe(liste)} Aufkleber insgesamt`].join('\n');
 		};
 
 		const fertig = (text: string) => {
@@ -250,14 +250,14 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			const tbody = danke.querySelector('.danke-liste tbody')!;
 			tbody.replaceChildren(
 				...text.split('\n').map((zeile) => {
-					const summe = zeile.startsWith('Zusammen: ');
+					const summe = zeile.endsWith(' Aufkleber insgesamt');
 					const tr = document.createElement('tr');
 					if (summe) tr.className = 'summe';
 					const links = document.createElement('td');
 					const rechts = document.createElement('td');
 					if (summe) {
 						links.textContent = 'Zusammen (Aufkleber)';
-						rechts.textContent = zeile.replace(/^Zusammen: /, '').replace(/ Aufkleber$/, '');
+						rechts.textContent = zeile.replace(/ Aufkleber insgesamt$/, '');
 					} else {
 						const i = zeile.indexOf(' × ');
 						links.textContent = zeile.slice(i + 3);

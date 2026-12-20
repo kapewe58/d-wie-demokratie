@@ -255,11 +255,12 @@ function motivListe(bestellung) {
 }
 
 function motivZeilen(bestellung) {
-  return String(bestellung || '').split('\n').filter((z) => !z.startsWith('Zusammen')).join('\n');
+  // Summenzeile weglassen: „6 Aufkleber insgesamt“ (seit 2026-12-20), vorher „Zusammen: 6 Aufkleber“
+  return String(bestellung || '').split('\n').filter((z) => !z.startsWith('Zusammen') && !/ Aufkleber insgesamt$/.test(z)).join('\n');
 }
 
 function anzahlAusText(bestellung) {
-  const m = String(bestellung || '').match(/Zusammen: (\d+)/);
+  const m = String(bestellung || '').match(/Zusammen: (\d+)/) || String(bestellung || '').match(/^(\d+) Aufkleber insgesamt$/m);
   return m ? parseInt(m[1], 10) : '';
 }
 
