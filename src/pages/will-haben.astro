@@ -204,6 +204,29 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 		window.addEventListener('will-haben', zeigen);
 		zeigen();
 
+		// CleverReach-Anmeldung (Double-Opt-in) unsichtbar abschicken: verstecktes iframe als Ziel eines echten Formulars
+		const neuigkeitenAnmelden = (url: string, email: string) => {
+			const rahmen = document.createElement('iframe');
+			rahmen.name = 'neuigkeiten-rahmen';
+			rahmen.hidden = true;
+			rahmen.title = 'Anmeldung Neuigkeiten';
+			document.body.append(rahmen);
+			const f = document.createElement('form');
+			f.method = 'post';
+			f.action = url;
+			f.target = rahmen.name;
+			f.hidden = true;
+			for (const [name, value] of [['email', email], ['email_confirm', '']]) {
+				const feld = document.createElement('input');
+				feld.type = 'hidden';
+				feld.name = name;
+				feld.value = value;
+				f.append(feld);
+			}
+			document.body.append(f);
+			f.submit();
+		};
+
 		// Text für das Intranet und die Mails: eine Zeile je Motiv („3 × Motiv 12 „Name““, Anzahl vorn, damit sie in
 		// den Mails untereinander steht; seit 2026-12-20, vorher „Motiv 12 „Name“: 3“), dann die Summe
 		const bestelltext = (liste: Record<string, number>) => {
@@ -289,11 +312,12 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 					body: JSON.stringify(daten),
 				});
 				if (!antwort.ok) throw new Error(String(antwort.status));
-				// Neuigkeiten: an dieselbe CleverReach-Anmeldung wie der Kasten unten auf den Seiten (Antwort nicht lesbar,
-				// CleverReach schickt die Bestätigungsmail selbst); ein Fehler hier stört die Bestellung nicht
+				// Neuigkeiten: an dieselbe CleverReach-Anmeldung wie der Kasten unten auf den Seiten, und zwar genauso wie dort als
+				// echtes Formular (Felder email + leeres email_confirm), nur in einen unsichtbaren Rahmen statt in einen neuen Tab.
+				// Bis 2026-12-20 ging das per fetch (no-cors) und kam bei CleverReach nicht an. Ein Fehler hier stört die Bestellung nicht.
 				if (d.get('neuigkeiten') === 'on') {
 					try {
-						await fetch(formular.dataset.neuigkeiten!, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email: wert('email') }) });
+						neuigkeitenAnmelden(formular.dataset.neuigkeiten!, wert('email'));
 						window.umami?.track('neuigkeiten-anmelden', { ort: 'will-haben' });
 					} catch {
 						/* egal */
