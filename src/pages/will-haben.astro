@@ -8,6 +8,8 @@
 import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Menge from '../components/Menge.astro';
+import Werte from '../components/Werte.astro';
+import Ziele from '../components/Ziele.astro';
 import { motive, ohneSchatten } from '../data/motive';
 import { spenden } from '../data/spenden';
 import reichstag from '../assets/flagge/1990-reichstag.jpg';
@@ -117,10 +119,58 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<span>Ich möchte auch die <strong>Neuigkeiten per E-Mail</strong> bekommen (neue Motive und Neues von der Initiative). Dafür kommt eine eigene Bestätigungsmail; abmelden kann ich mich jederzeit.</span>
 			</label>
 			<label class="haken">
-				<input type="checkbox" name="einwilligung" required />
+				<input type="checkbox" name="einwilligung" required /><span class="muss-haken" aria-hidden="true">*</span>
 				<span>Ich bin einverstanden, dass meine Angaben gespeichert werden, um mir die Aufkleber zu schicken und bei Fragen
-				anzurufen oder zu schreiben. Mehr in der <a href="/datenschutz/#bestellungen">Datenschutzerklärung</a>.<span class="muss" aria-hidden="true">*</span></span>
+				anzurufen oder zu schreiben. Mehr in der <a href="/datenschutz/#bestellungen">Datenschutzerklärung</a>.</span>
 			</label>
+			<!-- Pflicht-Häkchen gegen Missbrauch (seit 2026-12-20, Klaus); wird nur im Browser geprüft, nicht mitgeschickt.
+			     „Werte und Ziele“ klappt den Abschnitt darunter auf wie auf „Verbündete“ (ohne JavaScript gleich offen) -->
+			<label class="haken">
+				<input type="checkbox" name="werte" required /><span class="muss-haken" aria-hidden="true">*</span>
+				<span>Ich bestätige, dass ich die <button type="button" class="aufklappen" aria-expanded="false" aria-controls="werte-ziele" hidden>Werte und Ziele</button><span>Werte und Ziele</span> der Initiative
+				D-wie-Demokratie teile und die Aufkleber zur Unterstützung dieser Ziele verwenden oder verteilen werde.</span>
+			</label>
+			<div class="werte-ziele" id="werte-ziele">
+				<div class="werte-ziele-innen">
+					<p><strong>Unsere Werte</strong> sind die zentralen Werte unseres Grundgesetzes:</p>
+					<Werte />
+					<p><strong>Unsere Ziele:</strong></p>
+					<Ziele />
+				</div>
+			</div>
+			<!-- läuft sofort, damit der Abschnitt nicht kurz aufblitzt (wie auf „Verbündete“) -->
+			<script is:inline>
+				(() => {
+					const knopf = document.querySelector('[aria-controls="werte-ziele"]');
+					const bereich = document.getElementById('werte-ziele');
+					const innen = bereich.firstElementChild;
+					knopf.hidden = false;
+					knopf.nextElementSibling.remove();
+					bereich.classList.add('zu');
+					innen.setAttribute('hidden', 'until-found');
+					const oeffnen = () => {
+						knopf.setAttribute('aria-expanded', 'true');
+						innen.hidden = false;
+						bereich.offsetHeight;
+						bereich.classList.remove('zu');
+					};
+					knopf.addEventListener('click', (e) => {
+						e.preventDefault(); // im label: nicht das Häkchen umschalten
+						if (knopf.getAttribute('aria-expanded') === 'true') {
+							knopf.setAttribute('aria-expanded', 'false');
+							bereich.classList.add('zu');
+							setTimeout(() => {
+								if (bereich.classList.contains('zu')) innen.setAttribute('hidden', 'until-found');
+							}, 300);
+						} else {
+							oeffnen();
+							window.umami?.track('werte-ziele-aufklappen', { ort: 'will-haben' });
+						}
+					});
+					innen.addEventListener('beforematch', oeffnen);
+				})();
+			</script>
+			<p class="missbrauch">Missbräuchliche Bestellungen in Schädigungsabsicht werden wir straf- und zivilrechtlich verfolgen.</p>
 
 			<p class="fehler" role="alert" hidden></p>
 			<button type="submit" class="absenden" style={`--wz-url: url(${wasserzeichen.src})`}>Kostenlos bestellen</button>
@@ -509,13 +559,140 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 	.formular .haken {
 		display: flex;
 		align-items: flex-start;
-		gap: 0.5em;
+		gap: 0.75em;
 		font-weight: normal;
 	}
 
+	/* alle drei Kästchen deutlich größer als im Browser üblich, nachgebaut im Aussehen des Browser-Kästchens
+	   (runde Ecken, angeklickt blau mit weißem Haken); die beiden Pflicht-Häkchen mit fettem Rand (seit 2026-12-20) */
 	.haken input {
-		margin-top: 0.3em;
+		appearance: none;
+		display: grid;
+		place-content: center;
 		flex-shrink: 0;
+		box-sizing: border-box;
+		width: 20px;
+		height: 20px;
+		margin: 0.2em 0 0;
+		border: 1.5px solid #767676;
+		border-radius: 5px;
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.haken input[required] {
+		border: 3.5px solid #1a1a1a;
+	}
+
+	.haken input::before {
+		content: '';
+		width: 5px;
+		height: 10px;
+		margin-top: -3px;
+		border: solid #fff;
+		border-width: 0 2.5px 2.5px 0;
+		border-radius: 0 0 1px 0;
+		transform: rotate(45deg);
+		visibility: hidden;
+	}
+
+	.haken input:checked {
+		border-color: #0075ff;
+		background: #0075ff;
+	}
+
+	.haken input:checked::before {
+		visibility: visible;
+	}
+
+	.haken input:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 2px;
+	}
+
+	/* „Werte und Ziele“ zum Aufklappen, wie auf „Verbündete“ (seit 2026-12-20) */
+	.aufklappen {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.aufklappen[hidden] {
+		display: none;
+	}
+
+	.aufklappen::after {
+		content: '▾';
+		display: inline-block;
+		margin-left: 0.25em;
+		font-size: 0.8em;
+		transition: transform 0.3s;
+	}
+
+	.aufklappen[aria-expanded='true']::after {
+		transform: rotate(180deg);
+	}
+
+	@media (hover: hover) {
+		.aufklappen:hover {
+			color: var(--rot);
+		}
+	}
+
+	.werte-ziele {
+		display: grid;
+		grid-template-rows: 1fr;
+		margin-left: 1.6em;
+		transition: grid-template-rows 0.3s ease;
+	}
+
+	.werte-ziele.zu {
+		grid-template-rows: 0fr;
+	}
+
+	.werte-ziele-innen {
+		min-height: 0;
+		overflow: hidden;
+		margin-left: -1em;
+		padding-left: 1em;
+	}
+
+	.werte-ziele-innen > p:first-child {
+		margin-top: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.werte-ziele,
+		.aufklappen::after {
+			transition: none;
+		}
+	}
+
+	.missbrauch {
+		margin: 0;
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	/* Sternchen der Pflicht-Häkchen direkt neben dem Kästchen, fett (seit 2026-12-20) */
+	/* steht in der Lücke zwischen Kästchen und Text, damit alle drei Texte bündig bleiben */
+	.formular .haken:has(.muss-haken) {
+		position: relative;
+	}
+
+	.muss-haken {
+		position: absolute;
+		top: 0;
+		left: 21px;
+		color: var(--schwarz);
+		font-weight: bold;
+		line-height: 1.2;
 	}
 
 	.muss {
