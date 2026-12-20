@@ -81,8 +81,6 @@ const klein = (name?: string) =>
 	description={`Motiv ${motiv.kennung} „${motiv.name}“ von D wie Demokratie: kostenlos herunterladen, selbst drucken oder im Non-Profit-Shop bestellen.`}
 	vorschau={{ src: vorschauBild.src, width: Number(vorschauBild.attributes.width ?? 1200), height: Number(vorschauBild.attributes.height ?? 800) }}
 >
-	<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
-
 	{/* Titel nur für Suchmaschinen und Vorleseprogramme; sichtbar steht er im Motiv selbst */}
 	<h1 class="sr-only">{motiv.name}</h1>
 
@@ -93,6 +91,8 @@ const klein = (name?: string) =>
 			<div class="bild">
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
+			{/* seit 2026-12-20 (Klaus) unter dem Bild statt darüber */}
+			<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
 			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
 			    Reihenfolge wie auf /motive/ (seit 2026-12-10): normal „Neueste zuerst“, › führt also zur nächstniedrigeren Nummer;
 			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
@@ -413,7 +413,7 @@ const klein = (name?: string) =>
 
 <style>
 	.zurueck {
-		margin: 0 0 0.6em;
+		margin: 0.6em 0 0;
 	}
 
 	.zurueck a,
