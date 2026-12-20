@@ -96,10 +96,13 @@ const klein = (name?: string) =>
 			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
 			    Reihenfolge wie auf /motive/ (seit 2026-12-10): normal „Neueste zuerst“, › führt also zur nächstniedrigeren Nummer;
 			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
+			{/* seit 2026-12-20 (Klaus) steht „‹ Motiv N ›“ mit im Raster der Zeilen darunter: ‹ linksbündig mit „Kostenlose Aufkleber“,
+			    › über dem +; Video-Knöpfe und Vogelstimmen über beide Spalten, mittig */}
+			<div class="kauf-zeilen">
 			<nav class="motiv-pfeile" aria-label="Motive blättern">
-				<a class="pfeil" href={`/motive/${hoeherRund}/`} data-alt={niedrigerRund} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${hoeherRund})`}>‹</a>
+				<a class="pfeil" href={`/motive/${hoeherRund}/`} data-alt={niedrigerRund} rel="prev" aria-label={`Vorheriges Motiv (Motiv ${hoeherRund})`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></a>
 				<span>Motiv {motiv.kennung}</span>
-				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
+				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></a>
 			</nav>
 			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
 			    direkt unter „‹ Motiv N ›“ (seit 2026-12-20, Klaus), vor den Aufkleber- und Shop-Zeilen; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
@@ -125,11 +128,22 @@ const klein = (name?: string) =>
 					</p>
 				</details>
 			)}
+			{/* seit 2026-12-20 (Klaus) an der Stelle der Video-Knöpfe (direkt unter „‹ Motiv N ›“, im Raster über beide Spalten) */}
+			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
+			{/* nur wenn der QR-Code woandershin führt (z. B. 27 → YouTube); auf unsere eigene Website (1 → Startseite,
+			    16/17 → Video dieser Seite) braucht es den Knopf nicht, da ist man schon */}
+			{qrFremd(m) && (
+				<p class="qr-zeile">
+					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.kennung}>
+						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
+						Link im QR-Code öffnen
+					</a>
+				</p>
+			)}
 			{/* Zeilen unter „‹ Motiv N ›“ (seit 2026-12-20, Klaus): links der Text, rechts der Knopf
 			    – „Kostenlose Aufkleber − 0 +“ (Merkliste „Will haben“)
 			    – je Fassung mit Shop-Link „T-Shirts etc. Motiv mit Weiß/Transparenz“: Text und rundes T-Shirt öffnen die Produkte
 			      dieser Fassung im Shop (neuer Tab; T-Shirt grau = weißer Hintergrund, weiß = transparent) */}
-			<div class="kauf-zeilen">
 				<div class="zeile will-zeile">
 					<span class="zeile-text">Kostenlose Aufkleber</span>
 					<Menge nr={motiv.kennung} gross />
@@ -149,17 +163,6 @@ const klein = (name?: string) =>
 					<p class="zeilen-hinweis">T-Shirts etc. in unserem <a href={motiv.fassungen.map((g, k) => shopVon(g, k)).find(Boolean)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort="motivseite-hinweis">Non-Profit-Shop</a> bestellen</p>
 				)}
 			</div>
-			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
-			{/* nur wenn der QR-Code woandershin führt (z. B. 27 → YouTube); auf unsere eigene Website (1 → Startseite,
-			    16/17 → Video dieser Seite) braucht es den Knopf nicht, da ist man schon */}
-			{qrFremd(m) && (
-				<p class="qr-zeile">
-					<a class="qr-link" href={m.qr} target="_blank" rel="noopener" data-umami-event="qr-link" data-umami-event-motiv={motiv.kennung}>
-						<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg>
-						Link im QR-Code öffnen
-					</a>
-				</p>
-			)}
 			{/* Erklärzeile der Fassung („Motiv mit weißem Hintergrund.“) seit 2026-12-09 ausgeblendet: das sagen jetzt die Links oben;
 			    die Texte bleiben in motive.ts */}
 			<ul class="links">
@@ -438,17 +441,42 @@ const klein = (name?: string) =>
 	}
 
 	/* Zeilen unter „‹ Motiv N ›“: zwei Spalten (Text | Knopf), als Block mittig */
+	/* feste Breite (seit 2026-12-20, Klaus): ‹ und › stehen auf jeder Motivseite an derselben Stelle, man kann sich
+	   durchklicken, ohne die Maus zu bewegen; vorher hing die Breite von den Zeilen ab (Motive mit nur einer Shop-Zeile schmaler) */
 	.kauf-zeilen {
 		display: grid;
-		grid-template-columns: auto auto;
-		justify-content: center;
+		grid-template-columns: 1fr auto;
+		width: min(100%, 430px);
+		margin-inline: auto;
 		align-items: center;
 		gap: 0.45em 1em;
-		margin-top: 0.8em;
+		margin-top: 10px;
 	}
 
 	.kauf-zeilen .zeile {
 		display: contents;
+	}
+
+	/* Blättern, Video-Knöpfe und Vogelstimmen über beide Spalten; ‹ und › an den Rändern des Blocks */
+	.kauf-zeilen > .motiv-pfeile,
+	.kauf-zeilen > .video-knoepfe,
+	.kauf-zeilen > .qr-zeile,
+	.kauf-zeilen > .ton-nachweis,
+	.kauf-zeilen > :global(.im-thema) {
+		grid-column: 1 / -1;
+		margin-top: 0;
+	}
+
+	.kauf-zeilen > .motiv-pfeile {
+		justify-content: space-between;
+		margin-bottom: 0.2em;
+	}
+
+	/* lange Zeilen (Vogelstimmen, Thema) brechen um statt den Block zu verbreitern */
+	.kauf-zeilen > .ton-nachweis,
+	.kauf-zeilen > :global(.im-thema) {
+		width: 0;
+		min-width: 100%;
 	}
 
 	.kauf-zeilen .will-zeile:has(.menge[hidden]) {
@@ -513,7 +541,6 @@ const klein = (name?: string) =>
 		justify-content: center;
 		width: 36px;
 		height: 36px;
-		padding-bottom: 4px;
 		box-sizing: border-box;
 		border-radius: 50%;
 		background: #f0f0f0;
@@ -522,6 +549,18 @@ const klein = (name?: string) =>
 		font-weight: bold;
 		line-height: 1;
 		text-decoration: none;
+	}
+
+	/* Pfeil als Linie mit spitzen Ecken (seit 2026-12-20, Klaus; vorher das Zeichen ‹ › mit stumpfer Spitze) */
+	.pfeil svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.8;
+		stroke-linecap: butt;
+		stroke-linejoin: miter;
+		stroke-miterlimit: 10;
 	}
 
 	.pfeil:hover {
