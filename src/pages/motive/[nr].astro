@@ -135,7 +135,7 @@ const klein = (name?: string) =>
 					<Menge nr={motiv.kennung} gross />
 				</div>
 				{/* seit 2026-12-20 (Klaus): sagt, wo man die Bestellung abschließt; ohne JS (Mengenfeld versteckt) ausgeblendet */}
-				<p class="zeilen-hinweis will-hinweis">Zum Bestellen Zahl eingeben und oben auf „Will haben“ klicken</p>
+				<p class="zeilen-hinweis will-hinweis">Zum Bestellen Zahl eingeben und oben auf „<a href="/will-haben/">Will haben</a>“ klicken</p>
 				{motiv.fassungen.map((g, k) => shopVon(g, k) && (
 					<div class="zeile">
 						<a class="zeile-link" href={shopVon(g, k)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>{zeilenText(g.name, true)}</a>
@@ -144,8 +144,9 @@ const klein = (name?: string) =>
 				))}
 				{/* seit 2026-12-20: wer zum Shop geht, weiß vorher, wer Vertragspartner ist (statt eines Fensters vor jedem Shop-Besuch);
 				    linksbündig unter den T-Shirt-Zeilen, über beide Spalten, ohne den Block zu verbreitern */}
+				{/* „Non-Profit-Shop“ führt zu den Produkten der ersten Fassung mit Shop-Link (seit 2026-12-20) */}
 				{motiv.fassungen.some((g, k) => shopVon(g, k)) && (
-					<p class="zeilen-hinweis">T-Shirts etc. in unserem Non-Profit-Shop bestellen</p>
+					<p class="zeilen-hinweis">T-Shirts etc. in unserem <a href={motiv.fassungen.map((g, k) => shopVon(g, k)).find(Boolean)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort="motivseite-hinweis">Non-Profit-Shop</a> bestellen</p>
 				)}
 			</div>
 			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
@@ -469,6 +470,10 @@ const klein = (name?: string) =>
 		font-size: 0.8rem;
 		line-height: 1.4;
 		text-align: left;
+	}
+
+	.zeilen-hinweis a {
+		color: inherit;
 	}
 
 	.zeile-link {

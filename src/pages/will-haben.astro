@@ -128,7 +128,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<p>Nach dem Klick geht es so weiter:</p>
 				<ol>
 					<li>Du bekommst eine E-Mail und bestätigst darin deine Bestellung.</li>
-					<li>Ich packe deine Aufkleber ein und schicke sie dir.</li>
+					<li>Wir packen deine Aufkleber ein und schicken sie dir.</li>
 					<li>Sobald sie unterwegs sind, bekommst du noch eine kurze E-Mail.</li>
 				</ol>
 			</div>
@@ -141,11 +141,6 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 		<p>
 			Ich habe dir eine E-Mail geschickt. Bitte klick auf den Link darin, erst dann erreicht mich deine Bestellung.
 			Schau notfalls auch im Spam-Ordner nach.
-		</p>
-		{/* nur wenn „Neuigkeiten per E-Mail“ angehakt war (seit 2026-12-20): dafür kommt eine eigene Mail von CleverReach */}
-		<p class="danke-neuigkeiten" hidden>
-			Für die Neuigkeiten per E-Mail bekommst du eine zweite E-Mail. Bitte klick auch darin auf den Link, sonst kann ich
-			dir keine Neuigkeiten schicken.
 		</p>
 		<p class="danke-liste-titel">Deine Bestellung:</p>
 		<table class="danke-liste"><tbody></tbody></table>
@@ -163,6 +158,12 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			</div>
 		)}
 		<p><a href="/motive/">← Zurück zu den Motiven</a></p>
+		{/* nur wenn „Neuigkeiten per E-Mail“ angehakt war (seit 2026-12-20): dafür kommt eine eigene Mail von CleverReach;
+		    ganz unten, mit Linie abgesetzt (Klaus) */}
+		<p class="danke-neuigkeiten" hidden>
+			Für die Neuigkeiten per E-Mail bekommst du eine zweite E-Mail. Bitte klick auch darin auf den Link, sonst kann ich
+			dir keine Neuigkeiten schicken.
+		</p>
 	</div>
 
 	<script>
@@ -629,5 +630,15 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 
 	.konto {
 		font-weight: bold;
+	}
+
+	.danke-neuigkeiten {
+		margin-top: 1.2em;
+		padding-top: 0.8em;
+		border-top: 1px solid #e8d98a;
+	}
+
+	.danke-neuigkeiten[hidden] {
+		display: none;
 	}
 </style>
