@@ -6,6 +6,7 @@
 // #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import Menge from '../../components/Menge.astro';
 import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
 const setsMitMotiven = sets.filter((t) => t.nrn.length);
 const sucheZeigen = false;
@@ -90,6 +91,9 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<button type="button" class="sortierung" data-richtung="neu" aria-label="Reihenfolge: neueste zuerst" title="Reihenfolge umkehren" hidden>↓ Neueste</button>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
+	{/* nur mit JavaScript (die Knöpfe gibt es ohne nicht) */}
+	<p class="will-hinweis" hidden>Aufkleber sind kostenlos: Mit <b>+</b> legst du sie in <a href="/will-haben/">„Will haben“</a> und bestellst sie dort.</p>
+	<script is:inline>document.querySelector('.will-hinweis').hidden = false;</script>
 
 	<ul class="raster">
 		{[...fertig].sort((a, b) => b.rang - a.rang).map((motiv) => (
@@ -112,6 +116,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 						{shopHellVon(motiv) && <i class="zeichen shop" data-shop={shopHellVon(motiv)} data-nr={motiv.kennung} data-ort="uebersicht-hell" title="Transparenter Hintergrund – im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, mit transparentem Hintergrund im Shop</b></i>}
 					</span>
 				</a>
+				{/* „Will haben“ (seit 2026-12-20): Aufkleber dieses Motivs auf die Merkliste, bestellt wird auf /will-haben/ */}
+				<div class="kachel-menge"><Menge nr={motiv.kennung} /></div>
 			</li>
 		))}
 		{entwuerfe.map((m) => (
@@ -437,6 +443,22 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 	.raster a:hover img {
 		transform: scale(1.04);
+	}
+
+	.kachel-menge {
+		display: flex;
+		justify-content: center;
+		margin-top: 0.4em;
+	}
+
+	.will-hinweis {
+		margin: 0 0 1em;
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	.will-hinweis[hidden] {
+		display: none;
 	}
 
 	.raster span {

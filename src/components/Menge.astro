@@ -1,0 +1,99 @@
+---
+// Mengenfeld „– 0 +“ für „Will haben“ (seit 2026-12-20): wie viele Aufkleber eines Motivs jemand möchte.
+// Gespeichert nur im Browser (src/scripts/will-haben.ts); ohne JavaScript unsichtbar.
+// `wort`: Beschriftung davor (Motivseite „Will haben“), auf den Kacheln der Übersicht ohne Wort.
+interface Props {
+	nr: string;
+	wort?: string;
+	gross?: boolean;
+}
+const { nr, wort, gross = false } = Astro.props;
+---
+
+<div class:list={['menge', { gross }]} data-nr={nr} role="group" aria-label={`Aufkleber von Motiv ${nr}: will haben`} hidden>
+	{wort && <span class="menge-wort" aria-hidden="true">{wort}</span>}
+	<button type="button" class="minus" aria-label={`Einen Aufkleber von Motiv ${nr} weniger`} title="Einen weniger">−</button>
+	<input type="text" inputmode="numeric" pattern="[0-9]*" value="0" maxlength="5" aria-label={`Anzahl Aufkleber von Motiv ${nr}`} />
+	<button type="button" class="plus" aria-label={`Einen Aufkleber von Motiv ${nr} mehr`} title="Einen mehr">+</button>
+</div>
+
+<script>
+	import { mengenfelder } from '../scripts/will-haben';
+	mengenfelder();
+</script>
+
+<style>
+	.menge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		font-size: 0.9rem;
+	}
+
+	.menge[hidden] {
+		display: none;
+	}
+
+	.menge-wort {
+		margin-right: 0.2em;
+		font-weight: bold;
+	}
+
+	.menge button {
+		display: grid;
+		place-items: center;
+		width: 1.9em;
+		height: 1.9em;
+		padding: 0;
+		border: 1px solid #bbbbbb;
+		border-radius: 50%;
+		background: #ffffff;
+		color: var(--text);
+		font: inherit;
+		font-size: 1.1em;
+		font-weight: bold;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.menge button:hover:not(:disabled) {
+		border-color: var(--rot);
+		color: var(--rot);
+	}
+
+	.menge button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.menge .plus {
+		border-color: var(--gold);
+		background: var(--gold);
+		color: var(--schwarz);
+	}
+
+	.menge .plus:hover {
+		filter: brightness(1.08);
+		color: var(--schwarz) !important;
+	}
+
+	.menge input {
+		width: 2.6em;
+		padding: 0.25em 0.2em;
+		border: 1px solid #bbbbbb;
+		border-radius: 6px;
+		background: #ffffff;
+		font: inherit;
+		font-weight: bold;
+		text-align: center;
+	}
+
+	/* sobald etwas gewählt ist, fällt die Zahl auf */
+	.menge.gewaehlt input {
+		border-color: var(--schwarz);
+	}
+
+	.menge.gross {
+		font-size: 1.05rem;
+	}
+</style>

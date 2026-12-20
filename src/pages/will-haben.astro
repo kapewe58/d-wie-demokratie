@@ -1,0 +1,602 @@
+---
+// „Will haben“ (seit 2026-12-20): Bestellseite für kostenlose Aufkleber, ersetzt die Sets.
+// Die Auswahl steht nur im Browser (localStorage 'will-haben', src/scripts/will-haben.ts); erst beim Absenden schickt
+// der Browser Auswahl und Adresse an die Lead Capture „Aufkleber-Bestellung“ im Intranet (EspoCRM). EspoCRM schickt die
+// Bestätigungsmail „Bestätigung Bestellung“ (Double-Opt-in); erst nach dem Klick darauf entsteht die Bestellung als Lead
+// (cArt 'Bestellung', cBestellung = Liste, cAnzahl = Gesamtzahl, cBestellstatus per Formel 'bestätigt', Klaus zugewiesen → Mail an Klaus).
+// Kein Bezahlsystem: Aufkleber und Porto schenkt Klaus; Spendenhinweis nur auf der Dankeseite (src/data/spenden.ts).
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Menge from '../components/Menge.astro';
+import { motive, ohneSchatten } from '../data/motive';
+import { spenden } from '../data/spenden';
+import reichstag from '../assets/flagge/1990-reichstag.jpg';
+
+const wasserzeichen = await getImage({ src: reichstag, width: 1000, format: 'webp' });
+const bestellUrl = 'https://intranet.d-wie-demokratie.de/api/v1/LeadCapture/1d2d3b0c4db67d16d241d997cca418d3';
+// Neuigkeiten: dieselbe CleverReach-Anmeldung wie im Kasten unten auf jeder Seite (src/components/SagEsWeiter.astro)
+const neuigkeitenUrl = 'https://flow.cleverreach.com/fl/22f14217-3d47-4f01-8b0f-ddcaf44718bf/confirm';
+const fertig = motive.filter((m) => !m.bald).sort((a, b) => b.rang - a.rang);
+const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
+---
+
+<Layout
+	title="Will haben – Aufkleber kostenlos bestellen – D wie Demokratie"
+	description="Such dir Aufkleber von D wie Demokratie aus und bestell sie kostenlos, auch das Porto ist geschenkt."
+	noindex={true}
+	teilen={false}
+>
+	<h1>Will haben</h1>
+
+	<div class="vor-dem-senden">
+		<p class="lead">
+			Hier siehst du die Aufkleber, die du ausgewählt hast. Sie sind kostenlos, auch das Porto übernehme ich.
+			Ich verschicke sie innerhalb Deutschlands.
+		</p>
+
+		<noscript>
+			<p class="hinweis-kasten">
+				Für „Will haben“ braucht dein Browser JavaScript. Du kannst mir aber auch einfach schreiben, welche Aufkleber
+				du möchtest: <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte">info@d-wie-demokratie.de</a>
+			</p>
+		</noscript>
+
+		<!-- alle Motive, das Skript zeigt nur die ausgewählten -->
+		<ul class="auswahl" aria-label="Deine Auswahl">
+			{fertig.map((m) => (
+				<li data-nr={m.kennung} data-name={m.name} hidden>
+					<a href={`/motive/${m.kennung}/`} class="bild">
+						<Image src={m.fassungen[0].bild!} alt="" width={96} widths={[96, 192]} sizes="96px" class={ohneSchatten.includes(m.nr) ? undefined : 'schatten'} loading="lazy" />
+					</a>
+					<div class="text">
+						<a href={`/motive/${m.kennung}/`}>Motiv {m.kennung}</a>
+						<span class="name">{m.name}</span>
+					</div>
+					<Menge nr={m.kennung} />
+				</li>
+			))}
+		</ul>
+		<p class="summe" aria-live="polite" hidden></p>
+		<p class="leer" hidden>
+			Noch nichts ausgewählt. Such dir bei den <a href="/motive/">Motiven</a> aus, was du haben willst: Mit <b>+</b> unter
+			einem Motiv kommt es hierher.
+		</p>
+		<p class="mehr" hidden><a href="/motive/">← Weitere Motive aussuchen</a></p>
+
+		<!-- Bestellformular: erscheint, sobald etwas ausgewählt ist -->
+		<form class="formular" data-ziel={bestellUrl} data-neuigkeiten={neuigkeitenUrl} hidden novalidate>
+			<h2>Wohin sollen die Aufkleber?</h2>
+			<div class="zeile zwei">
+				<label><span>Vorname<span class="muss" aria-hidden="true">*</span></span>
+					<input name="vorname" maxlength="100" autocomplete="given-name" required />
+				</label>
+				<label><span>Nachname<span class="muss" aria-hidden="true">*</span></span>
+					<input name="nachname" maxlength="100" autocomplete="family-name" required />
+				</label>
+			</div>
+			<label>Organisation
+				<span class="hinweis">Falls du für einen Verein, eine Schule, eine Initiative oder eine Firma bestellst.</span>
+				<input name="organisation" maxlength="150" autocomplete="organization" />
+			</label>
+			<label><span>Straße und Hausnummer<span class="muss" aria-hidden="true">*</span></span>
+				<input name="strasse" maxlength="150" autocomplete="street-address" required />
+			</label>
+			<div class="zeile plz">
+				<label><span>PLZ<span class="muss" aria-hidden="true">*</span></span>
+					<input name="plz" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required />
+				</label>
+				<label><span>Ort<span class="muss" aria-hidden="true">*</span></span>
+					<input name="ort" maxlength="100" autocomplete="address-level2" required />
+				</label>
+			</div>
+			<p class="land">Land: Deutschland</p>
+			<label><span>E-Mail-Adresse<span class="muss" aria-hidden="true">*</span></span>
+				<span class="hinweis">Für die Bestätigung deiner Bestellung.</span>
+				<input name="email" type="email" maxlength="150" autocomplete="email" required />
+			</label>
+			<label><span>Telefonnummer<span class="muss" aria-hidden="true">*</span></span>
+				<span class="hinweis">Nur für Rückfragen zu deiner Bestellung.</span>
+				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" required />
+			</label>
+			<label>Website
+				<input name="website" inputmode="url" maxlength="200" placeholder="z. B. meine-seite.de" autocomplete="url" />
+			</label>
+			<label>Möchtest du mir noch etwas sagen?
+				<span class="hinweis">z. B. wofür du die Aufkleber nutzt oder bis wann du sie brauchst.</span>
+				<textarea name="hinweis" rows="2" maxlength="1000"></textarea>
+			</label>
+
+			<!-- Falle für Spam-Programme, für Menschen unsichtbar (wie auf /verbuendete/) -->
+			<div class="falle" aria-hidden="true">
+				<input type="text" name="kx7_feld" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other" />
+			</div>
+
+			<label class="haken">
+				<input type="checkbox" name="neuigkeiten" />
+				<span>Ich möchte auch die <strong>Neuigkeiten per E-Mail</strong> bekommen (neue Motive und Neues von der Initiative). Dafür kommt eine eigene Bestätigungsmail; abmelden kann ich mich jederzeit.</span>
+			</label>
+			<label class="haken">
+				<input type="checkbox" name="einwilligung" required />
+				<span>Ich bin einverstanden, dass meine Angaben gespeichert werden, um mir die Aufkleber zu schicken und bei Fragen
+				anzurufen oder zu schreiben. Mehr in der <a href="/datenschutz/#bestellungen">Datenschutzerklärung</a>.<span class="muss" aria-hidden="true">*</span></span>
+			</label>
+
+			<p class="fehler" role="alert" hidden></p>
+			<button type="submit" class="absenden" style={`--wz-url: url(${wasserzeichen.src})`}>Kostenlos bestellen</button>
+			<div class="danach">
+				<p>Nach dem Klick geht es so weiter:</p>
+				<ol>
+					<li>Du bekommst eine E-Mail und bestätigst darin deine Bestellung.</li>
+					<li>Ich packe deine Aufkleber ein und schicke sie dir.</li>
+					<li>Sobald sie unterwegs sind, bekommst du noch eine kurze E-Mail.</li>
+				</ol>
+			</div>
+		</form>
+	</div>
+
+	<!-- Dankeseite (ersetzt Auswahl und Formular nach dem Absenden) -->
+	<div class="danke" role="status" hidden>
+		<p class="danke-titel"><strong>Fast geschafft!</strong></p>
+		<p>
+			Ich habe dir eine E-Mail geschickt. Bitte klick auf den Link darin, erst dann erreicht mich deine Bestellung.
+			Schau notfalls auch im Spam-Ordner nach.
+		</p>
+		<p class="danke-liste-titel">Deine Bestellung:</p>
+		<table class="danke-liste"><tbody></tbody></table>
+		{spenden.iban && (
+			<div class="spende">
+				<p>
+					Die Aufkleber sind gratis. Auch das Porto übernehme ich.<br />
+					Wenn du meine Initiative unterstützen möchtest, freue ich mich sehr über eine Spende.
+				</p>
+				<p class="konto">
+					{spenden.inhaber}<br />
+					IBAN: {ibanLesbar}<br />
+					Verwendungszweck: {spenden.verwendungszweck}
+				</p>
+			</div>
+		)}
+		<p><a href="/motive/">← Zurück zu den Motiven</a></p>
+	</div>
+
+	<script>
+		import { lesen, schreiben, summe } from '../scripts/will-haben';
+
+		const zeilen = [...document.querySelectorAll<HTMLLIElement>('.auswahl li')];
+		const summeZeile = document.querySelector<HTMLElement>('.summe')!;
+		const leer = document.querySelector<HTMLElement>('.leer')!;
+		const mehr = document.querySelector<HTMLElement>('.mehr')!;
+		const formular = document.querySelector<HTMLFormElement>('.formular')!;
+		const fehler = formular.querySelector<HTMLElement>('.fehler')!;
+		const knopf = formular.querySelector<HTMLButtonElement>('.absenden')!;
+		const geladen = Date.now();
+		let gesendet = false;
+
+		// nur Motive, die es (noch) gibt; offline genommene fallen still aus der Liste
+		const vorhanden = new Set(zeilen.map((z) => z.dataset.nr!));
+		const auswahl = () => Object.fromEntries(Object.entries(lesen()).filter(([nr]) => vorhanden.has(nr)));
+
+		const zeigen = () => {
+			if (gesendet) return;
+			const liste = auswahl();
+			const n = summe(liste);
+			// Reihenfolge wie auf /motive/ (neueste zuerst). Eine auf 0 gestellte Zeile bleibt blass stehen, bis die Seite neu
+			// geladen wird, damit man sie nach einem Verklicken mit + zurückholen kann
+			for (const z of zeilen) {
+				if ((liste[z.dataset.nr!] ?? 0) > 0) z.hidden = false;
+				z.classList.toggle('null', !(liste[z.dataset.nr!] > 0));
+			}
+			// „Insgesamt 18“: die Zahl steht genau unter den Anzahl-Feldern der Liste
+			const zahl = document.createElement('span');
+			zahl.className = 'summe-zahl';
+			zahl.textContent = String(n);
+			const wort = document.createElement('span');
+			wort.className = 'sr-only';
+			wort.textContent = ' Aufkleber';
+			zahl.append(wort);
+			summeZeile.replaceChildren('Insgesamt', zahl);
+			summeZeile.hidden = n === 0;
+			leer.hidden = n > 0 || zeilen.some((z) => !z.hidden);
+			mehr.hidden = n === 0;
+			formular.hidden = n === 0;
+		};
+		window.addEventListener('will-haben', zeigen);
+		zeigen();
+
+		// Text für das Intranet und die Mails: eine Zeile je Motiv („3 × Motiv 12 „Name““, Anzahl vorn, damit sie in
+		// den Mails untereinander steht; seit 2026-12-20, vorher „Motiv 12 „Name“: 3“), dann die Summe
+		const bestelltext = (liste: Record<string, number>) => {
+			const teile = zeilen
+				.filter((z) => liste[z.dataset.nr!] > 0)
+				.sort((a, b) => parseFloat(a.dataset.nr!) - parseFloat(b.dataset.nr!))
+				.map((z) => `${liste[z.dataset.nr!]} × Motiv ${z.dataset.nr} „${z.dataset.name}“`);
+			return [...teile, `Zusammen: ${summe(liste)} Aufkleber`].join('\n');
+		};
+
+		const fertig = (text: string) => {
+			gesendet = true;
+			document.querySelector<HTMLElement>('.vor-dem-senden')!.hidden = true;
+			const danke = document.querySelector<HTMLElement>('.danke')!;
+			// Bestellung als Tabelle: Motiv links, Anzahl rechtsbündig in eigener Spalte, Summe darunter
+			const tbody = danke.querySelector('.danke-liste tbody')!;
+			tbody.replaceChildren(
+				...text.split('\n').map((zeile) => {
+					const summe = zeile.startsWith('Zusammen: ');
+					const tr = document.createElement('tr');
+					if (summe) tr.className = 'summe';
+					const links = document.createElement('td');
+					const rechts = document.createElement('td');
+					if (summe) {
+						links.textContent = 'Zusammen (Aufkleber)';
+						rechts.textContent = zeile.replace(/^Zusammen: /, '').replace(/ Aufkleber$/, '');
+					} else {
+						const i = zeile.indexOf(' × ');
+						links.textContent = zeile.slice(i + 3);
+						rechts.textContent = zeile.slice(0, i);
+					}
+					tr.append(links, rechts);
+					return tr;
+				}),
+			);
+			danke.hidden = false;
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		};
+
+		formular.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			fehler.hidden = true;
+			if (!formular.checkValidity()) {
+				formular.reportValidity();
+				return;
+			}
+			const liste = auswahl();
+			if (summe(liste) === 0) return;
+			const d = new FormData(formular);
+			const wert = (n: string) => String(d.get(n) ?? '').trim();
+			const text = bestelltext(liste);
+			// Spam-Programme füllen die Falle aus oder schicken in Sekunden ab: so tun, als hätte es geklappt
+			const falle = wert('kx7_feld') ? 'feld' : Date.now() - geladen < 4000 ? 'zeit' : '';
+			if (falle) {
+				window.umami?.track('formular-falle', { formular: 'will-haben', grund: falle });
+				fertig(text);
+				return;
+			}
+			let website = wert('website');
+			if (website && !/^https?:\/\//i.test(website)) website = 'https://' + website;
+			const daten = {
+				cArt: 'Bestellung',
+				cBestellung: text,
+				cAnzahl: summe(liste),
+				firstName: wert('vorname'),
+				lastName: wert('nachname'),
+				accountName: wert('organisation'),
+				addressStreet: wert('strasse'),
+				addressPostalCode: wert('plz'),
+				addressCity: wert('ort'),
+				addressCountry: 'Deutschland',
+				emailAddress: wert('email'),
+				phoneNumber: wert('telefon'),
+				website,
+				description: wert('hinweis'),
+			};
+			knopf.disabled = true;
+			knopf.textContent = 'Wird gesendet …';
+			try {
+				const antwort = await fetch(formular.dataset.ziel!, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify(daten),
+				});
+				if (!antwort.ok) throw new Error(String(antwort.status));
+				// Neuigkeiten: an dieselbe CleverReach-Anmeldung wie der Kasten unten auf den Seiten (Antwort nicht lesbar,
+				// CleverReach schickt die Bestätigungsmail selbst); ein Fehler hier stört die Bestellung nicht
+				if (d.get('neuigkeiten') === 'on') {
+					try {
+						await fetch(formular.dataset.neuigkeiten!, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email: wert('email') }) });
+						window.umami?.track('neuigkeiten-anmelden', { ort: 'will-haben' });
+					} catch {
+						/* egal */
+					}
+				}
+				window.umami?.track('will-haben-bestellen', { aufkleber: summe(liste), motive: Object.keys(liste).length });
+				schreiben({});
+				fertig(text);
+			} catch {
+				fehler.textContent = 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal oder schreib mir an info@d-wie-demokratie.de.';
+				fehler.hidden = false;
+			} finally {
+				knopf.disabled = false;
+				knopf.textContent = 'Kostenlos bestellen';
+			}
+		});
+	</script>
+</Layout>
+
+<style>
+	.vor-dem-senden[hidden],
+	.danke[hidden],
+	.auswahl li[hidden],
+	.summe[hidden],
+	.leer[hidden],
+	.mehr[hidden],
+	.formular[hidden],
+	.formular [hidden] {
+		display: none !important;
+	}
+
+	.hinweis-kasten {
+		padding: 0.8em 1em;
+		border-left: 4px solid var(--gold);
+		background: #fff8d6;
+	}
+
+	/* Auswahl: Bild, Name, Mengenfeld */
+	.auswahl {
+		margin: 1.2em 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.auswahl li {
+		display: grid;
+		grid-template-columns: 64px 1fr auto;
+		align-items: center;
+		gap: 0.8em;
+		padding: 0.6em 0;
+		border-bottom: 1px solid #e5e5e5;
+	}
+
+	.auswahl li:first-child {
+		border-top: 1px solid #e5e5e5;
+	}
+
+	/* auf 0 gestellt: bleibt bis zum nächsten Laden blass stehen, so lässt es sich mit + zurückholen */
+	.auswahl li.null {
+		opacity: 0.45;
+	}
+
+	.auswahl .bild img {
+		display: block;
+		width: 64px;
+		height: 64px;
+		object-fit: contain;
+	}
+
+	.auswahl img.schatten {
+		filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.25));
+	}
+
+	.auswahl .text {
+		display: grid;
+		min-width: 0;
+	}
+
+	.auswahl .text a {
+		color: var(--grau);
+		font-size: 0.85rem;
+	}
+
+	.auswahl .name {
+		font-weight: bold;
+		overflow-wrap: anywhere;
+	}
+
+	.summe {
+		display: flex;
+		justify-content: flex-end;
+		align-items: baseline;
+		margin: 0.8em 0 0;
+		font-weight: bold;
+	}
+
+	/* Maße wie das Anzahl-Feld in Menge.astro (0.9rem, Feld 2.6em, rechts davon Abstand 0.3em + Plus-Knopf 1.9em × 1.1),
+	   damit die Summe genau unter den Zahlen steht */
+	.summe :global(.summe-zahl) {
+		width: calc(2.6 * 0.9rem);
+		margin-right: calc((0.3 + 1.9 * 1.1) * 0.9rem);
+		text-align: center;
+	}
+
+	.mehr {
+		margin: 0.4em 0 0;
+		font-size: 0.9rem;
+	}
+
+	/* Formular: Aussehen wie auf /verbuendete/ */
+	.formular {
+		display: grid;
+		gap: 1em;
+		margin: 2em 0 1.2em;
+	}
+
+	.formular h2 {
+		margin: 0;
+	}
+
+	.formular label {
+		display: grid;
+		gap: 0.3em;
+		font-weight: bold;
+	}
+
+	.formular input:not([type='checkbox']),
+	.formular textarea {
+		width: 100%;
+		box-sizing: border-box;
+		padding: 0.6em 0.8em;
+		border: 1px solid #999999;
+		border-radius: 6px;
+		background: #ffffff;
+		font: inherit;
+		font-weight: normal;
+	}
+
+	.formular textarea {
+		resize: vertical;
+	}
+
+	.zeile {
+		display: grid;
+		gap: 1em;
+	}
+
+	.zeile.zwei {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.zeile.plz {
+		grid-template-columns: 6.5em 1fr;
+	}
+
+	@media (max-width: 420px) {
+		.zeile.zwei {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.land {
+		margin: -0.4em 0 0;
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	.formular .haken {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5em;
+		font-weight: normal;
+	}
+
+	.haken input {
+		margin-top: 0.3em;
+		flex-shrink: 0;
+	}
+
+	.muss {
+		margin-left: 0.1em;
+		color: var(--schwarz);
+	}
+
+	.hinweis {
+		color: var(--grau);
+		font-size: 0.9rem;
+		font-weight: normal;
+	}
+
+	.falle {
+		display: none;
+	}
+
+	.fehler {
+		margin: 0;
+		color: var(--rot);
+		font-weight: bold;
+	}
+
+	/* gelber Knopf mit Wasserzeichen wie „Formular absenden“ auf /verbuendete/ */
+	.absenden {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		display: block;
+		width: 100%;
+		padding: 0.6em 0.8em;
+		border: 0;
+		border-radius: 6px;
+		background: var(--gold);
+		color: var(--schwarz);
+		font-family: inherit;
+		font-size: clamp(1.15rem, 5vw, 1.7rem);
+		font-weight: bold;
+		line-height: 1.25;
+		cursor: pointer;
+	}
+
+	.absenden::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--wz-url) center 85% / max(100%, 435px) auto no-repeat;
+		filter: grayscale(1) contrast(1.1);
+		opacity: 0.25;
+		mix-blend-mode: luminosity;
+		pointer-events: none;
+	}
+
+	@media (hover: hover) {
+		.absenden:hover {
+			filter: brightness(1.15);
+		}
+	}
+
+	.absenden:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	.danach {
+		color: var(--grau);
+		font-size: 0.9rem;
+	}
+
+	.danach p {
+		margin: 0 0 0.3em;
+	}
+
+	.danach ol {
+		margin: 0;
+		padding-left: 1.4em;
+	}
+
+	/* Dankeseite */
+	.danke {
+		padding: 1em 1.2em;
+		border-radius: 6px;
+		background: #fff8d6;
+	}
+
+	.danke-titel {
+		margin-top: 0;
+		font-size: 1.3rem;
+	}
+
+	.danke-liste-titel {
+		margin-bottom: 0.2em;
+		font-weight: bold;
+	}
+
+	.danke-liste {
+		border-collapse: collapse;
+	}
+
+	/* Zeilen entstehen per Skript, deshalb :global (Astro-Stile gelten sonst nur für Vorlagen-HTML) */
+	.danke-liste :global(td) {
+		padding: 0.1em 0;
+		vertical-align: top;
+	}
+
+	/* Anzahl in eigener Spalte, rechtsbündig, Ziffern gleich breit */
+	.danke-liste :global(td:last-child) {
+		padding-left: 1.2em;
+		text-align: right;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.danke-liste :global(.summe td) {
+		padding-top: 0.3em;
+		border-top: 1px solid #e8d98a;
+		font-weight: bold;
+	}
+
+	.spende {
+		margin-top: 1.2em;
+		padding-top: 0.8em;
+		border-top: 1px solid #e8d98a;
+	}
+
+	.konto {
+		font-weight: bold;
+	}
+</style>

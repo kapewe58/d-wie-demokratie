@@ -422,7 +422,9 @@ export const themen = [
 // Der Filter „Hitparade“ wurde am 2026-12-19 entfernt (alte Links ?thema=hitparade zeigen einfach alle Motive).
 export const sets = [
 	// Seit 2026-12-20 nur noch 12 Motive (die in der Wirkungsmatrix grün markierten; 23, 19, 25, 50 und danach 27, 29, 45, 48, 51, 54, 55, 57 offline): ein Set mit allen 12.
-	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '7', '10', '12', '13', '16', '17', '46', '53', '58', '59'] },
+	// Seit 2026-12-20 (später am Tag) gibt es keine Sets mehr: Aufkleber werden einzeln über „Will haben“ (/will-haben/) bestellt.
+	// Die Listen bleiben leer, damit der Mechanismus (Chips, Blättern im Set) bei Bedarf zurückkommen kann.
+	{ id: 'set-1', name: 'Set 1', nrn: [] as string[] },
 	{ id: 'set-2', name: 'Set 2', nrn: [] as string[] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
 	// Seit dem Offline-Nehmen von Motiv 6 (19.12.2026) leer: Chip ausgeblendet, FAQ nennt zwei Sets; beim nächsten neuen Motiv wieder füllen und FAQ anpassen.

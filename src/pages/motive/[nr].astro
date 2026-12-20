@@ -6,6 +6,7 @@ import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenZeigen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
+import Menge from '../../components/Menge.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
 
 export async function getStaticPaths() {
@@ -98,6 +99,11 @@ const klein = (name?: string) =>
 				<span>Motiv {motiv.kennung}</span>
 				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
 			</nav>
+			{/* „Will haben“ (seit 2026-12-20): Aufkleber dieses Motivs auf die Merkliste (in jeder Fassung dasselbe Feld, sie gleichen sich ab) */}
+			<div class="will-zeile">
+				<Menge nr={motiv.kennung} wort="Will haben" gross />
+				<a class="will-link" href="/will-haben/">Aufkleber, kostenlos</a>
+			</div>
 			{/* Fassungen umschalten, mittig unter „‹ Motiv N ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript); neben jedem
 			    Textknopf ein rundes T-Shirt, das direkt die Produkte dieser Fassung im Shop öffnet (grau = für alle, weiß = für helle
 			    Produkte; seit 2026-12-09 statt des gelben Knopfs „Motiv im Non-Profit-Shop ansehen“) */}
@@ -464,6 +470,25 @@ const klein = (name?: string) =>
 
 	.angaben a {
 		color: inherit;
+	}
+
+	.will-zeile {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4em 0.8em;
+		margin-top: 0.7em;
+	}
+
+	/* der Link nur, wenn das Mengenfeld da ist (ohne JavaScript bleibt es verborgen) */
+	.will-zeile:has(.menge[hidden]) {
+		display: none;
+	}
+
+	.will-link {
+		color: var(--grau);
+		font-size: 0.9rem;
 	}
 
 	.motiv-pfeile {

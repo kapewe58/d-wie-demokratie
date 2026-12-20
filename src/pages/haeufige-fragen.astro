@@ -6,6 +6,8 @@ import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
 import { shopStart } from '../data/motive';
 import { anzahlAntworten } from '../data/fragen';
+import { spenden } from '../data/spenden';
+const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
 // Filter-Knöpfe wie in der Galerie: jede Frage hat data-kategorie; /haeufige-fragen/?kategorie=shop zeigt nur diese
 const kategorien = [
 	{ id: '', name: 'Alle' },
@@ -46,19 +48,19 @@ const kategorien = [
 				</div>
 			</div>
 			<p>
-				Wir schenken dir Aufkleber mit unseren Motiven. Das gilt für dich allein genauso wie für deinen Verein, deine Schule, deine Initiative oder deine Firma.
+				Ich schenke dir Aufkleber mit meinen Motiven. Das gilt für dich allein genauso wie für deinen Verein, deine Schule, deine Initiative oder deine Firma.
 			</p>
-			{/* seit 2026-12-18: aus organisatorischen Gründen nur noch Sets, keine einzelnen Motive; Sets in src/data/motive.ts */}
+			{/* seit 2026-12-20: Einzelbestellung über „Will haben“ statt Sets (Sets vom 18.12. bis 20.12.2026) */}
 			<p>
-				Aus organisatorischen Gründen verschicken wir die Aufkleber normalerweise nur noch als Set.
-				Es gibt ein <a href="/motive/">Set mit allen 12 Motiven</a>.
-				Schreib, wie viele Sets du möchtest und an welche Adresse wir sie schicken sollen.
-				Wenn von einem Motiv viele Aufkleber gewünscht werden, z.&nbsp;B. zum Einlegen in eine Zeitschrift, versenden wir gerne auch diese.
+				Such dir bei den <a href="/motive/">Motiven</a> aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
+				einem Motiv legst du sie in <a href="/will-haben/">„Will haben“</a>. Dort gibst du deine Adresse an und bestellst.
+				Die Aufkleber und das Porto sind kostenlos. Ich verschicke innerhalb Deutschlands.
 			</p>
 			<p>
 				Du kannst die Aufkleber an Familie und Freunde weitergeben, bei Demos, Infoständen und Festen verteilen, in euren Räumen auslegen oder eurer Zeitschrift beilegen. Abdrucken darfst du die Motive natürlich sowieso.
-				Schreib einfach an <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">info@d-wie-demokratie.de</a>
+				Für sehr große Mengen, z.&nbsp;B. zum Einlegen in eine Zeitschrift, schreib mir am besten vorher an <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">info@d-wie-demokratie.de</a>.
 			</p>
+			<p><a href="#spenden">Über Spenden freue ich mich.</a></p>
 		</details>
 		<details data-kategorie="shop" id="shop">
 			<summary><h2>Kann ich T-Shirts mit den Motiven kaufen?</h2></summary>
@@ -233,7 +235,7 @@ const kategorien = [
 		</details>
 
 		<details data-kategorie="motive" id="humor">
-			<summary><h2>Fehlt es manchen Motiven wie „Drei Entchen für die Demokratie“ nicht am nötigen Ernst?</h2></summary>
+			<summary><h2>Fehlt es manchen Motiven am nötigen Ernst?</h2></summary>
 
 			<p>
 				Dass wir entspannt, locker, humorvoll und auch ein bisschen selbstironisch sein können, macht unsere
@@ -245,7 +247,7 @@ const kategorien = [
 			</p>
 
 			<p>
-				Lachen ist gesund. Und wenn die drei kleinen Entchen Menschen zum Schmunzeln bringen und sie dieses positive
+				Lachen ist gesund. Und wenn manche Motive Menschen zum Schmunzeln bringen und sie dieses positive
 				Gefühl mit unserer Demokratie verbinden – umso besser!
 			</p>
 		</details>
@@ -296,17 +298,25 @@ const kategorien = [
 		<details data-kategorie="allgemein" id="spenden">
 			<summary><h2>Nimmt d-wie-demokratie.de Spenden entgegen?</h2></summary>
 		<p>
-			<strong>Bald ja.</strong> Weil ich bisher keine Spenden annehme, wurde ich mehrfach gefragt, ob ich denn zu den
-			„Millionären gegen Rechts“ gehöre. Das würde mich sehr freuen, und ich musste sehr darüber lachen.
+			<strong>Ja.</strong> Weil ich lange keine Spenden angenommen habe, wurde ich mehrfach gefragt, ob ich denn zu den
+			„Millionären gegen Rechts“ gehöre.
 		</p>
 		<p>
 			Tatsächlich wollte ich keine Einnahmen, damit ich auf keinen Fall Steuererklärungen dafür abgeben muss. So gern
 			ich Aufkleber gestalte, so ungern beschäftige ich mich mit Steuerkram. Inzwischen habe ich mit meinem
-			Steuerberater gesprochen, und er hat grünes Licht gegeben. Deshalb nehme ich demnächst auch Spenden an. Sie
-			fließen zu 100 % in den Druck und den Versand der Aufkleber.
+			Steuerberater gesprochen, und er hat grünes Licht gegeben. Deshalb nehme ich jetzt auch Spenden an. Sie
+			fließen zu 100 % in den Druck und den Versand der Aufkleber. Eine Spendenquittung kann ich leider nicht
+			ausstellen.
 		</p>
+		{spenden.iban && (
+			<p class="konto">
+				{spenden.inhaber}<br />
+				IBAN: {ibanLesbar}<br />
+				Verwendungszweck: {spenden.verwendungszweck}
+			</p>
+		)}
 		<p>
-			Gewinn will ich damit nicht machen: d-wie-demokratie.de verfolgt ausschließlich ideelle Ziele. Auch am
+			Gewinn will und werde ich keinen machen: d-wie-demokratie.de verfolgt ausschließlich ideelle Ziele. Auch am
 			<a href="#shop">Shop</a> verdiene ich nichts. Er ist als Non-Profit-Shop eingerichtet, du zahlst nur den Preis
 			von Spreadshirt, ohne Aufschlag für mich.
 		</p>
@@ -411,6 +421,13 @@ const kategorien = [
 </Layout>
 
 <style>
+	/* Spendenkonto in #spenden (seit 2026-12-20) */
+	.konto {
+		font-weight: bold;
+		padding-left: 0.8em;
+		border-left: 3px solid var(--gold);
+	}
+
 	/* Porträt rechts in den Text eingebettet; die Zeilen folgen dem Kreis */
 	.portrait {
 		float: right;

@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://d-wie-demokratie.de',
 	// die Statistik-Einstellung und die Weiterleitungen /jobs/ und /flagge-zeigen/ gehören nicht in Suchmaschinen
-	integrations: [sitemap({ filter: (seite) => !seite.includes('/statistik/') && !seite.includes('/jobs/') && !seite.includes('/flagge-zeigen/') && !seite.includes('/motiv-einreichen/') && !seite.includes('/galerie/') && !seite.includes('/mitmachen/') && !seite.includes('/unterstuetzen/') && !seite.includes('/unterstuetzer/') })],
+	integrations: [sitemap({ filter: (seite) => !seite.includes('/statistik/') && !seite.includes('/will-haben/') && !seite.includes('/jobs/') && !seite.includes('/flagge-zeigen/') && !seite.includes('/motiv-einreichen/') && !seite.includes('/galerie/') && !seite.includes('/mitmachen/') && !seite.includes('/unterstuetzen/') && !seite.includes('/unterstuetzer/') })],
 	// alte Adressen der Seite, damit bestehende Links weiter funktionieren
 	redirects: {
 		'/ueber-uns': '/haeufige-fragen',

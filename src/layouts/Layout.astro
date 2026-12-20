@@ -44,7 +44,9 @@ const menueKlein = [
 	{ href: '/impressum/', text: 'Impressum' },
 	{ href: '/datenschutz/', text: 'Datenschutz' },
 ];
-const ohneReiter = !reiter.some((r) => (r === '/' ? pfad === '/' : pfad.startsWith(r)));
+// „Will haben“ (seit 2026-12-20): eigener Reiter, nur sichtbar, wenn etwas auf der Merkliste steht (oder man auf der Seite ist)
+const aufWillHaben = pfad.startsWith('/will-haben');
+const ohneReiter = !aufWillHaben && !reiter.some((r) => (r === '/' ? pfad === '/' : pfad.startsWith(r)));
 // Seiten ohne eigenen Reiter, die im Menü stehen, bekommen einen Reiter für die aktuelle Seite: am Computer hinter
 // „Motive“, auf dem Handy statt „Motive“ (beides passt dort nicht). Namen: `kurz` am Computer,
 // `handy` auf dem Handy, sonst `text`. Nicht im Wischen zwischen den Reitern.
@@ -159,7 +161,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		<header class="kopf">
 			<div class="flagge" aria-hidden="true"></div>
 			<div class="leiste">
-				<nav aria-label="Hauptnavigation" class:list={{ 'mit-aktuell': aktuell }}>
+				<nav aria-label="Hauptnavigation" class:list={{ 'mit-aktuell': aktuell, 'auf-flagge': pfad.startsWith('/geschichte-unserer-flagge') }}>
 					<a href="/" class="logo" aria-current={pfad === '/' ? 'page' : undefined} aria-label="Startseite">
 						<Image src={logo} alt="" width={40} densities={[1, 2, 3]} loading="eager" />
 					</a>
@@ -169,6 +171,8 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						<span class="zahl">{anzahlMotive} </span>Motive
 					</a>
 					<a href="/geschichte-unserer-flagge/" class="flagge-jahre" title={`${flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`} aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}><span aria-hidden="true"><span class="flagge-zahl">{flaggeJahre}</span> Jahre</span><span class="sr-only">{flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></a>
+					{/* „Will haben 7“: Zahl = Aufkleber auf der Merkliste (localStorage, Skript unten); ohne Auswahl verborgen */}
+					<a href="/will-haben/" class="will-reiter" hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}>Will haben<span class="will-zahl"></span></a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -185,6 +189,31 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						a.querySelector('.flagge-zahl').textContent = n;
 						a.querySelector('.sr-only').textContent = n + ' Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge';
 						a.title = a.querySelector('.sr-only').textContent;
+					})();
+					// „Will haben 7“: Reiter zeigen, sobald Aufkleber auf der Merkliste stehen (src/scripts/will-haben.ts meldet Änderungen)
+					(function () {
+						var a = document.querySelector('.will-reiter');
+						if (!a) return;
+						var hier = a.getAttribute('aria-current') === 'page';
+						function zaehlen() {
+							var n = 0;
+							try {
+								var o = JSON.parse(localStorage.getItem('will-haben') || '{}');
+								for (var k in o) {
+									var m = Math.floor(Number(o[k]));
+									if (m > 0) n += m;
+								}
+							} catch (e) {}
+							a.querySelector('.will-zahl').textContent = n > 0 ? ' ' + n : '';
+							a.hidden = !(n > 0 || hier);
+							a.parentNode.classList.toggle('mit-will', !a.hidden);
+							a.setAttribute('aria-label', n > 0 ? 'Will haben: ' + n + ' Aufkleber' : 'Will haben');
+						}
+						zaehlen();
+						window.addEventListener('will-haben', zaehlen);
+						window.addEventListener('storage', function (e) {
+							if (e.key === 'will-haben') zaehlen();
+						});
 					})();
 				</script>
 
@@ -622,6 +651,30 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 	@media (max-width: 699px) {
 		.nicht-am-handy {
 			display: none;
+		}
+	}
+
+	/* „Will haben 7“ (seit 2026-12-20) */
+	nav .will-reiter[hidden] {
+		display: none;
+	}
+
+	/* „Will haben“ ersetzt „211 Jahre“ auf allen Breiten (Klaus, 2026-12-20; die Geschichte bleibt im Menü ☰),
+	   außer man ist gerade auf der Flaggen-Seite: dort bleibt „211 Jahre“ als aktueller Reiter */
+	.mit-will .flagge-jahre:not([aria-current]) {
+		display: none;
+	}
+
+	/* auf der Flaggen-Seite weicht auf Handys stattdessen „Motive“ (bleibt im Menü) */
+	@media (max-width: 479px) {
+		.mit-will.auf-flagge a[href='/motive/'] {
+			display: none;
+		}
+	}
+
+	@media (max-width: 345px) {
+		.mit-will.mit-aktuell {
+			gap: 0.15em;
 		}
 	}
 
