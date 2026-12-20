@@ -7,6 +7,9 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
+const setsMitMotiven = sets.filter((t) => t.nrn.length);
+const sucheZeigen = false;
+const chipsZeigen = themenZeigen || setsMitMotiven.length > 1;
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
@@ -59,7 +62,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			else if (['#herunterladen', '#shop', '#buttons'].includes(h)) location.replace('/haeufige-fragen/' + h);
 		})();
 	</script>
-	<h1>Unsere Motive</h1>
+	<h1>{fertig.length} Motive</h1>
 	<p class="lead links">
 		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
 		<a class="lang" href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
@@ -67,17 +70,19 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<a href="/haeufige-fragen/#buttons">Buttons selbst machen</a>
 	</p>
 
-	<label class="suche">
+	{/* Suchfeld seit 2026-12-20 auf Klaus' Wunsch ausgeblendet (nur noch 12 Motive); sucheZeigen = true holt es zurück, das Skript kommt ohne Feld aus */}
+	{sucheZeigen && <label class="suche">
 		<span class="sr-only">Motive durchsuchen</span>
 		<input type="search" placeholder={`${fertig.length} Motive durchsuchen …`} autocomplete="off" />
 		<button type="button" class="leeren" aria-label="Suche löschen" title="Suche löschen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
-	</label>
+	</label>}
 	<!-- Themen: ein Klick zeigt nur dieses Thema (zusammen mit der Suche); ohne JavaScript Links mit ?thema=.
 	     Rechts daneben ein Knopf für die Reihenfolge (↓ Neueste / ↑ Älteste), nur mit JavaScript -->
 	<div class="leiste">
 		<nav class="themen" aria-label="Themen">
-			<a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>
-			{sets.filter((t) => t.nrn.length).map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
+			{/* seit 2026-12-20 (nur noch ein Set mit allen 12 Motiven) auf Klaus' Wunsch ohne „Alle Motive“ und „Set 1“: die Knöpfe erscheinen nur, wenn es mehr als ein Set oder Themen gibt */}
+			{chipsZeigen && <a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>}
+			{chipsZeigen && setsMitMotiven.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
 			{themenZeigen && themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
 			))}
@@ -138,7 +143,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		const themenLinks = [...document.querySelectorAll('.themen a')];
 		let thema = '';
 		const filtern = () => {
-			const q = einfach(feld.value.trim());
+			const q = feld ? einfach(feld.value.trim()) : '';
 			let n = 0;
 			for (const k of kacheln) {
 				const imThema = !thema || k.dataset.themen.split(' ').includes(thema);
@@ -150,7 +155,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			zaehler.textContent = q ? `${n} von ${gesamt} Motiven` : `${gesamt} Motive`;
 			zaehler.hidden = !q && !thema;
 			const themaName = thema ? themenLinks.find((a) => a.dataset.thema === thema).textContent.trim() : '';
-			feld.placeholder = thema ? `${gesamt} Motive in „${themaName}“ durchsuchen …` : `${gesamt} Motive durchsuchen …`;
+			if (feld) feld.placeholder = thema ? `${gesamt} Motive in „${themaName}“ durchsuchen …` : `${gesamt} Motive durchsuchen …`;
 			nichts.hidden = n > 0;
 			themenLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.thema === thema)));
 			const url = new URL(location.href);
@@ -173,7 +178,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 		});
 		const startThema = new URL(location.href).searchParams.get('thema');
 		if (startThema && themenLinks.some((a) => a.dataset.thema === startThema)) { thema = startThema; filtern(); }
-		// × rechts im Suchfeld, sobald etwas drinsteht: leert die Suche
+		// × rechts im Suchfeld, sobald etwas drinsteht: leert die Suche (nur wenn das Suchfeld gezeigt wird)
+		if (feld) {
 		const leeren = document.querySelector('.leeren');
 		const kreuz = () => (leeren.hidden = !feld.value);
 		leeren.addEventListener('click', () => {
@@ -190,6 +196,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 		});
 		const start = new URL(location.href).searchParams.get('suche');
 		if (start) { feld.value = start; kreuz(); filtern(); }
+		}
 
 		// Reihenfolge: ein Knopf wechselt zwischen „↓ Neueste“ und „↑ Älteste“, Wahl bleibt im Browser gespeichert
 		const sortieren = (richtung) => {

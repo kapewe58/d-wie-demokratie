@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
 import { shopStart } from '../data/motive';
+import { anzahlAntworten } from '../data/fragen';
 // Filter-Knöpfe wie in der Galerie: jede Frage hat data-kategorie; /haeufige-fragen/?kategorie=shop zeigt nur diese
 const kategorien = [
 	{ id: '', name: 'Alle' },
@@ -18,7 +19,7 @@ const kategorien = [
 	title="Häufige Fragen – D wie Demokratie"
 	description="Häufige Fragen zu d-wie-demokratie.de: wer hinter der Initiative steckt, warum es unsere Motive gibt, wie du sie herunterlädst oder im Non-Profit-Shop bestellst."
 >
-	<h1>Wir geben Antworten</h1>
+	<h1>{anzahlAntworten} Antworten</h1>
 
 	<nav class="kategorien" aria-label="Fragen filtern">
 		{kategorien.map((k) => (
@@ -49,9 +50,9 @@ const kategorien = [
 			</p>
 			{/* seit 2026-12-18: aus organisatorischen Gründen nur noch Sets, keine einzelnen Motive; Sets in src/data/motive.ts */}
 			<p>
-				Aus organisatorischen Gründen verschicken wir die Aufkleber normalerweise nur noch als Sets.
-				Es gibt zwei Sets mit je 12 Motiven: <a href="/motive/?thema=set-1">Set&nbsp;1</a> und <a href="/motive/?thema=set-2">Set&nbsp;2</a>.
-				Schreib, von welchem Set du wie viele möchtest und an welche Adresse wir sie schicken sollen.
+				Aus organisatorischen Gründen verschicken wir die Aufkleber normalerweise nur noch als Set.
+				Es gibt ein <a href="/motive/">Set mit allen 12 Motiven</a>.
+				Schreib, wie viele Sets du möchtest und an welche Adresse wir sie schicken sollen.
 				Wenn von einem Motiv viele Aufkleber gewünscht werden, z.&nbsp;B. zum Einlegen in eine Zeitschrift, versenden wir gerne auch diese.
 			</p>
 			<p>

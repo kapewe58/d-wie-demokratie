@@ -524,7 +524,8 @@ const alleBilder = [
 	title="Kleine Geschichte unserer Flagge – D wie Demokratie"
 	description="Von der Freiheitsbewegung bis zum Grundgesetz: die Geschichte von Schwarz-Rot-Gold in acht Stationen, bis heute."
 >
-	<h1>Kleine Geschichte unserer Flagge</h1>
+	{/* seit 2026-12-20 auf Klaus' Wunsch „211 Jahre“ wie im Reiter (Jahre seit 1815, im Browser aktuell gehalten); Vorleser hören den vollen Titel */}
+	<h1><span aria-hidden="true"><span class="seit-1815">{vorJahren('1815')}</span> Jahre</span><span class="sr-only">{vorJahren('1815')} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></h1>
 
 	<p class="lead">
 		Unsere Farben Schwarz-Rot-Gold verdanken wir Menschen, die für die Einheit Deutschlands, für Freiheit,
@@ -704,6 +705,9 @@ const alleBilder = [
 	}
 
 	const jetzt = new Date().getFullYear();
+	for (const el of document.querySelectorAll<HTMLElement>('.seit-1815')) el.textContent = String(jetzt - 1815);
+	const h1Vorlesen = document.querySelector<HTMLElement>('h1 .sr-only');
+	if (h1Vorlesen) h1Vorlesen.textContent = `${jetzt - 1815} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`;
 	for (const el of document.querySelectorAll<HTMLElement>('.vor')) {
 		const n = jetzt - Number(el.dataset.jahr);
 		el.textContent = n <= 0 ? '– in diesem Jahr' : n === 1 ? '– vor einem Jahr' : `– vor ${n} Jahren`;

@@ -216,157 +216,7 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361049168', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
-	{
-		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 19 – Wir bleiben Demokraten“; Shop folgt.
-		// 2026-12-06 Text geändert: vorher „Wir bleiben Demokraten“ (Arbeitsdatei: Motiv 19 – Wir sind Demokraten/19-wir-sind-demokraten.af)
-		nr: 19,
-		name: 'Wir sind Demokraten',
-		themen: ['wer-ist-demokrat'],
-		stichwoerter: ['Wir', 'Demokraten', 'Demokrat', 'sind', 'Bekenntnis', 'Standhaft', 'Spruch', 'Schriftzug', 'Text', 'Haltung', 'Mut', 'Zivilcourage', 'Zusammenhalt', 'D'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und ohne KI in Affinity gesetzt, in den Farben unserer Flagge.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Lange dachte ich, das müsse man nicht extra sagen. Heute finde ich: Man muss es sagen, laut und sichtbar.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: '„WIR SIND DEMOKRATEN“ in großer, gerader Schrift auf drei Zeilen: „WIR“ in Schwarz, „SIND“ in Rot und „DEMOKRATEN“ in Gold. Darunter ein großes D in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062319', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062287', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
-		],
-	},
-	{
-		// Wieder online am 04.12.2026: neue weiße und transparente Fassung mit blauen Pfeilen; Shop folgt.
-		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite, nur noch ein blauer Pfeil oben
-		// (Arbeitsdatei: Motiv 23 – Wähle nicht blau/23-waehle-nicht-blau.af)
-		nr: 23,
-		name: 'Wähle nicht blauäugig!',
-		themen: ['klare-kante'],
-		stichwoerter: ['Wählen', 'Wahl', 'Wahlen', 'blauäugig', 'Blau', 'Pfeile', 'Geschichte', 'Erinnern', 'Nie wieder', 'Spruch', 'Haltung', 'Mut', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/23/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Blauäugig heißt naiv. Bevor wir unser Kreuz machen, lohnt sich ein Blick zurück: Als in Deutschland das letzte Mal eine Partei an die Macht kam, die die Demokratie verachtete, endete es in Diktatur und Krieg.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: '„Wähle nicht BLAUÄUGIG“ in großer, schwarzer Schrift auf zwei Zeilen, „BLAU“ in Hellblau. Darunter „Was war beim letzten Mal?“ in schwarzer Kursivschrift. Darüber ein gebogener blauer Pfeil, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz und hellblau.' },
-		],
-	},
-	{
-		// Neue Fassungen vom 04.12.2026: blaue Pfeile, weißer bzw. transparenter Hintergrund; Shop seit 09.12.2026 nur hell (361068191), weiß 361068283 wird noch von Spreadshirt geprüft.
-		// 2026-12-14 neue Fassung mit QR-Code zur Motivseite: nur noch ein blauer Pfeil oben, dazu rot „ABER“; Shop-Link
-		// (361068191 zeigt die alte Fassung) entfernt. (Arbeitsdatei: Motiv 25 – Demokratisch gewählt/demokratisch-gewaehlt.af)
-		nr: 25,
-		name: 'Demokratisch gewählt / undemokratische Ziele',
-		themen: ['klare-kante'],
-		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeil', 'aber', 'Haltung', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/25/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und mit dem QR-Code in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Auch Hitler kam 1933 nicht durch einen Putsch an die Macht, sondern weil seine Partei die stärkste im Reichstag war und Konservative ihn zum Reichskanzler machten. Wenige Monate später war die Demokratie abgeschafft. Wer gewählt ist, ist deshalb noch lange kein Demokrat.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: '„Demokratisch gewählt ABER undemokratische Ziele“ in schwarzer, fetter Schrift auf fünf Zeilen, „ABER“ in Rot, darüber ein gebogener blauer Pfeil. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
-		],
-	},
-	{
-		// Neue weiße und transparente Fassungen vom 04.12.2026 aus „Motiv 27 – Hassen macht dumm“; Shop folgt.
-		// 2026-12-06 Titel geändert: vorher „Hassen macht dumm!“ (Arbeitsdatei: Motiv 27 – Hassen macht blind/hassen-macht-blind.af); QR-Code unverändert
-		nr: 27,
-		name: 'Hassen macht blind!',
-		themen: ['klare-kante'],
-		stichwoerter: ['Hass', 'Hassen', 'Hetze', 'Blind', 'Blindheit', 'Nachdenken', 'QR-Code', 'Sprechblase', 'Ausrufezeichen', 'Haltung'],
-		qr: 'https://www.youtube.com/shorts/4_AQsIr7sAM',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Wer hasst, sieht nur noch den Feind und nicht mehr den Menschen. Hass ist bequem, er erspart das Nachdenken. Ich wünsche mir, dass wir wieder genauer hinschauen.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Oben im Bogen „Hassen macht blind“. In der Mitte eine hellblaue Sprechblase mit einem QR-Code, darunter ein großes Ausrufezeichen in Schwarz, Rot und Gold. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062371', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361062373', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz.' },
-		],
-	},
 
-	{
-		// Neue Fassungen vom 04.12.2026 aus „Motiv 29 – Demokraten halten zusammen“; Shop seit 09.12.2026.
-		nr: 29,
-		name: 'Demokraten halten zusammen',
-		themen: ['wer-ist-demokrat'],
-		stichwoerter: ['Demokraten', 'Zusammenhalten', 'Zusammenhalt', 'Gemeinschaft', 'Solidarität', 'Miteinander', 'Haltung', 'Schriftzug', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/29/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Wir Demokraten streiten gern, über Steuern, Klima oder Migration. Das ist gut so. Aber wenn es um die Demokratie selbst geht, halten wir zusammen, egal welche demokratische Partei wir wählen.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Oben ein großes D in Schwarz, Rot und Gold. Darunter „Demokraten halten zusammen“ auf drei Zeilen: „Demokraten“ in Rot, „halten“ in Schwarz und „zusammen“ in Gold. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361123609', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133412', text: 'Motiv mit transparentem Hintergrund. Schrift schwarz, rot und gold.' },
-		],
-	},
-
-	{
-		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
-		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
-		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
-		// 2026-12-15 neu: Umhang blau statt rot (in Photoshop auf 6000 px hochgerechnet), Bogentext „Hänsel und Gretel“ statt
-		// „Von Märchen lernen“; Shop-Links der alten Designs 361135451/361135380 entfernt (zeigen den roten Umhang).
-		// 2026-12-16 Bogentext wieder „Von Märchen lernen“ (Titel ebenso); Shop-Links 361148747/361148830 entfernt (zeigen „Hänsel und Gretel“).
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Von Märchen lernen/45-haensel-und-gretel.af)
-		nr: 45,
-		name: 'Von Märchen lernen',
-		themen: ['klare-kante', 'humor'],
-		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/45/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Hänsel und Gretel – die Verführung durch falsche Versprechungen\nIm Märchen der Brüder Grimm lockt die Hexe Hänsel und Gretel mit einem verführerischen Lebkuchenhaus an. Sie verspricht Nahrung, Geborgenheit und Sicherheit. Doch hinter der freundlichen Fassade verbergen sich ganz andere Absichten.\n\nMit diesem Motiv möchte ich auf politische Verführung, falsche Versprechungen und die Gefahren aufmerksam machen, die entstehen, wenn Menschen vermeintlich einfachen Lösungen vertrauen.\n\nDabei unterscheide ich ausdrücklich zwischen der fiktiven Märchenfigur und den historischen Opfern der Hexenverfolgung. Über Jahrhunderte wurden unschuldige Menschen, überwiegend Frauen, der Hexerei bezichtigt, verfolgt, gefoltert und ermordet. Auch weibliches Wissen, Selbstbestimmung und Unabhängigkeit wurden in patriarchalisch geprägten Gesellschaften unterdrückt. Dieses Unrecht darf nicht vergessen oder verharmlost werden.\n\nHexenverfolgung ist jedoch keineswegs nur ein dunkles Kapitel der Vergangenheit. Noch heute werden in zahlreichen Ländern Menschen, insbesondere Frauen, der Hexerei beschuldigt, ausgegrenzt, vertrieben und sogar ermordet. Die eindrucksvolle Ausstellung [„Witches in Exile“](https://muenchen-ausstellungen.de/museum-fuenf-kontinente-witches-in-exile/) im Museum Fünf Kontinente in München widmete sich 2023 und 2024 diesem bis heute bestehenden Unrecht.\n\nMit meinem Motiv greife ich ausschließlich die literarische Figur aus dem Märchen „Hänsel und Gretel“ auf. Es richtet sich weder gegen Frauen noch gegen Menschen, die sich heute als Hexen verstehen. Sollte das Motiv dennoch als respektlos oder verletzend empfunden werden, tut mir das leid.\n\nMeine Botschaft lautet: Nicht alles, was verlockend erscheint, dient unserem Wohl. Kritisches Denken, Zusammenhalt und der Mut zum selbstbestimmten Handeln sind wesentliche Voraussetzungen für eine wehrhafte Demokratie.',
-				seit: '2026-12-15',
-			},
-		],
-		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361167047', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166992', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
 	{
 		// 2026-12-14 neu: wehende Flagge mit eingestickter Schrift „Ich wehe für Demokratie“ (KI-Bild, in Photoshop hochgerechnet),
 		// ohne Bogenschrift und ohne Fahnenstange, darunter QR-Code. Ersetzt die Fassung vom 09.12. („Flagge zeigen gegen Blau“,
@@ -395,78 +245,6 @@ const liste = [
 		],
 	},
 	{
-		// 2026-12-08; KI-Bild im Stil eines alten Kupferstichs (Barrikadenkampf mit Schwarz-Rot-Gold), in Photoshop auf 4000 px
-		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
-		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 48 – Freiheitskampf/)
-		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert. Seit 2026-12-14 Design 361133658 mit QR-Code (44 Produkte).
-		nr: 48,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133658',
-		name: 'Danke Freiheitskämpfer',
-		themen: ['klare-kante'],
-		stichwoerter: ['Freiheitskampf', 'Freiheitskämpfer', 'Danke', 'Geschichte', 'Revolution', 'Barrikade', 'Märzrevolution', '1848', 'Freiheit', 'Flagge', 'Kupferstich', 'Illustration', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/48/',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Das Bild im Stil eines alten Kupferstichs ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es hochgerechnet. Ring, Verlauf und Schrift habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: '1848 kämpften Bürger, Handwerker und Studenten auf den Barrikaden für Freiheit, Einheit und eine Verfassung, unter Schwarz-Rot-Gold. Viele bezahlten dafür mit ihrem Leben. Ihnen verdanken wir unsere Farben und manches, was heute im Grundgesetz steht.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		// 2026-12-10; reines Textmotiv, in Affinity gestaltet (Verlauf von Weiß zu Admiralsblau #002060), nur weiße Fassung
-		// (die transparente war auf dunklem Stoff unlesbar und liegt im Ordner archiv). Noch ohne PDF; Spreadshop-Design 361089262 (weiß, 6 Produkte). 2026-12-14 Design 361134386 mit QR-Code;
-		// am selben Abend neu exportiert mit „ALLGEMEINWOHL“ in Großbuchstaben, Shop-Link entfernt (Design zeigt die alte Schreibweise). Seit 2026-12-15 neues Design 361148882.
-		// Kommentartext: Links als [Text](https://…) schreiben.
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 50 – Allgemeinwohl/50-allgemeinwohl-v2.af)
-		nr: 50,
-		name: 'Oberstes Gesetz ist das Allgemeinwohl',
-		themen: [],
-		stichwoerter: ['Allgemeinwohl', 'Gemeinwohl', 'Oberstes Gesetz', 'Cicero', 'Salus populi suprema lex esto', 'Wohl des Volkes', 'Amtseid', 'Grundgesetz in einem Satz', 'Rom', 'Philosophie', 'Text', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/50/',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148882',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Das Motiv habe ich ganz in Affinity gestaltet: Ring, Verlauf und Schrift, ohne KI.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Oberstes Gesetz ist das Allgemeinwohl\nDieser Satz geht auf den römischen Staatsmann und Philosophen Marcus Tullius Cicero (106–43 v. Chr.) zurück. In seinem Werk De legibus (um 51 v. Chr.) formulierte er den Grundsatz:\n\nSalus populi suprema lex esto.\n‚Das Wohl des Volkes soll oberstes Gesetz sein.‘\n\nDer Satz bringt einen bis heute gültigen demokratischen Leitgedanken zum Ausdruck: Staatliche Macht und politisches Handeln sollen dem Gemeinwohl dienen, nicht den Eigeninteressen der Regierenden oder einzelner Interessengruppen.\n\nDieser Gedanke findet sich auch im Amtseid unseres Bundespräsidenten, des Bundeskanzlers und der Bundesminister gemäß Artikel 56 und 64 des Grundgesetzes wieder:\n\n‚Ich schwöre, daß ich meine Kraft dem Wohle des deutschen Volkes widmen, seinen Nutzen mehren, Schaden von ihm wenden, das Grundgesetz und die Gesetze des Bundes wahren und verteidigen, meine Pflichten gewissenhaft erfüllen und Gerechtigkeit gegen jedermann üben werde.‘\n\nAuch der Ministerpräsident und die Minister von Sachsen-Anhalt leisten gemäß Artikel 66 der [Landesverfassung](https://www.landtag.sachsen-anhalt.de/fileadmin/Downloads/Rechtsgrundlagen/Gesetze_8.WP/20260601_Landesverfassung_LV1.pdf) einen entsprechenden Amtseid:\n\n‚Ich schwöre, dass ich meine Kraft dem Wohle des Volkes widmen, Verfassung und Gesetz wahren, meine Pflichten gewissenhaft erfüllen und Gerechtigkeit gegen jedermann üben werde.‘\n\nDie Verpflichtung auf das Gemeinwohl, die Verfassung und die Gerechtigkeit gilt für jede Regierung, unabhängig von ihrer politischen Ausrichtung.',
-				seit: '2026-12-10',
-			},
-		],
-		alt: 'Rundes Abzeichen mit Rand in Schwarz, Rot und Gold, innen ein Verlauf von Weiß oben zu Admiralsblau unten. Oben im Bogen „Grundgesetz in einem Satz“, in der Mitte groß „Oberstes Gesetz“ in Schwarz, „ist das“ in Rot und „Allgemeinwohl“ in Gold, unten in Weiß d-wie-demokratie.de.',
-	},
-	{
-		// 2026-12-12; KI-Bild (Rattenfänger in blauem Umhang mit Flöte, dahinter eine Menschenmenge), in Photoshop freigestellt,
-		// in Affinity Ring, Bogenschrift (bis 2026-12-15 „Kein Märchen“, seitdem „Rattenfänger“) und Adresse in Weiß. Gegenstück zu Motiv 45 (heute „Hänsel und Gretel“). Nur weiße Fassung,
-		// verlustfrei 16 MB (für Spreadshirt braucht es eine Kopie unter 10 MB).
-		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/rattenfaenger.af)
-		// Altes Shop-Design 361123554 („Kein Märchen“) am 2026-12-17 depubliziert; neues Design 361148873.
-		nr: 51,
-		name: 'Rattenfänger',
-		themen: ['klare-kante'],
-		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/51/',
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148873',
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Das Märchen vom Rattenfänger von Hameln hat einen wahren Kern: Nach alten Aufzeichnungen verschwanden im Jahr 1284 130 Kinder aus der Stadt. Was genau mit ihnen geschah, weiß bis heute niemand.\n\nDie Sage zeigt, wie leicht Menschen einem Verführer folgen, der sie mit Lügen und Versprechungen lockt. Genau das macht die AfD und wenn wir ihr folgen, führt sie uns ins Verderben.',
-				seit: '2026-12-12',
-			},
-		],
-		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Rattenfänger“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
 		// 2026-12-14; reines Textmotiv aus Affinity (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 53 – GG vorgelesen/53-gg-vorgelesen.af),
 		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
 		nr: 53,
@@ -488,68 +266,6 @@ const liste = [
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148885', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148849', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		nr: 54,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166989',
-		name: 'All we need is Love',
-		themen: [],
-		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Frei nach den Beatles (1967). Gegen Hass hilft am Ende nur Liebe. Ich weiß, das klingt naiv. Ist es aber nicht.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Textmotiv auf Lila: Oben im Bogen „All we need is“ in Dunkelblau, darunter dreimal „Love“, jedes Mal größer und schräg ansteigend: in schwarzer Schreibschrift, in Rot und in großen goldenen Buchstaben. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-	},
-	{
-		nr: 55,
-		name: 'Diese Alternative macht’s schlimmer',
-		themen: ['klare-kante'],
-		qr: 'https://d-wie-demokratie.de/motive/55/',
-		stichwoerter: ['Alternative', 'schlimmer', 'macht’s schlimmer', 'Blau', 'Wahl', 'Rechts', 'Schriftzug', 'QR-Code'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Viele Menschen sind unzufrieden, und das verstehe ich. Aber eine Partei, die vor allem Wut schürt, macht nichts besser, sondern vieles schlimmer.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Textmotiv: „Diese Alternative“ in Hellblau, darunter „macht’s“ in Schwarz und „SCHLIMMER“ in großen roten Buchstaben. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166945', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361167042', text: 'Motiv mit transparentem Hintergrund.' },
-		],
-	},
-	{
-		nr: 57,
-		name: 'Gute Karten',
-		themen: [],
-		qr: 'https://d-wie-demokratie.de/motive/57/',
-		stichwoerter: ['Gute Karten', 'Karten', 'Spielkarten', 'Europa', 'EU', 'Europäische Union', 'Sterne', 'Deutschland', 'Schwarz-Rot-Gold', 'QR-Code'],
-		gestalter: 'klaus-p-wolf',
-		entstehung: 'Die Idee hatte ich selbst, Motiv und Text habe ich in Affinity gestaltet.',
-		kommentare: [
-			{
-				name: 'Klaus P. Wolf',
-				zusatz: 'Initiator von d-wie-demokratie.de, München',
-				text: 'Mit Deutschland und Europa haben wir gute Karten: Frieden in der Mitte Europas seit über 80 Jahren, Freiheit, offene Grenzen. Diese Karten sollten wir nicht leichtfertig aus der Hand geben.',
-				seit: '2026-12-19',
-			},
-		],
-		alt: 'Oben im Bogen „GUTE KARTEN“ in schwarzen Großbuchstaben, darunter zwei Spielkarten, leicht gefächert: links eine Karte in Schwarz, Rot und Gold, rechts davor eine blaue Karte mit dem Sternenkreis der Europaflagge. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
-		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -705,8 +421,9 @@ export const themen = [
 // Set 1 = 12 Motive ab Motiv 3 (seit dem Offline-Nehmen von 52 und 3 ab Motiv 4), Set 2 = die nächsten 12, Set 3 = die übrigen (noch weniger als 12); ohne Motiv 1. Keine normalen Themen, erscheinen nicht auf den Motivseiten.
 // Der Filter „Hitparade“ wurde am 2026-12-19 entfernt (alte Links ?thema=hitparade zeigen einfach alle Motive).
 export const sets = [
-	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '7', '10', '12', '13', '16', '17', '19', '23', '25', '27'] },
-	{ id: 'set-2', name: 'Set 2', nrn: ['29', '45', '46', '48', '50', '51', '53', '54', '55', '57', '58', '59'] },
+	// Seit 2026-12-20 nur noch 12 Motive (die in der Wirkungsmatrix grün markierten; 23, 19, 25, 50 und danach 27, 29, 45, 48, 51, 54, 55, 57 offline): ein Set mit allen 12.
+	{ id: 'set-1', name: 'Set 1', nrn: ['4', '5', '7', '10', '12', '13', '16', '17', '46', '53', '58', '59'] },
+	{ id: 'set-2', name: 'Set 2', nrn: [] as string[] },
 	// Set 3: die nächsten Motive nach Set 2, füllt sich mit neuen Motiven bis 12 (seit 2026-12-19).
 	// Seit dem Offline-Nehmen von Motiv 6 (19.12.2026) leer: Chip ausgeblendet, FAQ nennt zwei Sets; beim nächsten neuen Motiv wieder füllen und FAQ anpassen.
 	{ id: 'set-3', name: 'Set 3', nrn: [] as string[] },
