@@ -254,8 +254,18 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 					const summe = zeile.endsWith(' Aufkleber insgesamt');
 					const tr = document.createElement('tr');
 					if (summe) tr.className = 'summe';
+					const bild = document.createElement('td');
 					const links = document.createElement('td');
 					const rechts = document.createElement('td');
+					// Vorschaubildchen (seit 2026-12-20): Kopie des Bildes aus der Liste oben, Motiv per „Motiv <kennung>“
+					const nr = /Motiv (\S+)/.exec(zeile)?.[1];
+					const vorlage = zeilen.find((z) => z.dataset.nr === nr)?.querySelector('img');
+					if (!summe && vorlage) {
+						const img = vorlage.cloneNode() as HTMLImageElement;
+						img.loading = 'eager';
+						bild.append(img);
+					}
+					bild.className = 'vorschau';
 					if (summe) {
 						links.textContent = 'Zusammen (Aufkleber)';
 						rechts.textContent = zeile.replace(/ Aufkleber insgesamt$/, '');
@@ -264,7 +274,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 						links.textContent = zeile.slice(i + 3);
 						rechts.textContent = zeile.slice(0, i);
 					}
-					tr.append(links, rechts);
+					tr.append(bild, links, rechts);
 					return tr;
 				}),
 			);
@@ -609,7 +619,19 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 	/* Zeilen entstehen per Skript, deshalb :global (Astro-Stile gelten sonst nur für Vorlagen-HTML) */
 	.danke-liste :global(td) {
 		padding: 0.1em 0;
-		vertical-align: top;
+		vertical-align: middle;
+	}
+
+	/* Vorschaubildchen vor jeder Motivzeile (seit 2026-12-20) */
+	.danke-liste :global(td.vorschau) {
+		width: 44px;
+		padding: 0.15em 0.6em 0.15em 0;
+	}
+
+	.danke-liste :global(td.vorschau img) {
+		display: block;
+		width: 44px;
+		height: auto;
 	}
 
 	/* Anzahl in eigener Spalte, rechtsbündig, Ziffern gleich breit */
