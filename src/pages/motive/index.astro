@@ -66,7 +66,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
 	{/* seit 2026-12-20 (Klaus): bestellt wird nur noch auf der Motivseite (Großansicht), unter den Kacheln steht nur „Motiv N“ */}
-	<p class="will-hinweis">Zum Bestellen Motiv anklicken</p>
+	<p class="lead will-hinweis">Zum Bestellen Motiv anklicken</p>
 
 	<ul class="raster">
 		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
@@ -188,6 +188,34 @@ const suchtext = (m: (typeof motive)[number]) =>
 		});
 		if (lesen('motive-sortierung') === 'neu') sortieren('neu');
 	})();
+</script>
+
+<script>
+	// Ausgewählte Aufkleber („Will haben“, seit 2026-12-20): unter der Kachel neben „Motiv N“ steht „· 3 Aufkleber“,
+	// („· 3 Stück“) solange das Motiv auf der Merkliste steht (nur im Browser, localStorage 'will-haben')
+	import { lesen } from '../../scripts/will-haben';
+	function anzahlenZeigen() {
+		const liste = lesen();
+		document.querySelectorAll<HTMLElement>('.raster li[data-nr]').forEach((li) => {
+			const zeile = li.querySelector('a > span');
+			if (!zeile) return;
+			let marke = zeile.querySelector<HTMLElement>('.gewaehlt');
+			const n = liste[li.dataset.nr ?? ''] ?? 0;
+			if (n > 0) {
+				if (!marke) {
+					marke = document.createElement('b');
+					marke.className = 'gewaehlt';
+					zeile.append(marke);
+				}
+				marke.textContent = ` · ${n} Stück`;
+			} else marke?.remove();
+		});
+	}
+	anzahlenZeigen();
+	addEventListener('will-haben', anzahlenZeigen);
+	addEventListener('storage', (e) => { if (e.key === 'will-haben') anzahlenZeigen(); });
+	// zurück von einer Motivseite (Seite aus dem Speicher des Browsers)
+	addEventListener('pageshow', anzahlenZeigen);
 </script>
 
 <style>
@@ -413,10 +441,10 @@ const suchtext = (m: (typeof motive)[number]) =>
 		transform: scale(1.04);
 	}
 
-	.will-hinweis {
+	/* gleiche Schriftgröße wie die Linkzeile darüber (.lead, seit 2026-12-20), grau */
+	.lead.will-hinweis {
 		margin: 0 0 1em;
 		color: var(--grau);
-		font-size: 0.9rem;
 	}
 
 	.raster span {
@@ -425,6 +453,11 @@ const suchtext = (m: (typeof motive)[number]) =>
 		text-align: center;
 		font-size: 0.8em;
 		color: #6b6b6b;
+	}
+
+	/* „· 3 Stück“ hinter „Motiv N“ (per Skript eingefügt, daher :global) */
+	.raster :global(.gewaehlt) {
+		color: var(--schwarz);
 	}
 
 	.raster a:hover span {
