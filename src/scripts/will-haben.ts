@@ -70,7 +70,9 @@ export function mengenfelder() {
 		f.querySelector('.plus')!.addEventListener('click', () => {
 			const vorher = lesen()[nr] ?? 0;
 			setzen(nr, vorher + 1);
-			if (vorher === 0) window.umami?.track('will-haben-dazu', { motiv: nr });
+			if (vorher === 0) {
+				window.umami?.track('will-haben-dazu', { motiv: nr });
+			}
 		});
 		eingabe.addEventListener('input', () => {
 			const ziffern = eingabe.value.replace(/\D/g, '');

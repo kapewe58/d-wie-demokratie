@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, stoff, themen, themenZeigen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, themen, themenZeigen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import Menge from '../../components/Menge.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
@@ -41,14 +41,6 @@ const querformate = import.meta.glob<{ default: ImageMetadata }>('../../assets/s
 const quer = querformate[`../../assets/slider/motiv-${motiv.kennung}.jpg`]?.default;
 const vorschauBild = await getImage({ src: quer ?? motiv.fassungen[0].bild!, width: 1200, format: 'jpg' });
 
-// Hintergrund hinter dem großen Bild, wie auf /motive/: helle Fassungen Schachbrett, dunkle im Stoffton
-const grundStoff = 'repeating-conic-gradient(#eeeeee 0% 25%, #ffffff 0% 50%) 0 0 / 16px 16px';
-const karo = (farbe: string) => {
-	const hell = '#' + [1, 3, 5].map((i) => Math.min(255, parseInt(farbe.slice(i, i + 2), 16) + 14).toString(16).padStart(2, '0')).join('');
-	return `repeating-conic-gradient(${farbe} 0% 25%, ${hell} 0% 50%) 0 0 / 16px 16px`;
-};
-const grund = (f: (typeof motiv.fassungen)[number]) =>
-	f.stoff ? karo(f.stoff) : stoff[f.endung] ? karo(stoff[f.endung]) : motiv.fassungen.length === 1 ? '#ffffff' : grundStoff;
 // Themen dieses Motivs und bis zu 8 weitere Motive aus dem ersten Thema (neueste zuerst)
 const meineThemen = themenZeigen ? themen.filter((t) => themenVon(motiv).includes(t.id)) : [];
 const erstesThema = meineThemen[0];
@@ -67,9 +59,18 @@ const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g
 // sichtbare Beschriftung der Fassungs-Links (die Namen in motive.ts bleiben, an ihnen hängt die Farbe der T-Shirts)
 const beschriftung = (name?: string) =>
 	name === 'Für alle Produkte' ? 'Weißer Hintergrund' : name === 'Für helle Produkte' ? 'Transparenter Hintergrund' : (name ?? '');
-// auf Handys (unter 700 px) kürzer: „Weiß“ / „Transparent“ (seit 2026-12-09)
-const kurzName = (name?: string) =>
-	name === 'Für alle Produkte' ? 'Weiß' : name === 'Für helle Produkte' ? 'Transparent' : '';
+// Text der Zeilen unter „‹ Motiv N ›“ (seit 2026-12-20): „T-Shirts etc. Motiv mit Weiß“ usw.; ohne Shop-Link nur „Motiv mit …“
+const zeilenText = (name: string | undefined, mitShop: boolean) => {
+	const fassung = name === 'Für alle Produkte' ? 'Motiv mit Weiß' : name === 'Für helle Produkte' ? 'Motiv mit Transparenz' : (name ?? '');
+	return mitShop ? `T-Shirts etc. ${fassung}`.trim() : fassung;
+};
+// rundes T-Shirt zum Shop (grau = weißer Hintergrund, weiß = transparent), als HTML, weil es je Zeile gleich gebaut ist
+const html = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const shirtHtml = (link: string, name: string | undefined) => {
+	const hell = name === 'Für helle Produkte';
+	const titel = `${zeilenText(name, true)} – im Non-Profit-Shop ansehen`;
+	return `<a class="shirt-knopf" href="${html(link)}" target="_blank" rel="noopener" title="${html(titel)}" data-umami-event="shop-oeffnen" data-umami-event-motiv="${html(motiv.kennung)}" data-umami-event-ort="${hell ? 'motivseite-hell' : 'motivseite'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="${hell ? '#ffffff' : '#c4c4c4'}" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><span class="sr-only">${html(titel)}</span></a>`;
+};
 // Zusatz hinter „PNG“/„PDF“: „weiß“ / „transparent“ (seit 2026-12-09), andere Fassungen wie bisher „für dunkle Produkte“ usw.
 const klein = (name?: string) =>
 	name === 'Für alle Produkte' ? ' weiß' : name === 'Für helle Produkte' ? ' transparent' : name ? ` ${name.replace(/^Für /, 'für ')}` : '';
@@ -85,10 +86,11 @@ const klein = (name?: string) =>
 	{/* Titel nur für Suchmaschinen und Vorleseprogramme; sichtbar steht er im Motiv selbst */}
 	<h1 class="sr-only">{motiv.name}</h1>
 
-	{motiv.fassungen.map((f, i) => (
+	{/* seit 2026-12-20 nur noch die erste (weiße) Fassung als großes Bild, auf Weiß ohne Schachbrett (Klaus); die
+	    transparente Fassung zeigt der Shop, ihre Downloads bleiben unten in der Liste */}
+	{[motiv.fassungen[0]].map((f, i) => (
 		<section class="fassung" data-fassung={i} aria-label={f.name ?? motiv.name}>
-			{motiv.fassungen.length > 1 && <h2 class="ohne-js">{f.name}</h2>}
-			<div class="bild" style={`background: ${grund(f)}`}>
+			<div class="bild">
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
 			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
@@ -99,47 +101,29 @@ const klein = (name?: string) =>
 				<span>Motiv {motiv.kennung}</span>
 				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
 			</nav>
-			{/* „Will haben“ (seit 2026-12-20): Aufkleber dieses Motivs auf die Merkliste (in jeder Fassung dasselbe Feld, sie gleichen sich ab) */}
-			<div class="will-zeile">
-				<Menge nr={motiv.kennung} wort="Will haben" gross />
-				<a class="will-link" href="/will-haben/">Aufkleber, kostenlos</a>
-			</div>
-			{/* Fassungen umschalten, mittig unter „‹ Motiv N ›“ (in jeder Fassung dieselben Knöpfe; nur mit JavaScript); neben jedem
-			    Textknopf ein rundes T-Shirt, das direkt die Produkte dieser Fassung im Shop öffnet (grau = für alle, weiß = für helle
-			    Produkte; seit 2026-12-09 statt des gelben Knopfs „Motiv im Non-Profit-Shop ansehen“) */}
-			{motiv.fassungen.length > 1 && (
-				<div class="fassung-knoepfe" role="group" aria-label="Fassung wählen" hidden>
-					{/* zwei Fassungen: Text links, beide T-Shirts zusammen in der Mitte, Text rechts (seit 2026-12-09) */}
-					{motiv.fassungen.map((g, k) => {
-						const knopf = <button type="button" class="fassung-link" data-zu={k} aria-pressed={k === i ? 'true' : 'false'}>{kurzName(g.name) ? <><span class="name-lang">{beschriftung(g.name)}</span><span class="name-kurz">{kurzName(g.name)}</span></> : beschriftung(g.name)}</button>;
-						const shirt = shopVon(g, k) && (
-							<a class:list={['shirt-knopf', { aktiv: k === i }]} href={shopVon(g, k)} target="_blank" rel="noopener" title={`${beschriftung(g.name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
-								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={g.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-								<span class="sr-only">{beschriftung(g.name)} – im Non-Profit-Shop ansehen</span>
-							</a>
-						);
-						if (motiv.fassungen.length === 2) {
-							if (k === 0) return <>{knopf}<span class="shirts">{shirt}{shopVon(motiv.fassungen[1], 1) && (
-								<a class:list={['shirt-knopf', { aktiv: i === 1 }]} href={shopVon(motiv.fassungen[1], 1)} target="_blank" rel="noopener" title={`${beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen`} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={motiv.fassungen[1].name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
-									<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={motiv.fassungen[1].name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-									<span class="sr-only">{beschriftung(motiv.fassungen[1].name)} – im Non-Profit-Shop ansehen</span>
-								</a>
-							)}</span></>;
-							return knopf;
-						}
-						return <span class="paar">{knopf}{shirt}</span>;
-					})}
+			{/* Zeilen unter „‹ Motiv N ›“ (seit 2026-12-20, Klaus): links der Text, rechts der Knopf
+			    – „Kostenlose Aufkleber − 0 +“ (Merkliste „Will haben“)
+			    – je Fassung mit Shop-Link „T-Shirts etc. Motiv mit Weiß/Transparenz“: Text und rundes T-Shirt öffnen die Produkte
+			      dieser Fassung im Shop (neuer Tab; T-Shirt grau = weißer Hintergrund, weiß = transparent) */}
+			<div class="kauf-zeilen">
+				<div class="zeile will-zeile">
+					<span class="zeile-text">Kostenlose Aufkleber</span>
+					<Menge nr={motiv.kennung} gross />
 				</div>
-			)}
-			{/* nur eine Fassung: an derselben Stelle nur das graue T-Shirt zum Shop */}
-			{motiv.fassungen.length === 1 && shopVon(f, 0) && (
-				<p class="fassung-knoepfe">
-					<a class="shirt-knopf" href={shopVon(f, 0)} target="_blank" rel="noopener" title={f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'} data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={f.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill={f.name === 'Für helle Produkte' ? '#ffffff' : '#c4c4c4'} stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg>
-						<span class="sr-only">{f.name === 'Für helle Produkte' ? 'Transparenter Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}</span>
-					</a>
-				</p>
-			)}
+				{/* seit 2026-12-20 (Klaus): sagt, wo man die Bestellung abschließt; ohne JS (Mengenfeld versteckt) ausgeblendet */}
+				<p class="zeilen-hinweis will-hinweis">Zum Bestellen Zahl eingeben und oben auf „Will haben“ klicken</p>
+				{motiv.fassungen.map((g, k) => shopVon(g, k) && (
+					<div class="zeile">
+						<a class="zeile-link" href={shopVon(g, k)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>{zeilenText(g.name, true)}</a>
+						<Fragment set:html={shirtHtml(shopVon(g, k), g.name)} />
+					</div>
+				))}
+				{/* seit 2026-12-20: wer zum Shop geht, weiß vorher, wer Vertragspartner ist (statt eines Fensters vor jedem Shop-Besuch);
+				    linksbündig unter den T-Shirt-Zeilen, über beide Spalten, ohne den Block zu verbreitern */}
+				{motiv.fassungen.some((g, k) => shopVon(g, k)) && (
+					<p class="zeilen-hinweis">T-Shirts etc. in unserem Non-Profit-Shop bestellen</p>
+				)}
+			</div>
 			{/* Motiv mit QR-Code: derselbe Link direkt zum Anklicken (wer das Motiv am Bildschirm sieht, kann nicht scannen) */}
 			{/* nur wenn der QR-Code woandershin führt (z. B. 27 → YouTube); auf unsere eigene Website (1 → Startseite,
 			    16/17 → Video dieser Seite) braucht es den Knopf nicht, da ist man schon */}
@@ -424,26 +408,6 @@ const klein = (name?: string) =>
 			setTimeout(() => document.querySelector('.fassung:not([hidden]) .abspielen')?.click(), 0);
 		}
 
-		// Fassungen umschalten: nur die gewählte zeigen (ohne JavaScript stehen alle untereinander)
-		const gruppen = [...document.querySelectorAll('.fassung-knoepfe')];
-		if (!gruppen.length) return;
-		const fassungen = [...document.querySelectorAll('.fassung')];
-		const zeige = (i, fokus) => {
-			videoWeg();
-			fassungen.forEach((f, k) => (f.hidden = k !== i));
-			gruppen.forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.zu) === i))));
-			// Tastatur: der Fokus bleibt auf demselben Knopf in der jetzt sichtbaren Fassung
-			if (fokus) fassungen[i].querySelector(`.fassung-knoepfe button[data-zu="${i}"]`)?.focus();
-		};
-		gruppen.forEach((g) => {
-			g.hidden = false;
-			g.addEventListener('click', (e) => {
-				const b = e.target.closest('button');
-				if (b) zeige(Number(b.dataset.zu), true);
-			});
-		});
-		document.querySelectorAll('.ohne-js').forEach((e) => (e.hidden = true));
-		zeige(0);
 	})();
 </script>
 
@@ -472,23 +436,58 @@ const klein = (name?: string) =>
 		color: inherit;
 	}
 
-	.will-zeile {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
+	/* Zeilen unter „‹ Motiv N ›“: zwei Spalten (Text | Knopf), als Block mittig */
+	.kauf-zeilen {
+		display: grid;
+		grid-template-columns: auto auto;
 		justify-content: center;
-		gap: 0.4em 0.8em;
-		margin-top: 0.7em;
+		align-items: center;
+		gap: 0.45em 1em;
+		margin-top: 0.8em;
 	}
 
-	/* der Link nur, wenn das Mengenfeld da ist (ohne JavaScript bleibt es verborgen) */
-	.will-zeile:has(.menge[hidden]) {
+	.kauf-zeilen .zeile {
+		display: contents;
+	}
+
+	.kauf-zeilen .will-zeile:has(.menge[hidden]) {
 		display: none;
 	}
 
-	.will-link {
+	.kauf-zeilen:has(.menge[hidden]) .will-hinweis {
+		display: none;
+	}
+
+	/* kleine graue Zeilen unter „Kostenlose Aufkleber“ und unter den T-Shirt-Zeilen, linksbündig mit den Texten,
+	   über beide Spalten, ohne den Block zu verbreitern */
+	.zeilen-hinweis {
+		grid-column: 1 / -1;
+		width: 0;
+		min-width: 100%;
+		margin: -0.2em 0 0.15em;
 		color: var(--grau);
-		font-size: 0.9rem;
+		font-size: 0.8rem;
+		line-height: 1.4;
+		text-align: left;
+	}
+
+	.zeile-link {
+		color: inherit;
+		text-underline-offset: 0.15em;
+	}
+
+	.zeile-link:hover {
+		color: var(--rot);
+	}
+
+	.zeile-text {
+		font-weight: bold;
+	}
+
+	/* Knöpfe mittig in ihrer Spalte: so steht das Anzahl-Feld (Mitte von − 0 +) genau über den T-Shirts */
+	.kauf-zeilen :global(.shirt-knopf),
+	.kauf-zeilen :global(.menge) {
+		justify-self: center;
 	}
 
 	.motiv-pfeile {
@@ -578,65 +577,8 @@ const klein = (name?: string) =>
 		color: inherit;
 	}
 
-	.fassung-knoepfe {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: 0.4em 0.7em;
-		margin: 12px 0 0;
-	}
-
-	.fassung-knoepfe[hidden] {
-		display: none;
-	}
-
-	/* Fassungen als Links: gewählte fett ohne Unterstrich, die andere unterstrichen */
-	.fassung-knoepfe .fassung-link {
-		padding: 0;
-		border: 0;
-		background: none;
-		color: inherit;
-		font: inherit;
-		font-size: 0.9em;
-		text-decoration: underline;
-		text-underline-offset: 0.15em;
-		cursor: pointer;
-	}
-
-	.fassung-knoepfe .fassung-link:hover {
-		color: var(--rot);
-	}
-
-	/* Handys: „Weiß“ / „Transparent“ statt „Weißer/Transparenter Hintergrund“ */
-	.fassung-link .name-kurz {
-		display: none;
-	}
-
-	@media (max-width: 699px) {
-		.fassung-link .name-lang {
-			display: none;
-		}
-
-		.fassung-link .name-kurz {
-			display: inline;
-		}
-	}
-
-	.shirts {
-		display: inline-flex;
-		gap: 0.3em;
-	}
-
-	/* Textknopf und sein T-Shirt bleiben beim Umbrechen zusammen */
-	.paar {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3em;
-	}
-
 	/* rundes T-Shirt: öffnet die Produkte dieser Fassung im Shop (neuer Tab) */
-	.shirt-knopf {
+	:global(.shirt-knopf) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -646,25 +588,13 @@ const klein = (name?: string) =>
 		background: #f0f0f0;
 	}
 
-	.shirt-knopf:hover {
+	:global(.shirt-knopf:hover) {
 		background: #e0e0e0;
 	}
 
-	/* T-Shirt der gewählten Fassung: dünner schwarzer Ring, passend zum fetten Text */
-	.shirt-knopf.aktiv {
-		box-shadow: 0 0 0 1.5px var(--schwarz);
-	}
-
-	.shirt-knopf svg {
+	:global(.shirt-knopf svg) {
 		width: 1.25em;
 		height: 1.25em;
-	}
-
-	.fassung-knoepfe .fassung-link[aria-pressed='true'] {
-		font-weight: bold;
-		text-decoration: none;
-		color: var(--schwarz);
-		cursor: default;
 	}
 
 	.bild {
