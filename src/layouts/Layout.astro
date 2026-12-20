@@ -274,6 +274,20 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 			<a href="/impressum/">Impressum</a>
 			<a href="/datenschutz/">Datenschutz</a>
 		</footer>
+		<!-- Pflicht-Häkchen in allen Formularen: der Browser meldet sonst „Bitte klicken Sie dieses Kästchen an …“ (Sie-Form);
+		     seit 2026-12-20 in der Du-Form der Website. Beim Anklicken wird die eigene Meldung wieder gelöscht. -->
+		<script is:inline>
+			document.addEventListener('invalid', (e) => {
+				const feld = e.target;
+				if (feld instanceof HTMLInputElement && feld.type === 'checkbox' && !feld.checked) {
+					feld.setCustomValidity('Bitte klicke dieses Kästchen an, um fortzufahren.');
+				}
+			}, true);
+			document.addEventListener('change', (e) => {
+				const feld = e.target;
+				if (feld instanceof HTMLInputElement && feld.type === 'checkbox') feld.setCustomValidity('');
+			}, true);
+		</script>
 	</body>
 </html>
 
