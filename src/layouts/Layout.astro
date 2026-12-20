@@ -274,19 +274,46 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 			<a href="/impressum/">Impressum</a>
 			<a href="/datenschutz/">Datenschutz</a>
 		</footer>
-		<!-- Pflicht-Häkchen in allen Formularen: der Browser meldet sonst „Bitte klicken Sie dieses Kästchen an …“ (Sie-Form);
-		     seit 2026-12-20 in der Du-Form der Website. Beim Anklicken wird die eigene Meldung wieder gelöscht. -->
+		<!-- Meldungen der Formularprüfung in der Du-Form der Website (seit 2026-12-20, Klaus: „Überall du“); der Browser meldet
+		     sonst z. B. „Bitte füllen Sie dieses Feld aus.“ Bei jeder Eingabe wird die eigene Meldung wieder gelöscht. -->
 		<script is:inline>
-			document.addEventListener('invalid', (e) => {
-				const feld = e.target;
-				if (feld instanceof HTMLInputElement && feld.type === 'checkbox' && !feld.checked) {
-					feld.setCustomValidity('Bitte klicke dieses Kästchen an, um fortzufahren.');
-				}
-			}, true);
-			document.addEventListener('change', (e) => {
-				const feld = e.target;
-				if (feld instanceof HTMLInputElement && feld.type === 'checkbox') feld.setCustomValidity('');
-			}, true);
+			(() => {
+				const meldung = (feld) => {
+					const v = feld.validity;
+					if (v.valueMissing) {
+						if (feld.type === 'checkbox') return 'Bitte klicke dieses Kästchen an, um fortzufahren.';
+						if (feld.type === 'radio') return 'Bitte wähle eine der Möglichkeiten aus.';
+						if (feld.tagName === 'SELECT') return 'Bitte wähle einen Eintrag aus.';
+						return 'Bitte fülle dieses Feld aus.';
+					}
+					if (v.typeMismatch && feld.type === 'email') return 'Bitte gib eine gültige E-Mail-Adresse ein.';
+					if (v.typeMismatch && feld.type === 'url') return 'Bitte gib eine gültige Webadresse ein.';
+					if (v.patternMismatch && feld.autocomplete === 'postal-code') return 'Bitte gib eine Postleitzahl mit 5 Ziffern ein.';
+					if (v.patternMismatch) return feld.title || 'Bitte halte dich an das vorgegebene Format.';
+					if (v.tooLong || v.tooShort) return 'Bitte prüfe die Länge deiner Eingabe.';
+					if (v.badInput || v.rangeUnderflow || v.rangeOverflow || v.stepMismatch) return 'Bitte prüfe deine Eingabe.';
+					return '';
+				};
+				document.addEventListener('invalid', (e) => {
+					const feld = e.target;
+					if (!(feld instanceof HTMLInputElement || feld instanceof HTMLTextAreaElement || feld instanceof HTMLSelectElement)) return;
+					feld.setCustomValidity('');
+					const text = meldung(feld);
+					if (text) feld.setCustomValidity(text);
+				}, true);
+				const loeschen = (e) => {
+					const feld = e.target;
+					if (feld instanceof HTMLInputElement || feld instanceof HTMLTextAreaElement || feld instanceof HTMLSelectElement) {
+						feld.setCustomValidity('');
+						// Optionsfelder einer Gruppe: die Meldung hängt am ersten, gewählt wird vielleicht ein anderes
+						if (feld.type === 'radio' && feld.form && feld.name) {
+							feld.form.querySelectorAll(`input[type=radio][name="${feld.name}"]`).forEach((r) => r.setCustomValidity(''));
+						}
+					}
+				};
+				document.addEventListener('input', loeschen, true);
+				document.addEventListener('change', loeschen, true);
+			})();
 		</script>
 	</body>
 </html>
