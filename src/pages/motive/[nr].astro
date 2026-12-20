@@ -101,6 +101,30 @@ const klein = (name?: string) =>
 				<span>Motiv {motiv.kennung}</span>
 				<a class="pfeil" href={`/motive/${niedrigerRund}/`} data-alt={hoeherRund} rel="next" aria-label={`Nächstes Motiv (Motiv ${niedrigerRund})`}>›</a>
 			</nav>
+			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
+			    direkt unter „‹ Motiv N ›“ (seit 2026-12-20, Klaus), vor den Aufkleber- und Shop-Zeilen; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
+			{m.video && (
+				<div class="video-knoepfe" hidden>
+					<button type="button" class="abspielen" data-video={m.video} aria-label={`Video abspielen: Motiv ${motiv.kennung}`}>
+						<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
+					</button>
+					<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+					</button>
+				</div>
+			)}
+			{/* Nennung der echten Tierstimmen (Lizenz verlangt Name, Quelle, Lizenz, Hinweis auf Änderung), klein und zum Aufklappen */}
+			{m.video && (m.tonQuellen ?? []).length > 0 && (
+				<details class="ton-nachweis">
+					<summary>Echte Vogelstimmen</summary>
+					<p>
+						{m.tonQuellen!.map((q, k) => (
+							<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
+						))}
+						{' '}· xeno-canto.org, geschnitten und gemischt · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+					</p>
+				</details>
+			)}
 			{/* Zeilen unter „‹ Motiv N ›“ (seit 2026-12-20, Klaus): links der Text, rechts der Knopf
 			    – „Kostenlose Aufkleber − 0 +“ (Merkliste „Will haben“)
 			    – je Fassung mit Shop-Link „T-Shirts etc. Motiv mit Weiß/Transparenz“: Text und rundes T-Shirt öffnen die Produkte
@@ -134,30 +158,6 @@ const klein = (name?: string) =>
 						Link im QR-Code öffnen
 					</a>
 				</p>
-			)}
-			{/* Motiv mit Video: genau wie auf der Startseite „▶ Video abspielen“ und 🔊 (Ton an/aus, an ist Standard) mittig
-			    direkt unter dem Bild; das Video wird erst beim Klick geladen und spielt an Stelle des Bildes */}
-			{m.video && (
-				<div class="video-knoepfe" hidden>
-					<button type="button" class="abspielen" data-video={m.video} aria-label={`Video abspielen: Motiv ${motiv.kennung}`}>
-						<span class="play" aria-hidden="true"></span><span class="play-wort">Video abspielen</span>
-					</button>
-					<button type="button" class="ton" aria-pressed="false" aria-label="Ton aus" title="Ton an/aus">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h4l5-4.2v13.4l-5-4.2H3z" fill="currentColor" /><path class="welle" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="kreuz" d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
-					</button>
-				</div>
-			)}
-			{/* Nennung der echten Tierstimmen (Lizenz verlangt Name, Quelle, Lizenz, Hinweis auf Änderung), klein und zum Aufklappen */}
-			{m.video && (m.tonQuellen ?? []).length > 0 && (
-				<details class="ton-nachweis">
-					<summary>Echte Vogelstimmen</summary>
-					<p>
-						{m.tonQuellen!.map((q, k) => (
-							<>{`${k > 0 ? ', ' : ''}${q.art} ${q.name} (`}<a href={`https://xeno-canto.org/${q.xc}`} target="_blank" rel="noopener">XC{q.xc}</a>)</>
-						))}
-						{' '}· xeno-canto.org, geschnitten und gemischt · Video und Ton <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
-					</p>
-				</details>
 			)}
 			{/* Erklärzeile der Fassung („Motiv mit weißem Hintergrund.“) seit 2026-12-09 ausgeblendet: das sagen jetzt die Links oben;
 			    die Texte bleiben in motive.ts */}
