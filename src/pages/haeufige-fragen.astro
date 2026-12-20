@@ -8,13 +8,6 @@ import { shopStart } from '../data/motive';
 import { anzahlAntworten } from '../data/fragen';
 import { spenden } from '../data/spenden';
 const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
-// Filter-Knöpfe wie in der Galerie: jede Frage hat data-kategorie; /haeufige-fragen/?kategorie=shop zeigt nur diese
-const kategorien = [
-	{ id: '', name: 'Alle' },
-	{ id: 'allgemein', name: 'Allgemein' },
-	{ id: 'motive', name: 'Motive' },
-	{ id: 'shop', name: 'Shop' },
-];
 ---
 
 <Layout
@@ -23,15 +16,9 @@ const kategorien = [
 >
 	<h1>{anzahlAntworten} Antworten</h1>
 
-	<nav class="kategorien" aria-label="Fragen filtern">
-		{kategorien.map((k) => (
-			<a href={k.id ? `/haeufige-fragen/?kategorie=${k.id}` : '/haeufige-fragen/'} data-kategorie={k.id} aria-current={k.id === '' ? 'true' : 'false'}>{k.name}</a>
-		))}
-	</nav>
-
 	<div class="fragen">
 		{/* seit 2026-12-02 ganz oben: Aufkleber verteilen ist gerade das Wichtigste; Link /haeufige-fragen/#aufkleber */}
-		<details data-kategorie="motive" id="aufkleber" open>
+		<details data-kategorie="motive" id="aufkleber">
 			<summary><h2>Schenkt ihr mir Aufkleber?</h2></summary>
 			<p>
 				Du teilst unsere
@@ -89,7 +76,7 @@ const kategorien = [
 		</details>
 		{/* seit 2026-12-18 zusammengefasst aus „Was ist d-wie-demokratie.de?“ (#warum) und „Wer steckt hinter d-wie-demokratie.de?“ (#wer);
 		    #wer und #lebenslauf sind Sprungmarken darin, öffnen die Frage und den Lebenslauf */}
-		<details data-kategorie="allgemein" id="warum" open>
+		<details data-kategorie="allgemein" id="warum">
 			<summary><h2>Was ist d-wie-demokratie.de und wer steckt dahinter?</h2></summary>
 
 		<p>d-wie-demokratie.de ist eine überparteiliche und unabhängige Initiative, die Mitbürgern die Möglichkeit gibt, auf abwechslungsreiche und humorvolle Weise zu zeigen, dass sie hinter unserer Demokratie und ihren Werten stehen.
@@ -298,15 +285,8 @@ const kategorien = [
 		<details data-kategorie="allgemein" id="spenden">
 			<summary><h2>Nimmt d-wie-demokratie.de Spenden entgegen?</h2></summary>
 		<p>
-			<strong>Ja.</strong> Weil ich lange keine Spenden angenommen habe, wurde ich mehrfach gefragt, ob ich denn zu den
-			„Millionären gegen Rechts“ gehöre.
-		</p>
-		<p>
-			Tatsächlich wollte ich keine Einnahmen, damit ich auf keinen Fall Steuererklärungen dafür abgeben muss. So gern
-			ich Aufkleber gestalte, so ungern beschäftige ich mich mit Steuerkram. Inzwischen habe ich mit meinem
-			Steuerberater gesprochen, und er hat grünes Licht gegeben. Deshalb nehme ich jetzt auch Spenden an. Sie
-			fließen zu 100 % in den Druck und den Versand der Aufkleber. Eine Spendenquittung kann ich leider nicht
-			ausstellen.
+			<strong>Sehr gerne.</strong> Spenden fließen zu 100 % in den Druck und den Versand der Aufkleber. Eine Spendenquittung
+			kann ich leider nicht ausstellen.
 		</p>
 		{spenden.iban && (
 			<p class="konto">
@@ -316,9 +296,7 @@ const kategorien = [
 			</p>
 		)}
 		<p>
-			Gewinn will und werde ich keinen machen: d-wie-demokratie.de verfolgt ausschließlich ideelle Ziele. Auch am
-			<a href="#shop">Shop</a> verdiene ich nichts. Er ist als Non-Profit-Shop eingerichtet, du zahlst nur den Preis
-			von Spreadshirt, ohne Aufschlag für mich.
+			Der <a href="#shop">Shop</a> ist ein reiner Non-Profit-Shop. Du zahlst nur den Preis von Spreadshirt.
 		</p>
 		</details>
 
@@ -356,36 +334,13 @@ const kategorien = [
 			const ziel = location.hash && document.querySelector(location.hash);
 			const frage = ziel && ziel.closest('details');
 			if (!frage) return;
-			// Link auf eine andere Frage (z. B. #aufkleber): die sonst offene Frage „Was ist d-wie-demokratie.de?“ zuklappen
-			const warum = document.getElementById('warum');
-			if (warum && frage !== warum) warum.open = false;
 			frage.open = true;
 			ziel.scrollIntoView();
 		}
-		addEventListener('hashchange', () => { zeigeKategorie(''); aufklappen(); });
+		addEventListener('hashchange', aufklappen);
 		// Safari holt Seiten beim Zurückgehen aus dem Speicher, ohne das Skript neu auszuführen
 		addEventListener('pageshow', aufklappen);
 
-		// Filter-Knöpfe: nur Fragen der gewählten Art zeigen; ein Link auf eine bestimmte Frage zeigt immer alle
-		const knoepfe = [...document.querySelectorAll<HTMLAnchorElement>('.kategorien a')];
-		const fragen = [...document.querySelectorAll<HTMLDetailsElement>('.fragen > details')];
-		function zeigeKategorie(kat: string) {
-			fragen.forEach((d) => (d.hidden = !!kat && d.dataset.kategorie !== kat));
-			knoepfe.forEach((k) => k.setAttribute('aria-current', String(k.dataset.kategorie === kat)));
-			const url = new URL(location.href);
-			if (kat) url.searchParams.set('kategorie', kat);
-			else url.searchParams.delete('kategorie');
-			history.replaceState(null, '', url);
-		}
-		document.querySelector('.kategorien')?.addEventListener('click', (e) => {
-			const k = (e.target as Element).closest('a');
-			if (!k) return;
-			e.preventDefault();
-			zeigeKategorie(k.dataset.kategorie ?? '');
-			if (k.dataset.kategorie) window.umami?.track('fragen-kategorie', { kategorie: k.dataset.kategorie });
-		});
-		const start = new URL(location.href).searchParams.get('kategorie');
-		if (start && !location.hash && knoepfe.some((k) => k.dataset.kategorie === start)) zeigeKategorie(start);
 		aufklappen();
 
 		// „Werte und Ziele“ in der Frage #aufkleber: klappt auf wie auf /verbuendete/ (#beisteuern seit 2026-12-18 entfernt: keine fremden Motive mehr)
@@ -548,11 +503,6 @@ const kategorien = [
 		margin-top: 0;
 	}
 
-	/* „display: flow-root“ oben würde das hidden-Attribut der Filter überstimmen */
-	details[hidden] {
-		display: none;
-	}
-
 	details[open] {
 		padding-bottom: 0.2em;
 	}
@@ -588,6 +538,19 @@ const kategorien = [
 		font-size: 1.1rem;
 	}
 
+	/* Fragen durchnummeriert (seit 2026-12-20, Klaus), alle zugeklappt, keine Filter mehr */
+	.fragen {
+		counter-reset: frage;
+	}
+
+	.fragen > details {
+		counter-increment: frage;
+	}
+
+	summary h2::before {
+		content: counter(frage) '. ';
+	}
+
 	details > :not(summary) {
 		margin-right: 1.2em;
 		margin-left: 1.2em;
@@ -611,44 +574,6 @@ const kategorien = [
 	.lesetipp {
 		font-size: 1rem;
 	}
-	/* Filter-Knöpfe wie die Themen in der Galerie */
-	.kategorien {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35em;
-		margin: 0.4em 0 1.2em;
-	}
-
-	.kategorien a {
-		padding: 0.15em 0.65em;
-		border: 1px solid #ccc;
-		border-radius: 999px;
-		color: var(--schwarz);
-		font-size: 0.8em;
-		line-height: 1.6;
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.kategorien a:hover {
-		border-color: var(--schwarz);
-	}
-
-	.kategorien a[aria-current='true'] {
-		border-color: var(--gold);
-		background: var(--gold);
-		color: var(--schwarz);
-	}
-
-	@media (max-width: 539px) {
-		.kategorien {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			padding-bottom: 0.3em;
-			scrollbar-width: none;
-		}
-	}
-
 	/* aus /motive/ übernommen (Fragen zum Beisteuern und zum Shop) */
 	.knopf-schwarz {
 		display: inline-block;

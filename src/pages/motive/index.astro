@@ -6,8 +6,7 @@
 // #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import Menge from '../../components/Menge.astro';
-import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, qrFremd, shopLinkVon, shopHellVon } from '../../data/motive';
+import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets } from '../../data/motive';
 const setsMitMotiven = sets.filter((t) => t.nrn.length);
 const sucheZeigen = false;
 const chipsZeigen = themenZeigen || setsMitMotiven.length > 1;
@@ -20,7 +19,6 @@ const einfach = (t: string) =>
 const anzahl = (id: string) => fertig.filter((m) => themenVon(m).includes(id)).length;
 // Motive mit Video findet auch die Suche nach „Video“ oder „Ton“
 const mitVideo = (m: (typeof motive)[number]) => Boolean((m as { video?: string }).video);
-const qrLink = (m: (typeof motive)[number]) => qrFremd(m);
 const suchtext = (m: (typeof motive)[number]) =>
 	einfach([m.name, m.alt, ...((m as { stichwoerter?: string[] }).stichwoerter ?? []), mitVideo(m) ? 'Video Ton' : ''].join(' '));
 ---
@@ -30,30 +28,6 @@ const suchtext = (m: (typeof motive)[number]) =>
 	description="Motive für Demokratie und Grundgesetz in Schwarz-Rot-Gold: kostenlos herunterladen, selbst drucken oder fertig bedruckt im Shop bestellen."
 >
 	<!-- alte Sprungmarken der früheren Sammelseite: Motive auf ihre eigene Seite, Fragen auf /haeufige-fragen/ -->
-	<script is:inline>
-	// Klick auf das runde ▶ unter einem Motiv: Motivseite öffnen und das Video gleich abspielen
-	document.addEventListener('click', (e) => {
-		const z = e.target.closest('.zeichen.video');
-		if (!z) return;
-		e.preventDefault();
-		location.href = `/motive/${z.dataset.nr}/#abspielen`;
-	});
-	// Klick auf das graue T-Shirt: die Produkte dieses Motivs im Non-Profit-Shop in einem neuen Tab öffnen
-	document.addEventListener('click', (e) => {
-		const s = e.target.closest('.zeichen.shop');
-		if (!s) return;
-		e.preventDefault();
-		window.umami?.track('shop-oeffnen', { motiv: s.dataset.nr, ort: s.dataset.ort });
-		window.open(s.dataset.shop, '_blank', 'noopener');
-	});
-	// Klick auf das QR-Zeichen: den Link aus dem QR-Code in einem neuen Tab öffnen
-	document.addEventListener('click', (e) => {
-		const q = e.target.closest('.zeichen.qr');
-		if (!q) return;
-		e.preventDefault();
-		window.open(q.dataset.qr, '_blank', 'noopener');
-	});
-</script>
 
 <script is:inline>
 		(() => {
@@ -91,9 +65,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<button type="button" class="sortierung" data-richtung="alt" aria-label="Reihenfolge: älteste zuerst" title="Reihenfolge umkehren" hidden>↑ Älteste</button>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
-	{/* nur mit JavaScript (die Knöpfe gibt es ohne nicht) */}
-	<p class="will-hinweis" hidden>Aufkleber sind kostenlos: Mit <b>+</b> legst du sie in <a href="/will-haben/">„Will haben“</a> und bestellst sie dort.</p>
-	<script is:inline>document.querySelector('.will-hinweis').hidden = false;</script>
+	{/* seit 2026-12-20 (Klaus): bestellt wird nur noch auf der Motivseite (Großansicht), unter den Kacheln steht nur „Motiv N“ */}
+	<p class="will-hinweis">Zum Bestellen Motiv anklicken</p>
 
 	<ul class="raster">
 		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
@@ -111,14 +84,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 					/>
 					<span>
 						Motiv {motiv.kennung}
-						{mitVideo(motiv) && <i class="zeichen video" data-nr={motiv.kennung} title="Video abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z" fill="currentColor" /></svg><b class="sr-only">, mit Video und Ton</b></i>}
-						{qrLink(motiv) && <i class="zeichen qr" data-qr={qrLink(motiv)} title="Link im QR-Code öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm1-9h2v2H6zm10 0h2v2h-2zM6 16h2v2H6zm7-3h2v2h-2zm2 2h2v2h-2zm-2 2h2v4h-2zm4 0h4v2h-2v2h-2zm2-4h2v2h-2zm-2 6h2v2h-2z" /></svg><b class="sr-only">, mit QR-Code</b></i>}
-						{shopLinkVon(motiv) && <i class="zeichen shop" data-shop={shopLinkVon(motiv)} data-nr={motiv.kennung} data-ort="uebersicht" title={shopHellVon(motiv) ? 'Weißer Hintergrund – im Non-Profit-Shop ansehen' : 'Im Non-Profit-Shop ansehen'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#c4c4c4" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, im Non-Profit-Shop erhältlich</b></i>}
-						{shopHellVon(motiv) && <i class="zeichen shop" data-shop={shopHellVon(motiv)} data-nr={motiv.kennung} data-ort="uebersicht-hell" title="Transparenter Hintergrund – im Non-Profit-Shop ansehen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5 3 6.5l2 4 2-1V20.5h10V9.5l2 1 2-4-5.5-3c-.6 1.6-2 2.5-3.5 2.5s-2.9-.9-3.5-2.5z" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.3" stroke-linejoin="round" /></svg><b class="sr-only">, mit transparentem Hintergrund im Shop</b></i>}
 					</span>
 				</a>
-				{/* „Will haben“ (seit 2026-12-20): Aufkleber dieses Motivs auf die Merkliste, bestellt wird auf /will-haben/ */}
-				<div class="kachel-menge"><Menge nr={motiv.kennung} /></div>
 			</li>
 		))}
 		{entwuerfe.map((m) => (
@@ -446,20 +413,10 @@ const suchtext = (m: (typeof motive)[number]) =>
 		transform: scale(1.04);
 	}
 
-	.kachel-menge {
-		display: flex;
-		justify-content: center;
-		margin-top: 0.4em;
-	}
-
 	.will-hinweis {
 		margin: 0 0 1em;
 		color: var(--grau);
 		font-size: 0.9rem;
-	}
-
-	.will-hinweis[hidden] {
-		display: none;
 	}
 
 	.raster span {
@@ -468,63 +425,6 @@ const suchtext = (m: (typeof motive)[number]) =>
 		text-align: center;
 		font-size: 0.8em;
 		color: #6b6b6b;
-	}
-
-	/* kleine Zeichen hinter der Nummer: ▶ = Video mit Ton, QR = QR-Code */
-	.zeichen {
-		display: inline-block;
-		margin-left: 0.3em;
-		vertical-align: -0.12em;
-		color: var(--rot);
-	}
-
-	.zeichen svg {
-		display: block;
-		width: 1em;
-		height: 1em;
-	}
-
-	.raster .zeichen + .zeichen {
-		margin-left: 0.2em;
-	}
-
-	/* ▶ in einem runden Knopf: ein Klick öffnet die Motivseite und spielt das Video sofort (/motive/<nr>/#abspielen) */
-	.zeichen.video {
-		width: 1.7em;
-		height: 1.7em;
-		margin-left: 0.4em;
-		padding: 0.3em;
-		box-sizing: border-box;
-		border-radius: 50%;
-		background: #f0f0f0;
-		vertical-align: -0.45em;
-		cursor: pointer;
-	}
-
-	.zeichen.video svg {
-		width: 100%;
-		height: 100%;
-	}
-
-	.zeichen.video:hover {
-		background: #e0e0e0;
-	}
-
-	.zeichen.qr {
-		cursor: pointer;
-	}
-
-	/* T-Shirt grau gefüllt (nicht hellblau wie das Emoji: das ist die Farbe der AfD);
-	   führt direkt zu den Produkten des Motivs im Shop */
-	.zeichen.shop {
-		font-size: 1.15em;
-		vertical-align: -0.15em;
-		cursor: pointer;
-		transition: transform 0.15s ease;
-	}
-
-	.zeichen.shop:hover {
-		transform: scale(1.2);
 	}
 
 	.raster a:hover span {
