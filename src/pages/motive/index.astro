@@ -88,7 +88,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
 			))}
 		</nav>
-		<button type="button" class="sortierung" data-richtung="neu" aria-label="Reihenfolge: neueste zuerst" title="Reihenfolge umkehren" hidden>↓ Neueste</button>
+		<button type="button" class="sortierung" data-richtung="alt" aria-label="Reihenfolge: älteste zuerst" title="Reihenfolge umkehren" hidden>↑ Älteste</button>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
 	{/* nur mit JavaScript (die Knöpfe gibt es ohne nicht) */}
@@ -96,7 +96,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<script is:inline>document.querySelector('.will-hinweis').hidden = false;</script>
 
 	<ul class="raster">
-		{[...fertig].sort((a, b) => b.rang - a.rang).map((motiv) => (
+		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
+		{[...fertig].sort((a, b) => a.rang - b.rang).map((motiv) => (
 			<li data-nr={motiv.kennung} data-rang={motiv.rang} data-such={suchtext(motiv)} data-themen={[...themenVon(motiv), ...sets.filter((t) => t.nrn.includes(motiv.kennung)).map((t) => t.id)].join(' ')}>
 				<a href={`/motive/${motiv.kennung}/`}>
 					<Image
@@ -218,7 +219,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			sortieren(richtung);
 			merken('motive-sortierung', richtung);
 		});
-		if (lesen('motive-sortierung') === 'alt') sortieren('alt');
+		if (lesen('motive-sortierung') === 'neu') sortieren('neu');
 	})();
 </script>
 

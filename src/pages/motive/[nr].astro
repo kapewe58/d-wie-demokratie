@@ -269,8 +269,8 @@ const klein = (name?: string) =>
 <script is:inline>
 	// Reihenfolge „Älteste zuerst“, falls auf /motive/ so gewählt: Pfeile ‹ › und die Leiste unten blättern dann aufwärts
 	(() => {
-		let alt = false;
-		try { alt = localStorage.getItem('motive-sortierung') === 'alt'; } catch (e) {}
+		let alt = true; // seit 2026-12-20 standardmäßig älteste zuerst, außer auf /motive/ „↓ Neueste“ gewählt
+		try { alt = localStorage.getItem('motive-sortierung') !== 'neu'; } catch (e) {}
 		if (!alt) return;
 		document.querySelectorAll('.motiv-pfeile a[data-alt]').forEach((a) => {
 			const nr = a.dataset.alt;
@@ -288,8 +288,8 @@ const klein = (name?: string) =>
 		const id = new URL(location.href).searchParams.get('thema');
 		const liste = id && themenListen[id];
 		if (!liste || !liste.nrn.includes(ich)) return;
-		let alt = false;
-		try { alt = localStorage.getItem('motive-sortierung') === 'alt'; } catch (e) {}
+		let alt = true; // seit 2026-12-20 standardmäßig älteste zuerst, außer auf /motive/ „↓ Neueste“ gewählt
+		try { alt = localStorage.getItem('motive-sortierung') !== 'neu'; } catch (e) {}
 		const reihe = alt ? [...liste.nrn] : [...liste.nrn].reverse();
 		const n = reihe.length;
 		const i = reihe.indexOf(ich);
