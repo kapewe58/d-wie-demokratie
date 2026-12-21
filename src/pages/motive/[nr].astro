@@ -93,7 +93,8 @@ const klein = (name?: string) =>
 				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
 			</div>
 			{/* seit 2026-12-20 (Klaus) unter dem Bild statt darüber */}
-			<p class="zurueck"><a href="/motive/">← Alle Motive</a></p>
+			{/* seit 2026-12-21 (Klaus): daneben der Filter, zu dem das Motiv gehört (Gratis-Aufkleber oder Nur Shop und Download) */}
+			<p class="zurueck"><a href="/motive/">← Alle Motive</a><a href={`/motive/?thema=${angebotVon(motiv)}`}>← {angebote.find((a) => a.id === angebotVon(motiv))!.name}</a></p>
 			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
 			    Reihenfolge wie auf /motive/ (seit 2026-12-10): normal „Neueste zuerst“, › führt also zur nächstniedrigeren Nummer;
 			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
@@ -422,6 +423,9 @@ const klein = (name?: string) =>
 <style>
 	.zurueck {
 		margin: 0.6em 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3em 1.5em;
 	}
 
 	.zurueck a,

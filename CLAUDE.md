@@ -199,3 +199,5 @@ Since 2026-12-21 (Klaus) motifs 1, 2, 3, 6 and 8 are back online as „Nur Shop 
 Since 2026-12-21 (Klaus) the visible name of „Will haben“ is „Gratis bestellen“ (tab label with count, page h1, FAQ, Datenschutz, hint on the motif page). On screens below 430 px the tab shows only „Bestellen N“ (.will-lang/.will-kurz in Layout.astro), because „Gratis bestellen“ does not fit the bar on phones. URL /will-haben/, localStorage key, event name, script and Umami event names keep the old name on purpose.
 
 Since 2026-12-21 (Klaus) the motif page no longer shows the line „<Filter> · 5 von 12 · alle Motive“ under ‹ Motiv N › (Klaus found it confusing). Paging within a filter (?thema=) still works, silently.
+
+Since 2026-12-21 (Klaus) the motif page shows, next to „← Alle Motive“, a second back link to the filter the motif belongs to („← Gratis-Aufkleber“ or „← Nur Shop und Download“, via angebotVon). It does not depend on where the visitor came from. On narrow phones the two links stack.
