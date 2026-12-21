@@ -35,6 +35,8 @@ const menue = [
 	{ href: '/', text: 'Startseite' },
 	{ href: '/haeufige-fragen/', text: 'Antworten' },
 	{ href: '/motive/', text: 'Motive' },
+	// seit 2026-12-21 (Klaus): nur sichtbar, solange der Reiter „Aufkleber bestellen“ verborgen ist (Skript beim Reiter)
+	{ href: '/aufkleber-bestellen/', text: 'Gratis Aufkleber bestellen', will: true },
 	{ href: '/geschichte-unserer-flagge/', text: 'Kleine Geschichte unserer Flagge' },
 	{ href: '/verbuendete/', text: 'Verbündete' },
 	// Anmeldung steht unten auf jeder Seite mit Teilen-Kasten; auf den anderen (Impressum usw.) zur Startseite
@@ -45,7 +47,7 @@ const menueKlein = [
 	{ href: '/datenschutz/', text: 'Datenschutz' },
 ];
 // „Will haben“ (seit 2026-12-20): eigener Reiter, nur sichtbar, wenn etwas auf der Merkliste steht (oder man auf der Seite ist)
-const aufWillHaben = pfad.startsWith('/will-haben');
+const aufWillHaben = pfad.startsWith('/aufkleber-bestellen'); // Seite hieß bis 2026-12-21 /will-haben/ (leitet weiter)
 const ohneReiter = !aufWillHaben && !reiter.some((r) => (r === '/' ? pfad === '/' : pfad.startsWith(r)));
 // Seiten ohne eigenen Reiter, die im Menü stehen, bekommen einen Reiter für die aktuelle Seite: am Computer hinter
 // „Motive“, auf dem Handy statt „Motive“ (beides passt dort nicht). Namen: `kurz` am Computer,
@@ -172,7 +174,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 					</a>
 					<a href="/geschichte-unserer-flagge/" class="flagge-jahre" title={`${flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`} aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}><span aria-hidden="true"><span class="flagge-zahl">{flaggeJahre}</span> Jahre</span><span class="sr-only">{flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></a>
 					{/* „Will haben 7“: Zahl = Aufkleber auf der Merkliste (localStorage, Skript unten); ohne Auswahl verborgen */}
-					<a href="/will-haben/" class="will-reiter" data-bestellbar={bestellbar().join(' ')} hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}><span class="will-lang">Gratis bestellen</span><span class="will-kurz">Bestellen</span><span class="will-zahl"></span></a>
+					<a href="/aufkleber-bestellen/" class="will-reiter" data-bestellbar={bestellbar().join(' ')} hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}><span class="will-lang">Aufkleber bestellen</span><span class="will-kurz">Bestellen</span><span class="will-zahl"></span></a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -210,9 +212,14 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 							a.querySelector('.will-zahl').textContent = n > 0 ? ' ' + n : '';
 							a.hidden = !(n > 0 || hier);
 							a.parentNode.classList.toggle('mit-will', !a.hidden);
-							a.setAttribute('aria-label', n > 0 ? 'Gratis bestellen: ' + n + ' Aufkleber' : 'Gratis bestellen');
+							// Menüeintrag „Gratis Aufkleber bestellen“ nur, wenn der Reiter fehlt
+							var m = document.querySelector('.will-menue');
+							if (m) m.hidden = !a.hidden;
+							a.setAttribute('aria-label', n > 0 ? 'Aufkleber bestellen: ' + n + ' ausgewählt' : 'Aufkleber bestellen');
 						}
 						zaehlen();
+						// das Menü steht erst weiter unten im HTML: danach noch einmal abgleichen
+						document.addEventListener('DOMContentLoaded', zaehlen);
 						window.addEventListener('will-haben', zaehlen);
 						window.addEventListener('storage', function (e) {
 							if (e.key === 'will-haben') zaehlen();
@@ -234,7 +241,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 					</summary>
 					<div class="menue-liste">
 						{menue.map((m) => (
-							<a href={m.href} aria-current={pfad === m.href ? 'page' : undefined}>{m.text}{'entwurf' in m && m.entwurf && <span class="nur-lokal">nur lokal</span>}</a>
+							<a href={m.href} class:list={{ 'will-menue': 'will' in m }} hidden={'will' in m && aufWillHaben} aria-current={pfad === m.href ? 'page' : undefined}>{m.text}{'entwurf' in m && m.entwurf && <span class="nur-lokal">nur lokal</span>}</a>
 						))}
 						<div class="menue-klein">
 							{menueKlein.map((m) => (
@@ -703,7 +710,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		display: none;
 	}
 
-	/* „Gratis bestellen“ ist auf schmalen Handys zu lang für die Leiste: dort nur „Bestellen“ (Klaus, 2026-12-21) */
+	/* „Aufkleber bestellen“ (bis 2026-12-21 „Gratis bestellen“) ist auf schmalen Handys zu lang für die Leiste: dort nur „Bestellen“ (Klaus, 2026-12-21) */
 	.will-kurz {
 		display: none;
 	}
@@ -755,6 +762,10 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 		background: #ffffff;
 		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 		font-weight: bold;
+	}
+
+	.menue-liste a[hidden] {
+		display: none;
 	}
 
 	.menue-liste a {
