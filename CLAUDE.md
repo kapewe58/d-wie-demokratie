@@ -211,3 +211,5 @@ Since 2026-12-21 (Klaus) the phone number on the order page is optional (no `req
 Since 2026-12-21 (Klaus) the order page shows only „← Gratis-Aufkleber“ (/motive/?thema=kostenlos) under the list instead of „← Alle Motive“.
 
 Since 2026-12-21 (Klaus) QR /q/59 leads to https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15 (Lutherbibel, verses 13–15 highlighted). A `#:~:text=` fragment does not work after a redirect. `qrFremd()` now resolves /q/<code> addresses via qr-codes.ts, so motif 59 also shows the button „Link im QR-Code öffnen“, like 58 (the button links straight to the target and is not counted as a scan).
+
+Spreadshop 2026-12-21: 58 → 361218022 (46 products, same method), published and linked at Klaus's wish despite „JÜRGEN KLOPP“ on the motif. If Spreadshirt rejects it later, remove the link. Metadata deliberately without Klopp in name, description and tags.
