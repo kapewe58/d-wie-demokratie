@@ -147,11 +147,11 @@ const klein = (name?: string) =>
 			      dieser Fassung im Shop (neuer Tab; T-Shirt grau = weißer Hintergrund, weiß = transparent) */}
 				{/* seit 2026-12-21: Motive mit nurShop (nur Download und Shop) haben kein Mengenfeld, nur einen Hinweis */}
 				{nurShop(motiv) ? (
-					<p class="zeilen-hinweis nur-shop-hinweis">Für dieses Motiv gibt es keine kostenlosen Aufkleber.</p>
+					<p class="zeilen-hinweis nur-shop-hinweis">Für dieses Motiv gibt es keine Gratis-Aufkleber.</p>
 				) : (
 					<>
 						<div class="zeile will-zeile">
-							<span class="zeile-text">Kostenlose Aufkleber</span>
+							<span class="zeile-text">Gratis-Aufkleber</span>
 							<Menge nr={motiv.kennung} gross />
 						</div>
 						{/* seit 2026-12-20 (Klaus): sagt, wo man die Bestellung abschließt; ohne JS (Mengenfeld versteckt) ausgeblendet */}

@@ -591,7 +591,7 @@ export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).
 // Angebot je Motiv (seit 2026-12-21): kostenlose Aufkleber über „Will haben“ oder nur Download und Shop (Feld nurShop: true).
 // Die beiden Filterknöpfe auf /motive/ (?thema=kostenlos / ?thema=nur-shop) und das Blättern darin nutzen den Themen-Mechanismus.
 export const angebote = [
-	{ id: 'kostenlos', name: 'Kostenlose Aufkleber' },
+	{ id: 'kostenlos', name: 'Gratis-Aufkleber' },
 	{ id: 'nur-shop', name: 'Nur Shop und Download' },
 ];
 export const nurShop = (m: unknown) => Boolean((m as { nurShop?: boolean }).nurShop);

@@ -69,7 +69,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
 	{/* seit 2026-12-20 (Klaus): bestellt wird nur noch auf der Motivseite (Großansicht), unter den Kacheln steht nur „Motiv N“ */}
-	<p class="lead will-hinweis">Zum Bestellen Motiv anklicken</p>
+	<p class="lead will-hinweis">Gratis-Aufkleber: Motiv anklicken</p>
 
 	<ul class="raster">
 		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
@@ -88,6 +88,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 					<span>
 						Motiv {motiv.kennung}
 					</span>
+					{/* seit 2026-12-21 (Klaus): goldener Rahmen bei Motiven mit Gratis-Aufklebern; mit Merkliste voll gold und mit Menge */}
+					{!nurShop(motiv) && <span class="gratis">Gratis-Aufkleber</span>}
 				</a>
 			</li>
 		))}
@@ -197,24 +199,18 @@ const suchtext = (m: (typeof motive)[number]) =>
 </script>
 
 <script>
-	// Ausgewählte Aufkleber („Will haben“, seit 2026-12-20): unter der Kachel neben „Motiv N“ steht „· 3 Aufkleber“,
-	// („· 3 Stück“) solange das Motiv auf der Merkliste steht (nur im Browser, localStorage 'will-haben')
+	// Ausgewählte Aufkleber („Will haben“): seit 2026-12-21 wird der goldene Rahmen „Gratis-Aufkleber“ unter der Kachel
+	// voll gold und zeigt die Menge („3 Gratis-Aufkleber“), solange das Motiv auf der Merkliste steht
+	// (nur im Browser, localStorage 'will-haben'); vorher stand „· 3 Stück“ hinter „Motiv N“
 	import { lesen } from '../../scripts/will-haben';
 	function anzahlenZeigen() {
 		const liste = lesen();
 		document.querySelectorAll<HTMLElement>('.raster li[data-nr]').forEach((li) => {
-			const zeile = li.querySelector('a > span');
-			if (!zeile) return;
-			let marke = zeile.querySelector<HTMLElement>('.gewaehlt');
+			const marke = li.querySelector<HTMLElement>('.gratis');
+			if (!marke) return;
 			const n = liste[li.dataset.nr ?? ''] ?? 0;
-			if (n > 0) {
-				if (!marke) {
-					marke = document.createElement('b');
-					marke.className = 'gewaehlt';
-					zeile.append(marke);
-				}
-				marke.textContent = ` · ${n} Stück`;
-			} else marke?.remove();
+			marke.textContent = n > 0 ? `${n} Gratis-Aufkleber` : 'Gratis-Aufkleber';
+			marke.classList.toggle('voll', n > 0);
 		});
 	}
 	anzahlenZeigen();
@@ -461,8 +457,26 @@ const suchtext = (m: (typeof motive)[number]) =>
 		color: #6b6b6b;
 	}
 
-	/* „· 3 Stück“ hinter „Motiv N“ (per Skript eingefügt, daher :global) */
-	.raster :global(.gewaehlt) {
+	/* goldener Rahmen „Gratis-Aufkleber“ unter „Motiv N“ (seit 2026-12-21); .voll setzt das Skript, wenn das Motiv
+	   auf der Merkliste steht */
+	.raster span.gratis {
+		display: table;
+		margin: 0.1em auto 0;
+		padding: 0.15em 0.7em;
+		border: 1.5px solid var(--gold);
+		border-radius: 999px;
+		background: #fff8d6;
+		color: var(--schwarz);
+		font-size: 0.75em;
+		white-space: nowrap;
+	}
+
+	.raster span.gratis:global(.voll) {
+		background: var(--gold);
+		font-weight: bold;
+	}
+
+	.raster a:hover span.gratis {
 		color: var(--schwarz);
 	}
 
