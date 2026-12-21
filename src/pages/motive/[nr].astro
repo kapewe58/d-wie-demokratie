@@ -311,11 +311,10 @@ const klein = (name?: string) =>
 		const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; return a; };
 		unten.append(
 			i > 0 ? link(ziel(reihe[i - 1]), `← Motiv ${reihe[i - 1]}`) : document.createElement('span'),
-			link(`/motive/?thema=${id}`, `Alle in „${liste.name}“`),
+			// „Alle“ heißt immer alle Motive (seit 2026-12-21, Klaus; vorher „Alle in „Thema““ zum gefilterten /motive/)
+			link('/motive/', 'Alle Motive'),
 			i < n - 1 ? link(ziel(reihe[i + 1]), `Motiv ${reihe[i + 1]} →`) : document.createElement('span'),
 		);
-		const oben = document.querySelector('.zurueck a');
-		if (oben) { oben.href = `/motive/?thema=${id}`; oben.textContent = `← Alle in „${liste.name}“`; }
 	})();
 </script>
 
