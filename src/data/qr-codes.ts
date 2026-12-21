@@ -7,5 +7,6 @@
 // Ziel = Pfad auf unserer Seite ('/motive/59/', '/motive/59/#abspielen', '/audio/….mp3') oder eine volle https-Adresse.
 // Seit 2026-12-21; erstes Motiv mit /q/-Code: 59.
 export const qrCodes: Record<string, string> = {
-	'59': '/motive/59/',
+	// 59 seit 2026-12-21 (Klaus) direkt zur Bibelstelle „Die Flucht nach Ägypten“ (Matthäus 2, Lutherbibel) bei bibleserver.com (Verse 13–15; ein #:~:text=-Sprung greift nach Weiterleitungen nicht)
+	'59': 'https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15',
 };

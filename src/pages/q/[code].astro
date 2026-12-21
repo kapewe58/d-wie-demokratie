@@ -47,6 +47,6 @@ const { ziel } = Astro.props as { ziel: string };
 		></script>
 	</head>
 	<body>
-		<p><a href={ziel}>Weiter zu d-wie-demokratie.de</a></p>
+		<p><a href={ziel}>{ziel.startsWith('/') ? 'Weiter zu d-wie-demokratie.de' : 'Weiter'}</a></p>
 	</body>
 </html>

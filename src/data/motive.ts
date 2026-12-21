@@ -11,6 +11,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
+import { qrCodes } from './qr-codes';
 
 const liste = [
 	{
@@ -650,7 +651,11 @@ export const shopHellVon = (motiv: { shop?: string; fassungen?: { name?: string;
 };
 
 export const qrFremd = (motiv: object) => {
-	const qr = (motiv as { qr?: string }).qr ?? '';
+	let qr = (motiv as { qr?: string }).qr ?? '';
+	// /q/<code>-Adressen (seit 2026-12-21): das Ziel aus src/data/qr-codes.ts zeigen, damit der Knopf direkt dorthin führt
+	// (und nicht als Scan gezählt wird); bleibt das Ziel auf unserer Seite, gibt es wie bisher keinen Knopf
+	const q = qr.match(/^https?:\/\/(?:www\.)?d-wie-demokratie\.de\/q\/([^/?#]+)\/?$/);
+	if (q && qrCodes[q[1]]) qr = qrCodes[q[1]].startsWith('/') ? 'https://d-wie-demokratie.de' + qrCodes[q[1]] : qrCodes[q[1]];
 	return /^https?:\/\/(www\.)?d-wie-demokratie\.de(\/|$)/.test(qr) ? '' : qr;
 };
 
