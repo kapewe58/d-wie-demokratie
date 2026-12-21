@@ -65,7 +65,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			Noch nichts ausgewählt. Such dir bei den <a href="/motive/">Motiven</a> aus, was du haben willst: Mit <b>+</b> unter
 			einem Motiv kommt es hierher.
 		</p>
-		<p class="mehr" hidden><a href="/motive/">← Alle Motive</a></p>
+		<p class="mehr" hidden><a href="/motive/?thema=kostenlos">← Gratis-Aufkleber</a></p>
 
 		<!-- Bestellformular: erscheint, sobald etwas ausgewählt ist -->
 		<form class="formular" data-ziel={bestellUrl} data-neuigkeiten={neuigkeitenUrl} hidden novalidate>
@@ -99,7 +99,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<input name="email" type="email" maxlength="150" autocomplete="email" required />
 			</label>
 			<label>Telefonnummer
-				<span class="hinweis">Freiwillig, für Rückfragen zu deiner Bestellung.</span>
+				<span class="hinweis">Für Rückfragen zu deiner Bestellung.</span>
 				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" />
 			</label>
 			<label>Website
@@ -491,9 +491,12 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 		text-align: center;
 	}
 
-	/* gleiche Größe und Farbe wie „← Alle Motive“ auf den Motivseiten (seit 2026-12-20) */
+	/* gleiche Größe und Farbe wie „← Alle Motive“ auf den Motivseiten (seit 2026-12-20); seit 2026-12-21 nur noch „← Gratis-Aufkleber“ (Klaus) */
 	.mehr {
 		margin: 0.6em 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3em 1.5em;
 	}
 
 	.mehr a {

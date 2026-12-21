@@ -206,4 +206,6 @@ Since 2026-12-21 (Klaus) the motif page shows, next to „← Alle Motive“, a 
 
 Spreadshop 2026-12-21: 59 → 361217210 (white, 46 products) / 361217260 (light, 42), 57 → 361217240 / 361217324, all published, visible in the shop the same day and linked. Method (much faster than clicking): upload the PNGs in the partner area, then copy `assortmentRule` and `templateProducts` from a reference composition (white: 55 → composition 32b5ce03ad6400f9, light: 55 hell → 32b5cdff262b05a0) via GET/PUT `/api/pubc/partner/215774015/compositions/<id>` in the logged-in partner tab, replacing the reference designId with the new one, and set `metaData` name/description/tags in the same PUT. Then switch on „Bei Spreadshop veröffentlichen“ and click „Speichern & Veröffentlichen“ in the UI. 58 was deliberately not uploaded (name of Jürgen Klopp on merchandise).
 
-Since 2026-12-21 (Klaus) the phone number on the order page is optional (no `required`, hint „Freiwillig, für Rückfragen …“). The script sends `phoneNumber` to the Lead Capture only when it is filled in. Datenschutz #bestellungen adjusted.
+Since 2026-12-21 (Klaus) the phone number on the order page is optional (no `required`, no star; hint „Für Rückfragen zu deiner Bestellung.“). The script sends `phoneNumber` to the Lead Capture only when it is filled in. Datenschutz #bestellungen adjusted.
+
+Since 2026-12-21 (Klaus) the order page shows only „← Gratis-Aufkleber“ (/motive/?thema=kostenlos) under the list instead of „← Alle Motive“.
