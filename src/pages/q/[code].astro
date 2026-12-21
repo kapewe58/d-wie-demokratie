@@ -1,0 +1,52 @@
+---
+// Weiterleitung für QR-Codes auf gedruckten Aufklebern: /q/<code>/ → Ziel aus src/data/qr-codes.ts.
+// Zählt den Scan in Umami (Seitenaufruf /q/<code>/ und Ereignis „qr-scan“ mit `code`) und leitet dann weiter.
+// Höchstens 1,5 s Wartezeit, falls die Statistik nicht lädt; ohne JavaScript nach 1 s per meta refresh.
+import { qrCodes } from '../../data/qr-codes';
+
+export function getStaticPaths() {
+	return Object.entries(qrCodes).map(([code, ziel]) => ({ params: { code }, props: { ziel } }));
+}
+
+const { code } = Astro.params;
+const { ziel } = Astro.props as { ziel: string };
+---
+
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Weiterleitung …</title>
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`1;url=${ziel}`} />
+		<script is:inline define:vars={{ code, ziel }}>
+			let weg = false;
+			const weiter = () => {
+				if (weg) return;
+				weg = true;
+				location.replace(ziel);
+			};
+			setTimeout(weiter, 1500);
+			window.zaehlen = () => {
+				const u = window.umami;
+				if (!u || typeof u.track !== 'function') return weiter();
+				Promise.all([Promise.resolve(u.track()), Promise.resolve(u.track('qr-scan', { code }))]).then(weiter, weiter);
+			};
+		</script>
+		<!-- wie in Layout.astro, aber ohne automatische Zählung: gezählt wird oben, bevor es weitergeht -->
+		<script
+			is:inline
+			async
+			src="https://stats.5-finger.com/script.js"
+			data-website-id="1700ae4d-0b3e-4de1-8e27-dd8e4a7c96d3"
+			data-domains="d-wie-demokratie.de"
+			data-auto-track="false"
+			onload="zaehlen()"
+			onerror="zaehlen()"
+		></script>
+	</head>
+	<body>
+		<p><a href={ziel}>Weiter zu d-wie-demokratie.de</a></p>
+	</body>
+</html>

@@ -290,11 +290,12 @@ const liste = [
 	},
 	{
 		// 2026-12-19; reines Textmotiv in Affinity (Ordner „Motiv 59 – Jesus“, 59-Jesus.af; Export motiv-59-qr.png), nur eine Fassung (weiß/gelb).
-		// Matthäus 2,13–15 = Flucht nach Ägypten. QR-Code zur eigenen Motivseite /motive/59/.
+		// Matthäus 2,13–15 = Flucht nach Ägypten. QR-Code bis 2026-12-21 zur Motivseite /motive/59/; ab der Neugestaltung
+		// (2026-12-21) zur QR-Adresse /q/59 (Ziel in src/data/qr-codes.ts).
 		nr: 59,
 		name: 'Jesus Flüchtling',
 		themen: ['klare-kante'],
-		qr: 'https://d-wie-demokratie.de/motive/59/',
+		qr: 'https://d-wie-demokratie.de/q/59',
 		stichwoerter: ['Jesus', 'Flüchtling', 'Flucht', 'Geflüchtete', 'Matthäus', 'Bibel', 'Ägypten', 'Weihnachten', 'Christen', 'Kirche', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
