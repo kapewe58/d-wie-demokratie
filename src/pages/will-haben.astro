@@ -98,9 +98,9 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<span class="hinweis">Für die Bestätigung deiner Bestellung.</span>
 				<input name="email" type="email" maxlength="150" autocomplete="email" required />
 			</label>
-			<label><span>Telefonnummer<span class="muss" aria-hidden="true">*</span></span>
-				<span class="hinweis">Für Rückfragen zu deiner Bestellung.</span>
-				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" required />
+			<label>Telefonnummer
+				<span class="hinweis">Freiwillig, für Rückfragen zu deiner Bestellung.</span>
+				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" />
 			</label>
 			<label>Website
 				<input name="website" inputmode="url" maxlength="200" placeholder="z. B. meine-seite.de" autocomplete="url" />
@@ -366,7 +366,8 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				addressCity: wert('ort'),
 				addressCountry: 'Deutschland',
 				emailAddress: wert('email'),
-				phoneNumber: wert('telefon'),
+				// Telefon seit 2026-12-21 freiwillig (Klaus); leer wird es gar nicht erst mitgeschickt
+				...(wert('telefon') ? { phoneNumber: wert('telefon') } : {}),
 				website,
 				description: wert('hinweis'),
 			};
