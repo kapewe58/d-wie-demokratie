@@ -10,7 +10,7 @@ interface Props {
 const { nr, wort, gross = false } = Astro.props;
 ---
 
-<div class:list={['menge', { gross }]} data-nr={nr} role="group" aria-label={`Aufkleber von Motiv ${nr}: will haben`} hidden>
+<div class:list={['menge', { gross }]} data-nr={nr} role="group" aria-label={`Aufkleber von Motiv ${nr}: Anzahl`} hidden>
 	{wort && <span class="menge-wort" aria-hidden="true">{wort}</span>}
 	<button type="button" class="minus" aria-label={`Einen Aufkleber von Motiv ${nr} weniger`} title="Einen weniger">−</button>
 	<input type="text" inputmode="numeric" pattern="[0-9]*" value="0" maxlength="5" aria-label={`Anzahl Aufkleber von Motiv ${nr}`} />

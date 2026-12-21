@@ -172,7 +172,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 					</a>
 					<a href="/geschichte-unserer-flagge/" class="flagge-jahre" title={`${flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`} aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}><span aria-hidden="true"><span class="flagge-zahl">{flaggeJahre}</span> Jahre</span><span class="sr-only">{flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></a>
 					{/* „Will haben 7“: Zahl = Aufkleber auf der Merkliste (localStorage, Skript unten); ohne Auswahl verborgen */}
-					<a href="/will-haben/" class="will-reiter" data-bestellbar={bestellbar().join(' ')} hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}>Will haben<span class="will-zahl"></span></a>
+					<a href="/will-haben/" class="will-reiter" data-bestellbar={bestellbar().join(' ')} hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}><span class="will-lang">Gratis bestellen</span><span class="will-kurz">Bestellen</span><span class="will-zahl"></span></a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -210,7 +210,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 							a.querySelector('.will-zahl').textContent = n > 0 ? ' ' + n : '';
 							a.hidden = !(n > 0 || hier);
 							a.parentNode.classList.toggle('mit-will', !a.hidden);
-							a.setAttribute('aria-label', n > 0 ? 'Will haben: ' + n + ' Aufkleber' : 'Will haben');
+							a.setAttribute('aria-label', n > 0 ? 'Gratis bestellen: ' + n + ' Aufkleber' : 'Gratis bestellen');
 						}
 						zaehlen();
 						window.addEventListener('will-haben', zaehlen);
@@ -701,6 +701,21 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 	/* „Will haben 7“ (seit 2026-12-20) */
 	nav .will-reiter[hidden] {
 		display: none;
+	}
+
+	/* „Gratis bestellen“ ist auf schmalen Handys zu lang für die Leiste: dort nur „Bestellen“ (Klaus, 2026-12-21) */
+	.will-kurz {
+		display: none;
+	}
+
+	@media (max-width: 429px) {
+		.will-lang {
+			display: none;
+		}
+
+		.will-kurz {
+			display: inline;
+		}
 	}
 
 	/* „Will haben“ ersetzt „211 Jahre“ auf allen Breiten (Klaus, 2026-12-20; die Geschichte bleibt im Menü ☰),
