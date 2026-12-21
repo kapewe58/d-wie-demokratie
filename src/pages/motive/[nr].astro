@@ -169,7 +169,7 @@ const klein = (name?: string) =>
 				    linksbündig unter den T-Shirt-Zeilen, über beide Spalten, ohne den Block zu verbreitern */}
 				{/* „Non-Profit-Shop“ führt zu den Produkten der ersten Fassung mit Shop-Link (seit 2026-12-20) */}
 				{motiv.fassungen.some((g, k) => shopVon(g, k)) && (
-					<p class="zeilen-hinweis">T-Shirts etc. in unserem <a href={motiv.fassungen.map((g, k) => shopVon(g, k)).find(Boolean)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort="motivseite-hinweis">Non-Profit-Shop</a> bestellen</p>
+					<p class="zeilen-hinweis">T-Shirts etc. in unserem <a href="https://d-wie-demokratie.myspreadshop.de/" target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort="motivseite-hinweis">Non-Profit-Shop</a> bestellen</p>
 				)}
 			</div>
 			{/* Erklärzeile der Fassung („Motiv mit weißem Hintergrund.“) seit 2026-12-09 ausgeblendet: das sagen jetzt die Links oben;
@@ -196,7 +196,7 @@ const klein = (name?: string) =>
 				    bzw. -aufkleber-9-5cm.pdf existiert */}
 				{i === 0 && (pdfLink(motiv.kennung, '-aufkleber-9cm') || pdfLink(motiv.kennung, '-aufkleber-9-5cm')) && (
 					<li class="aufkleber-pdfs">
-						Aufkleber-PDF für Druckereien:{' '}
+						Aufkleber-PDF:{' '}
 						{[
 							{ endung: '-aufkleber-9cm', text: 'Ø 9 cm', titel: 'Rund, Ø 9 cm, mit Schnittlinie als Sonderfarbe' },
 							{ endung: '-aufkleber-9-5cm', text: 'Ø 9,5 cm', titel: 'Rund, Ø 9,5 cm, rund gestanzt, ohne Schnittlinie' },
@@ -663,11 +663,13 @@ const klein = (name?: string) =>
 		color: #444;
 	}
 
+	/* seit 2026-12-21 (Klaus) linksbündig mit dem Block darüber (Gratis-Aufkleber, T-Shirts): gleiche Breite, mittig */
 	.links {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4em 1.4em;
-		margin: 0.8em 0;
+		width: min(100%, 430px);
+		margin: 0.8em auto;
 		padding: 0;
 		list-style: none;
 	}

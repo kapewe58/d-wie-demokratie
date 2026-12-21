@@ -213,3 +213,7 @@ Since 2026-12-21 (Klaus) the order page shows only „← Gratis-Aufkleber“ (/
 Since 2026-12-21 (Klaus) QR /q/59 leads to https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15 (Lutherbibel, verses 13–15 highlighted). A `#:~:text=` fragment does not work after a redirect. `qrFremd()` now resolves /q/<code> addresses via qr-codes.ts, so motif 59 also shows the button „Link im QR-Code öffnen“, like 58 (the button links straight to the target and is not counted as a scan).
 
 Spreadshop 2026-12-21: 58 → 361218022 (46 products, same method), published and linked at Klaus's wish despite „JÜRGEN KLOPP“ on the motif. If Spreadshirt rejects it later, remove the link. Metadata deliberately without Klopp in name, description and tags.
+
+Since 2026-12-21 (Klaus) the download links on the motif page (`.links`) are aligned with the block above them: same width `min(100%, 430px)`, centred. Their left edge now lines up with „Gratis-Aufkleber“ and the T-shirt rows. Label shortened to „Aufkleber-PDF:“ (was „Aufkleber-PDF für Druckereien:“).
+
+Since 2026-12-21 (Klaus) the link „Non-Profit-Shop“ in the hint „T-Shirts etc. in unserem Non-Profit-Shop bestellen“ goes to the shop's home page https://d-wie-demokratie.myspreadshop.de/ (whole shop for browsing). Before, it went to the motif's designs, the same target as the T-shirt rows above it.
