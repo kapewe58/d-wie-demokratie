@@ -201,3 +201,5 @@ Since 2026-12-21 (Klaus) the visible name of „Will haben“ is „Gratis beste
 Since 2026-12-21 (Klaus) the motif page no longer shows the line „<Filter> · 5 von 12 · alle Motive“ under ‹ Motiv N › (Klaus found it confusing). Paging within a filter (?thema=) still works, silently.
 
 Since 2026-12-21 (Klaus) the motif page shows, next to „← Alle Motive“, a second back link to the filter the motif belongs to („← Gratis-Aufkleber“ or „← Nur Shop und Download“, via angebotVon). It does not depend on where the visitor came from. On narrow phones the two links stack.
+
+2026-12-21: all shop links checked against the public Spreadshop design list (https://d-wie-demokratie.myspreadshop.de/designs, 4 pages, 44 published designs). Every link on the site points to a published design. Links re-added for 1, 2, 3, 6, 8. Not in the shop: 57, 58, 59. Also still published but not linked: old duplicates 361049075/361049079 (Motiv 4), 361090632 (Motiv 7), 361123554 („Kein Märchen – Motiv 51“), and the offline motifs 19, 27, 29, 50.

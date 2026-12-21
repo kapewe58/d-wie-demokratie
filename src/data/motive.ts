@@ -15,8 +15,8 @@ import type { ImageMetadata } from 'astro';
 const liste = [
 	{
 		nr: 1,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
-		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		nurShop: true,
 		name: 'D wie Demokratie',
 		themen: ['klassiker'],
@@ -40,8 +40,8 @@ const liste = [
 		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-v2.png / .pdf
 		varianten: [
 			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
-			{ endung: '-v2', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
-			{ endung: '-v2-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-v2', name: 'Für alle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061817', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-v2-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361061858', text: 'Motiv mit transparentem Hintergrund.' },
 			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
 			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
 			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
@@ -51,9 +51,10 @@ const liste = [
 	},
 	{
 		nr: 2,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
-		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360826940',
 		name: 'Drei Entchen für die Demokratie',
 		themen: ['tiere', 'kinder'],
 		stichwoerter: ['Entchen', 'Enten', 'Badeenten', 'Tiere', 'Humor', 'lustig'],
@@ -75,15 +76,17 @@ const liste = [
 			{
 				endung: '-dunkel',
 				name: 'Für dunkle Produkte',
+				shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360830490',
 				text: 'Motiv mit transparentem Hintergrund. Schrift und Augen weiß und ein feiner weißer Rand um die schwarze Ente.',
 			},
 		],
 	},
 	{
 		nr: 3,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
-		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090681',
 		name: 'Gesunde Vielfalt',
 		themen: ['natur'],
 		stichwoerter: ['Früchte', 'Obst', 'Erdbeeren', 'Aprikosen', 'Johannisbeeren', 'Vielfalt'],
@@ -148,9 +151,10 @@ const liste = [
 	},
 	{
 		nr: 6,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
-		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090683',
 		name: 'Demokratie braucht Schärfe',
 		themen: ['natur', 'klassiker'],
 		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage'],
@@ -192,9 +196,10 @@ const liste = [
 	},
 	{
 		nr: 8,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
-		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090682',
 		name: 'Farbe bekennen!',
 		themen: ['tiere', 'humor'],
 		stichwoerter: ['Dackel', 'Hund', 'Teckel', 'Farbeimer', 'Farbe bekennen', 'Hundeliebhaber', 'Tiere', 'lustig', 'Comic'],
