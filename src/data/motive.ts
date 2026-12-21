@@ -538,8 +538,8 @@ const liste = [
 		],
 		alt: 'Oben im Bogen „GUTE KARTEN“ in schwarzen Großbuchstaben, darunter zwei Spielkarten, leicht gefächert: links eine Karte in Schwarz, Rot und Gold, rechts davor eine blaue Karte mit dem Sternenkreis der Europaflagge. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217240', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217324', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -584,8 +584,8 @@ const liste = [
 		alt: 'Textmotiv auf weißem Grund: „Jesus“ groß in Schwarz, darunter „WAR EIN“ in Rot und „FLÜCHTLING“ groß in Gold mit schwarzem Rand, darunter „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		// seit 2026-12-21 Fassung v2 (59-Jesus-v2.af, Exporte motiv-59-qr.png / -qr-transparent.png), QR-Code zu /q/59
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217210', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217260', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 
