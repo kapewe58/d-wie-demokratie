@@ -14,6 +14,92 @@ import type { ImageMetadata } from 'astro';
 
 const liste = [
 	{
+		nr: 1,
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
+		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		nurShop: true,
+		name: 'D wie Demokratie',
+		themen: ['klassiker'],
+		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto'],
+		// 2026-12-08 ersetzt durch v2 (nur D im Oval + Adresse, ohne QR-Code; 145 × 95 mm wie der Flyeralarm-Aufkleber).
+		// Die alten Fassungen sind ausgeblendet; vorher: qr 'https://d-wie-demokratie.de', Stichwort 'QR-Code',
+		// shop 360830677 (alte Fassung) und 360830721 (-dunkel). Shop-Designs v2 seit 2026-12-08: 361061817 (weiß), 361061858 (hell); die alten sind depubliziert.
+		// Über dieses Motiv (vorerst nur lokal sichtbar, siehe src/data/gestalter.ts):
+		// gestalter = id aus gestalter.ts, entstehung = wie es entstanden ist (Ich-Form); Persönliches schreibt der Gestalter als Kommentar
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Ich habe das Motiv als Vektorgrafik in Affinity gezeichnet, damit es in jeder Größe gestochen scharf bleibt, vom kleinen Aufkleber bis zum Banner.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Ich bin mit dem D-Oval am VW-Käfer aufgewachsen. Für mich stand dieses D immer für Deutschland und Deutschland für Demokratie. Jetzt erlebe ich zum ersten Mal das Gefühl, dass meine geliebte Demokratie gefährdet ist – meine geliebte Demokratie, die mir so viel ermöglicht hat, und für die ich bisher nichts getan habe. Daher spüre ich das Bedürfnis, etwas zu tun, um zum Schutz unserer gefährdeten Demokratie beizutragen. Diese Initiative ist mein kleiner Beitrag dazu.',
+				seit: '2026-11-25',
+			},
+		],
+		alt: 'Ein großes D in Schwarz-Rot-Gold, darunter die Adresse D-wie-Demokratie.de, in einem schwarz umrandeten weißen Oval wie beim Länderkennzeichen am Auto.',
+		// weitere Fassungen: Dateien wie oben, nur mit Endung, z. B. d-wie-demokratie-motiv-1-v2.png / .pdf
+		varianten: [
+			// mittlerer Ton, damit man das weiße Oval sieht (wie ein Aufkleber auf einem Laptop)
+			{ endung: '-v2', name: 'Für alle Produkte', text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-v2-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			// alte Fassungen (bis 2026-12-08), ausgeblendet; Dateien bleiben liegen
+			{ endung: '', name: 'Für alle Produkte', versteckt: true, text: 'Motiv mit weißem Hintergrund.', stoff: '#71839b' },
+			{ endung: '-qr-weiss', name: 'Für helle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund, nur hinter dem QR-Code weiß, damit er sich überall scannen lässt.' },
+			{ endung: '-farbig', name: 'Für mittlere Produkte', versteckt: true, text: 'Rand und Schrift weiß, QR-Code auf weißem Feld. Für farbige Textilien wie Blau, Grün oder Grau.' },
+			{ endung: '-dunkel', name: 'Für dunkle Produkte', versteckt: true, text: 'Motiv mit transparentem Hintergrund. Rand und Schrift weiß, QR-Code auf weißem Feld und ein feiner weißer Rand um das D.' },
+		],
+	},
+	{
+		nr: 2,
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
+		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		nurShop: true,
+		name: 'Drei Entchen für die Demokratie',
+		themen: ['tiere', 'kinder'],
+		stichwoerter: ['Entchen', 'Enten', 'Badeenten', 'Tiere', 'Humor', 'lustig'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Umriss der Entchen habe ich nach meinen Vorgaben mit KI (ChatGPT) entwerfen lassen und das Motiv dann als Vektorgrafik in Affinity ausgearbeitet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Wer Loriots „Herren im Bad“ kennt, weiß, wie wichtig Entchen sind.',
+				seit: '2026-11-25',
+			},
+		],
+		alt: 'Drei Badeenten nebeneinander, gezeichnet in Schwarz, Rot und Gold, darunter die Adresse d-wie-demokratie.de.',
+		// eine Fassung erscheint erst, wenn ihr PNG da ist (die schwarze folgt noch)
+		varianten: [
+			{ endung: '', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund. Schrift und Augen schwarz.' },
+			{ endung: '-farbig', name: 'Für mittlere Produkte', versteckt: true, text: 'Schrift und Augen weiß. Für farbige Textilien wie Blau, Grün oder Grau.' },
+			{
+				endung: '-dunkel',
+				name: 'Für dunkle Produkte',
+				text: 'Motiv mit transparentem Hintergrund. Schrift und Augen weiß und ein feiner weißer Rand um die schwarze Ente.',
+			},
+		],
+	},
+	{
+		nr: 3,
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
+		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		nurShop: true,
+		name: 'Gesunde Vielfalt',
+		themen: ['natur'],
+		stichwoerter: ['Früchte', 'Obst', 'Erdbeeren', 'Aprikosen', 'Johannisbeeren', 'Vielfalt'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Schwarze Johannisbeeren, rote Erdbeeren, goldene Aprikosen: Das sieht nach Obst aus dem deutschen Garten aus. Doch zwei der drei Früchte sind eingewandert.\n\nDie Aprikose stammt aus Zentralasien und China und kam über Armenien und die Römer zu uns. Ihr botanischer Name Prunus armeniaca bedeutet „armenische Pflaume“. Die Gartenerdbeere entstand im 18. Jahrhundert in Frankreich, als sich in den Gärten eine Erdbeere aus Chile mit einer aus Nordamerika kreuzte. Nur die Schwarze Johannisbeere ist bei uns heimisch.\n\nWas wir heute für typisch deutsch halten, ist oft durch Austausch entstanden. Gesunde Vielfalt eben.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Schwarze Johannisbeeren, rote Erdbeeren mit Blüte und goldgelbe Aprikosen mit Blättern, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Gesunde Vielfalt“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-06 neu aufgebaut: Schildkröte in Photoshop freigestellt (4-nur-schildkroete.png), in Affinity mit Ring
 		// Schwarz-Rot-Gold und neuer Schrift (4-motiv.af); weiß und transparent. Alter Shop-Link 360885974 entfernt; 2026-12-07 neue Designs weiß + transparent (je 6 Produkte, transparent nur helle Farben).
 		nr: 4,
@@ -61,6 +147,26 @@ const liste = [
 		],
 	},
 	{
+		nr: 6,
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
+		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		nurShop: true,
+		name: 'Demokratie braucht Schärfe',
+		themen: ['natur', 'klassiker'],
+		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Demokratie ist kein lauwarmer Eintopf. Sie lebt vom Streit um die beste Lösung, mit Respekt, aber gern mit Würze.',
+				seit: '2026-11-26',
+			},
+		],
+		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-14 neu aus Affinity mit QR-Code zur Motivseite, weiß und transparent; Shop-Designs mit QR-Code seit
 		// 2026-12-14: 361135349 (weiß), 361135369 (hell); altes 361090632 depubliziert. (Arbeitsdatei: Motiv 7 – Dackel lieben Demokratie/7-dackel-lieben-demokratie.af)
 		nr: 7,
@@ -83,6 +189,18 @@ const liste = [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135349', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361135369', text: 'Motiv mit transparentem Hintergrund.' },
 		],
+	},
+	{
+		nr: 8,
+		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links entfernt,
+		// weil die Spreadshop-Designs seit 19.12.2026 depubliziert sind (nach dem Wieder-Veröffentlichen hier eintragen)
+		nurShop: true,
+		name: 'Farbe bekennen!',
+		themen: ['tiere', 'humor'],
+		stichwoerter: ['Dackel', 'Hund', 'Teckel', 'Farbeimer', 'Farbe bekennen', 'Hundeliebhaber', 'Tiere', 'lustig', 'Comic'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
+		alt: 'Ein fröhlicher Dackel hat drei Farbeimer umgeworfen und sich selbst in Schwarz, Rot und Gold angemalt, um ihn herum laufen schwarze, rote und gelbe Farbpfützen aus. Oben im Bogen „Farbe bekennen!“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 	},
 	{
 		nr: 10,
