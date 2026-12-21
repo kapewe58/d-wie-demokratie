@@ -10,7 +10,7 @@ import Layout from '../layouts/Layout.astro';
 import Menge from '../components/Menge.astro';
 import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
-import { motive, ohneSchatten } from '../data/motive';
+import { motive, ohneSchatten, nurShop } from '../data/motive';
 import { spenden } from '../data/spenden';
 import reichstag from '../assets/flagge/1990-reichstag.jpg';
 
@@ -19,7 +19,8 @@ const bestellUrl = 'https://intranet.d-wie-demokratie.de/api/v1/LeadCapture/1d2d
 // Neuigkeiten: dieselbe CleverReach-Anmeldung wie im Kasten unten auf jeder Seite (src/components/SagEsWeiter.astro)
 const neuigkeitenUrl = 'https://flow.cleverreach.com/fl/22f14217-3d47-4f01-8b0f-ddcaf44718bf/confirm';
 // älteste zuerst (Klaus, 2026-12-20), wie die Zeilen in der Bestellung
-const fertig = motive.filter((m) => !m.bald).sort((a, b) => a.rang - b.rang);
+// seit 2026-12-21 ohne Motive mit nurShop (nur Download und Shop): die stehen nicht in der Liste und werden nicht bestellt
+const fertig = motive.filter((m) => !m.bald && !nurShop(m)).sort((a, b) => a.rang - b.rang);
 const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
 ---
 

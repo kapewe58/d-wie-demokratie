@@ -4,7 +4,7 @@
 // eigenes Vorschaubild beim Teilen (das Startseitenbild des Motivs auf Weiß).
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, themen, themenZeigen, themenVon, sets, kommentareAktiv, type Kommentar } from '../../data/motive';
+import { motive, ohneSchatten, pdfLink, qrFremd, shopAktiv, themen, themenZeigen, themenVon, sets, angebote, angebotVon, nurShop, kommentareAktiv, type Kommentar } from '../../data/motive';
 import Kommentare from '../../components/Kommentare.astro';
 import Menge from '../../components/Menge.astro';
 import { gestalterAktiv, gestalterVon } from '../../data/gestalter';
@@ -53,6 +53,7 @@ const fertigeMotive = motive.filter((x) => !x.bald).sort((x, y) => x.rang - y.ra
 const themenListen: Record<string, { name: string; nrn: string[] }> = {};
 for (const t of sets) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => t.nrn.includes(x.kennung)).map((x) => x.kennung) };
 for (const t of themen) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => themenVon(x).includes(t.id)).map((x) => x.kennung) };
+for (const t of angebote) themenListen[t.id] = { name: t.name, nrn: fertigeMotive.filter((x) => angebotVon(x) === t.id).map((x) => x.kennung) };
 const ich = motiv.kennung;
 // Shop-Link je Fassung für das runde T-Shirt: erste Fassung notfalls mit dem Link des Motivs, weitere nur mit eigenem Link
 const shopVon = (g: { shop?: string }, k: number) => (shopAktiv ? ((k === 0 ? (g.shop ?? m.shop) : g.shop) ?? '') : '');
@@ -144,12 +145,19 @@ const klein = (name?: string) =>
 			    – „Kostenlose Aufkleber − 0 +“ (Merkliste „Will haben“)
 			    – je Fassung mit Shop-Link „T-Shirts etc. Motiv mit Weiß/Transparenz“: Text und rundes T-Shirt öffnen die Produkte
 			      dieser Fassung im Shop (neuer Tab; T-Shirt grau = weißer Hintergrund, weiß = transparent) */}
-				<div class="zeile will-zeile">
-					<span class="zeile-text">Kostenlose Aufkleber</span>
-					<Menge nr={motiv.kennung} gross />
-				</div>
-				{/* seit 2026-12-20 (Klaus): sagt, wo man die Bestellung abschließt; ohne JS (Mengenfeld versteckt) ausgeblendet */}
-				<p class="zeilen-hinweis will-hinweis">Zum Bestellen Zahl eingeben und oben auf „<a href="/will-haben/">Will haben</a>“ klicken</p>
+				{/* seit 2026-12-21: Motive mit nurShop (nur Download und Shop) haben kein Mengenfeld, nur einen Hinweis */}
+				{nurShop(motiv) ? (
+					<p class="zeilen-hinweis nur-shop-hinweis">Für dieses Motiv gibt es keine kostenlosen Aufkleber.</p>
+				) : (
+					<>
+						<div class="zeile will-zeile">
+							<span class="zeile-text">Kostenlose Aufkleber</span>
+							<Menge nr={motiv.kennung} gross />
+						</div>
+						{/* seit 2026-12-20 (Klaus): sagt, wo man die Bestellung abschließt; ohne JS (Mengenfeld versteckt) ausgeblendet */}
+						<p class="zeilen-hinweis will-hinweis">Zum Bestellen Zahl eingeben und oben auf „<a href="/will-haben/">Will haben</a>“ klicken</p>
+					</>
+				)}
 				{motiv.fassungen.map((g, k) => shopVon(g, k) && (
 					<div class="zeile">
 						<a class="zeile-link" href={shopVon(g, k)} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv={motiv.kennung} data-umami-event-ort={g.name === 'Für helle Produkte' ? 'motivseite-hell' : 'motivseite'}>{zeilenText(g.name, true)}</a>

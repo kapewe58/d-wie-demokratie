@@ -218,6 +218,37 @@ const liste = [
 	},
 
 	{
+		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
+		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
+		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)
+		// 2026-12-15 neu: Umhang blau statt rot (in Photoshop auf 6000 px hochgerechnet), Bogentext „Hänsel und Gretel“ statt
+		// „Von Märchen lernen“; Shop-Links der alten Designs 361135451/361135380 entfernt (zeigen den roten Umhang).
+		// 2026-12-16 Bogentext wieder „Von Märchen lernen“ (Titel ebenso); Shop-Links 361148747/361148830 entfernt (zeigen „Hänsel und Gretel“).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Von Märchen lernen/45-haensel-und-gretel.af)
+		nr: 45,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		name: 'Von Märchen lernen',
+		themen: ['klare-kante', 'humor'],
+		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/45/',
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die Hexe ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich sie hochgerechnet und freigestellt. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Hänsel und Gretel – die Verführung durch falsche Versprechungen\nIm Märchen der Brüder Grimm lockt die Hexe Hänsel und Gretel mit einem verführerischen Lebkuchenhaus an. Sie verspricht Nahrung, Geborgenheit und Sicherheit. Doch hinter der freundlichen Fassade verbergen sich ganz andere Absichten.\n\nMit diesem Motiv möchte ich auf politische Verführung, falsche Versprechungen und die Gefahren aufmerksam machen, die entstehen, wenn Menschen vermeintlich einfachen Lösungen vertrauen.\n\nDabei unterscheide ich ausdrücklich zwischen der fiktiven Märchenfigur und den historischen Opfern der Hexenverfolgung. Über Jahrhunderte wurden unschuldige Menschen, überwiegend Frauen, der Hexerei bezichtigt, verfolgt, gefoltert und ermordet. Auch weibliches Wissen, Selbstbestimmung und Unabhängigkeit wurden in patriarchalisch geprägten Gesellschaften unterdrückt. Dieses Unrecht darf nicht vergessen oder verharmlost werden.\n\nHexenverfolgung ist jedoch keineswegs nur ein dunkles Kapitel der Vergangenheit. Noch heute werden in zahlreichen Ländern Menschen, insbesondere Frauen, der Hexerei beschuldigt, ausgegrenzt, vertrieben und sogar ermordet. Die eindrucksvolle Ausstellung [„Witches in Exile“](https://muenchen-ausstellungen.de/museum-fuenf-kontinente-witches-in-exile/) im Museum Fünf Kontinente in München widmete sich 2023 und 2024 diesem bis heute bestehenden Unrecht.\n\nMit meinem Motiv greife ich ausschließlich die literarische Figur aus dem Märchen „Hänsel und Gretel“ auf. Es richtet sich weder gegen Frauen noch gegen Menschen, die sich heute als Hexen verstehen. Sollte das Motiv dennoch als respektlos oder verletzend empfunden werden, tut mir das leid.\n\nMeine Botschaft lautet: Nicht alles, was verlockend erscheint, dient unserem Wohl. Kritisches Denken, Zusammenhalt und der Mut zum selbstbestimmten Handeln sind wesentliche Voraussetzungen für eine wehrhafte Demokratie.',
+				seit: '2026-12-15',
+			},
+		],
+		alt: 'Die Hexe aus dem Märchen „Hänsel und Gretel“: eine alte Hexe mit blauem, zerfranstem Umhang, langen grauen Haaren, Warzen und schiefen Zähnen grinst verschlagen und lockt mit dem Zeigefinger, an dem ein langer hellblauer Fingernagel steckt. Oben im Bogen „Von Märchen lernen“, unten ein QR-Code und rechts unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361167047', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166992', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
 		// 2026-12-14 neu: wehende Flagge mit eingestickter Schrift „Ich wehe für Demokratie“ (KI-Bild, in Photoshop hochgerechnet),
 		// ohne Bogenschrift und ohne Fahnenstange, darunter QR-Code. Ersetzt die Fassung vom 09.12. („Flagge zeigen gegen Blau“,
 		// Shop-Designs 361077181/361077253) und das kurzzeitige 46a/46b. Der QR-Code führt zu /motive/46b/, das hierher weiterleitet
@@ -245,6 +276,58 @@ const liste = [
 		],
 	},
 	{
+		// 2026-12-08; KI-Bild im Stil eines alten Kupferstichs (Barrikadenkampf mit Schwarz-Rot-Gold), in Photoshop auf 4000 px
+		// hochgerechnet; in Affinity Ring, leichter dunkler Verlauf zum Rand und Schrift mit schwarzer Kontur. Nur weiße Fassung.
+		// Die Website-PNG ist verlustfrei (18,5 MB); für Spreadshirt (max. 10 MB) wurde eine Kopie mit 256 Farben (3,5 MB) hochgeladen.
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 48 – Freiheitskampf/)
+		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert. Seit 2026-12-14 Design 361133658 mit QR-Code (44 Produkte).
+		nr: 48,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133658',
+		name: 'Danke Freiheitskämpfer',
+		themen: ['klare-kante'],
+		stichwoerter: ['Freiheitskampf', 'Freiheitskämpfer', 'Danke', 'Geschichte', 'Revolution', 'Barrikade', 'Märzrevolution', '1848', 'Freiheit', 'Flagge', 'Kupferstich', 'Illustration', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/48/',
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Das Bild im Stil eines alten Kupferstichs ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es hochgerechnet. Ring, Verlauf und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: '1848 kämpften Bürger, Handwerker und Studenten auf den Barrikaden für Freiheit, Einheit und eine Verfassung, unter Schwarz-Rot-Gold. Viele bezahlten dafür mit ihrem Leben. Ihnen verdanken wir unsere Farben und manches, was heute im Grundgesetz steht.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Kampf an einer Barrikade vor einem Schloss im Stil eines alten Kupferstichs: Aufständische schwenken eine große Flagge in Schwarz, Rot und Gold, davor Pulverdampf, Reiter und Soldaten mit Gewehren. Oben im Bogen in goldener Schrift „Danke Freiheitskämpfer“, darunter „1848“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2026-12-12; KI-Bild (Rattenfänger in blauem Umhang mit Flöte, dahinter eine Menschenmenge), in Photoshop freigestellt,
+		// in Affinity Ring, Bogenschrift (bis 2026-12-15 „Kein Märchen“, seitdem „Rattenfänger“) und Adresse in Weiß. Gegenstück zu Motiv 45 (heute „Hänsel und Gretel“). Nur weiße Fassung,
+		// verlustfrei 16 MB (für Spreadshirt braucht es eine Kopie unter 10 MB).
+		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 51 – Rattenfaenger/rattenfaenger.af)
+		// Altes Shop-Design 361123554 („Kein Märchen“) am 2026-12-17 depubliziert; neues Design 361148873.
+		nr: 51,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		name: 'Rattenfänger',
+		themen: ['klare-kante'],
+		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/motive/51/',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148873',
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Das Bild ist nach meinen Vorgaben mit KI entstanden; in Photoshop habe ich es freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Das Märchen vom Rattenfänger von Hameln hat einen wahren Kern: Nach alten Aufzeichnungen verschwanden im Jahr 1284 130 Kinder aus der Stadt. Was genau mit ihnen geschah, weiß bis heute niemand.\n\nDie Sage zeigt, wie leicht Menschen einem Verführer folgen, der sie mit Lügen und Versprechungen lockt. Genau das macht die AfD und wenn wir ihr folgen, führt sie uns ins Verderben.',
+				seit: '2026-12-12',
+			},
+		],
+		alt: 'Zeichnung im Stil eines Kupferstichs zum Märchen vom Rattenfänger von Hameln: Der Rattenfänger in einem weiten blauen Umhang mit blauer Zipfelmütze spielt Flöte, hinter ihm folgt eine dicht gedrängte Menge von Menschen jeden Alters und blickt ihm nach. Rechts unten ein QR-Code. Oben im Bogen „Rattenfänger“, unten in Weiß d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
 		// 2026-12-14; reines Textmotiv aus Affinity (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 53 – GG vorgelesen/53-gg-vorgelesen.af),
 		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
 		nr: 53,
@@ -266,6 +349,74 @@ const liste = [
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148885', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148849', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		nr: 54,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166989',
+		name: 'All we need is Love',
+		themen: [],
+		stichwoerter: ['Love', 'Liebe', 'All we need is Love', 'Lila', 'Herz', 'Zusammenhalt', 'Schriftzug'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Frei nach den Beatles (1967). Gegen Hass hilft am Ende nur Liebe. Ich weiß, das klingt naiv. Ist es aber nicht.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Textmotiv auf Lila: Oben im Bogen „All we need is“ in Dunkelblau, darunter dreimal „Love“, jedes Mal größer und schräg ansteigend: in schwarzer Schreibschrift, in Rot und in großen goldenen Buchstaben. Unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+	},
+	{
+		nr: 55,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		name: 'Diese Alternative macht’s schlimmer',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/motive/55/',
+		stichwoerter: ['Alternative', 'schlimmer', 'macht’s schlimmer', 'Blau', 'Wahl', 'Rechts', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Viele Menschen sind unzufrieden, und das verstehe ich. Aber eine Partei, die vor allem Wut schürt, macht nichts besser, sondern vieles schlimmer.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Textmotiv: „Diese Alternative“ in Hellblau, darunter „macht’s“ in Schwarz und „SCHLIMMER“ in großen roten Buchstaben. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166945', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361167042', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		nr: 57,
+		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
+		nurShop: true,
+		name: 'Gute Karten',
+		themen: [],
+		qr: 'https://d-wie-demokratie.de/motive/57/',
+		stichwoerter: ['Gute Karten', 'Karten', 'Spielkarten', 'Europa', 'EU', 'Europäische Union', 'Sterne', 'Deutschland', 'Schwarz-Rot-Gold', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die Idee hatte ich selbst, Motiv und Text habe ich in Affinity gestaltet.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Mit Deutschland und Europa haben wir gute Karten: Frieden in der Mitte Europas seit über 80 Jahren, Freiheit, offene Grenzen. Diese Karten sollten wir nicht leichtfertig aus der Hand geben.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Oben im Bogen „GUTE KARTEN“ in schwarzen Großbuchstaben, darunter zwei Spielkarten, leicht gefächert: links eine Karte in Schwarz, Rot und Gold, rechts davor eine blaue Karte mit dem Sternenkreis der Europaflagge. Unten ein QR-Code zur Motivseite und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -437,6 +588,16 @@ export const sets = [
 	{ id: 'set-3', name: 'Set 3', nrn: [] as string[] },
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
+// Angebot je Motiv (seit 2026-12-21): kostenlose Aufkleber über „Will haben“ oder nur Download und Shop (Feld nurShop: true).
+// Die beiden Filterknöpfe auf /motive/ (?thema=kostenlos / ?thema=nur-shop) und das Blättern darin nutzen den Themen-Mechanismus.
+export const angebote = [
+	{ id: 'kostenlos', name: 'Kostenlose Aufkleber' },
+	{ id: 'nur-shop', name: 'Nur Shop und Download' },
+];
+export const nurShop = (m: unknown) => Boolean((m as { nurShop?: boolean }).nurShop);
+export const angebotVon = (m: unknown) => (nurShop(m) ? 'nur-shop' : 'kostenlos');
+// Kennungen der Motive, für die es kostenlose Aufkleber gibt (für „Will haben“)
+export const bestellbar = () => motive.filter((m) => !m.bald && !nurShop(m)).map((m) => m.kennung);
 
 // Motive, die nicht rund oder oval sind, bekommen in Vorschauen keinen Schatten (2 drei Entchen, 13 DEMO, 14 Tiger);
 // neue runde Motive bekommen ihn automatisch (Startseite, Galerie)

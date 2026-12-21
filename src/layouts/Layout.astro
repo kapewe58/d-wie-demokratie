@@ -3,7 +3,7 @@
 import aufkleber from '../assets/aufkleber.png';
 import { Image } from 'astro:assets';
 import { anzahlAntworten } from '../data/fragen';
-import { motive } from '../data/motive';
+import { motive, bestellbar } from '../data/motive';
 // seit 2026-12-06 nur das „D“ in Schwarz-Rot-Gold (aus menu1.jpeg ohne „wie Demokratie“ ausgeschnitten), spart Platz in der Leiste
 import logo from '../assets/logo-d.png';
 import SagEsWeiter from '../components/SagEsWeiter.astro';
@@ -172,7 +172,7 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 					</a>
 					<a href="/geschichte-unserer-flagge/" class="flagge-jahre" title={`${flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge`} aria-current={pfad.startsWith('/geschichte-unserer-flagge') ? 'page' : undefined}><span aria-hidden="true"><span class="flagge-zahl">{flaggeJahre}</span> Jahre</span><span class="sr-only">{flaggeJahre} Jahre Schwarz-Rot-Gold: Kleine Geschichte unserer Flagge</span></a>
 					{/* „Will haben 7“: Zahl = Aufkleber auf der Merkliste (localStorage, Skript unten); ohne Auswahl verborgen */}
-					<a href="/will-haben/" class="will-reiter" hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}>Will haben<span class="will-zahl"></span></a>
+					<a href="/will-haben/" class="will-reiter" data-bestellbar={bestellbar().join(' ')} hidden={!aufWillHaben} aria-current={aufWillHaben ? 'page' : undefined}>Will haben<span class="will-zahl"></span></a>
 					{aktuell && (
 						<a href={aktuell.href} aria-current="page">
 							<span class="name-breit">{aktuell.kurz ?? aktuell.text}</span>
@@ -195,11 +195,14 @@ const aktuell: { href: string; text: string; kurz?: string; handy?: string } | u
 						var a = document.querySelector('.will-reiter');
 						if (!a) return;
 						var hier = a.getAttribute('aria-current') === 'page';
+						// nur Motive mit kostenlosen Aufklebern zählen (seit 2026-12-21; Motive mit nurShop stehen nicht in der Bestellung)
+						var bestellbar = (a.getAttribute('data-bestellbar') || '').split(' ');
 						function zaehlen() {
 							var n = 0;
 							try {
 								var o = JSON.parse(localStorage.getItem('will-haben') || '{}');
 								for (var k in o) {
+									if (bestellbar.indexOf(k) < 0) continue;
 									var m = Math.floor(Number(o[k]));
 									if (m > 0) n += m;
 								}

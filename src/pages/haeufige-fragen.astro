@@ -4,7 +4,9 @@ import portrait from '../assets/klaus-p-wolf.jpg';
 import Layout from '../layouts/Layout.astro';
 import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
-import { shopStart } from '../data/motive';
+import { shopStart, bestellbar } from '../data/motive';
+// seit 2026-12-21: Zahl der Motive mit kostenlosen Aufklebern (die übrigen gibt es nur als Download und im Shop)
+const anzahlKostenlos = bestellbar().length;
 import { anzahlAntworten } from '../data/fragen';
 import { spenden } from '../data/spenden';
 const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
@@ -39,7 +41,8 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			</p>
 			{/* seit 2026-12-20: Einzelbestellung über „Will haben“ statt Sets (Sets vom 18.12. bis 20.12.2026) */}
 			<p>
-				Such dir bei den <a href="/motive/">Motiven</a> aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
+				Kostenlose Aufkleber gibt es für <a href="/motive/?thema=kostenlos">{anzahlKostenlos} Motive</a>.
+				Such dir dort aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
 				einem Motiv legst du sie in <a href="/will-haben/">„Will haben“</a>. Dort gibst du deine Adresse an und bestellst.
 				Die Aufkleber und das Porto sind kostenlos. Wir verschicken sie ab Januar innerhalb Deutschlands.
 			</p>

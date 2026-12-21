@@ -6,10 +6,12 @@
 // #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets } from '../../data/motive';
+import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, angebote, angebotVon, nurShop } from '../../data/motive';
 const setsMitMotiven = sets.filter((t) => t.nrn.length);
 const sucheZeigen = false;
-const chipsZeigen = themenZeigen || setsMitMotiven.length > 1;
+// seit 2026-12-21: Filter „Kostenlose Aufkleber | Nur Shop und Download“, sobald es Motive mit nurShop gibt
+const angeboteZeigen = motive.some((m) => !m.bald && nurShop(m));
+const chipsZeigen = themenZeigen || setsMitMotiven.length > 1 || angeboteZeigen;
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
@@ -56,7 +58,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<div class="leiste">
 		<nav class="themen" aria-label="Themen">
 			{/* seit 2026-12-20 (nur noch ein Set mit allen 12 Motiven) auf Klaus' Wunsch ohne „Alle Motive“ und „Set 1“: die Knöpfe erscheinen nur, wenn es mehr als ein Set oder Themen gibt */}
-			{chipsZeigen && <a href="/motive/" data-thema="" aria-current="true">Alle Motive</a>}
+			{chipsZeigen && <a href="/motive/" data-thema="" aria-current="true">{angeboteZeigen ? 'Alle' : 'Alle Motive'}</a>}
+			{angeboteZeigen && angebote.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
 			{chipsZeigen && setsMitMotiven.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
 			{themenZeigen && themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
@@ -71,7 +74,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<ul class="raster">
 		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
 		{[...fertig].sort((a, b) => a.rang - b.rang).map((motiv) => (
-			<li data-nr={motiv.kennung} data-rang={motiv.rang} data-such={suchtext(motiv)} data-themen={[...themenVon(motiv), ...sets.filter((t) => t.nrn.includes(motiv.kennung)).map((t) => t.id)].join(' ')}>
+			<li data-nr={motiv.kennung} data-rang={motiv.rang} data-such={suchtext(motiv)} data-themen={[...themenVon(motiv), ...sets.filter((t) => t.nrn.includes(motiv.kennung)).map((t) => t.id), angebotVon(motiv)].join(' ')}>
 				<a href={`/motive/${motiv.kennung}/`}>
 					<Image
 						src={motiv.fassungen[0].bild!}
@@ -132,6 +135,9 @@ const suchtext = (m: (typeof motive)[number]) =>
 			if (feld) feld.placeholder = thema ? `${gesamt} Motive in „${themaName}“ durchsuchen …` : `${gesamt} Motive durchsuchen …`;
 			nichts.hidden = n > 0;
 			themenLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.thema === thema)));
+			// im Filter „Nur Shop und Download“ gibt es nichts zu bestellen (seit 2026-12-21)
+			const willHinweis = document.querySelector('.will-hinweis');
+			if (willHinweis) willHinweis.hidden = thema === 'nur-shop';
 			const url = new URL(location.href);
 			if (q) url.searchParams.set('suche', feld.value.trim()); else url.searchParams.delete('suche');
 			if (thema) url.searchParams.set('thema', thema); else url.searchParams.delete('thema');
