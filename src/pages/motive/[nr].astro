@@ -279,7 +279,7 @@ const klein = (name?: string) =>
 
 <script is:inline define:vars={{ themenListen, ich }}>
 	// Blättern im Thema: mit ?thema=<id> führen ‹ ›, die Pfeiltasten und die Leiste unten nur durch dieses Thema (Reihenfolge
-	// wie auf /motive/, nach dem letzten wieder das erste); darunter „Set 1 · 5 von 12 · alle Motive“
+	// wie auf /motive/, nach dem letzten wieder das erste), ohne Hinweiszeile
 	(() => {
 		const id = new URL(location.href).searchParams.get('thema');
 		const liste = id && themenListen[id];
@@ -298,11 +298,8 @@ const klein = (name?: string) =>
 			zurueck.setAttribute('aria-label', `Vorheriges Motiv in „${liste.name}“ (Motiv ${vor})`);
 			weiter.href = ziel(nach);
 			weiter.setAttribute('aria-label', `Nächstes Motiv in „${liste.name}“ (Motiv ${nach})`);
-			const zeile = document.createElement('p');
-			zeile.className = 'im-thema';
-			zeile.innerHTML = `<a href="/motive/?thema=${id}"></a> · ${i + 1} von ${n} · <a href="/motive/${ich}/">alle Motive</a>`;
-			zeile.firstChild.textContent = liste.name;
-			nav.after(zeile);
+			// keine Zeile „Gratis-Aufkleber · 12 von 12 · alle Motive“ mehr (Klaus, 2026-12-21: verwirrend); geblättert wird still
+			// im Filter, das fällt nicht auf, weil die Nummern ohnehin springen
 		});
 		const leisten = document.querySelectorAll('.blaettern');
 		leisten.forEach((l, k) => (l.hidden = k > 0));
@@ -468,8 +465,7 @@ const klein = (name?: string) =>
 	.kauf-zeilen > .motiv-pfeile,
 	.kauf-zeilen > .video-knoepfe,
 	.kauf-zeilen > .qr-zeile,
-	.kauf-zeilen > .ton-nachweis,
-	.kauf-zeilen > :global(.im-thema) {
+	.kauf-zeilen > .ton-nachweis {
 		grid-column: 1 / -1;
 		margin-top: 0;
 	}
@@ -479,9 +475,8 @@ const klein = (name?: string) =>
 		margin-bottom: 0.2em;
 	}
 
-	/* lange Zeilen (Vogelstimmen, Thema) brechen um statt den Block zu verbreitern */
-	.kauf-zeilen > .ton-nachweis,
-	.kauf-zeilen > :global(.im-thema) {
+	/* lange Zeilen (Vogelstimmen) brechen um statt den Block zu verbreitern */
+	.kauf-zeilen > .ton-nachweis {
 		width: 0;
 		min-width: 100%;
 	}
@@ -911,18 +906,6 @@ const klein = (name?: string) =>
 		height: 10px;
 		border: none;
 		background: var(--rot);
-	}
-
-	/* „Set 1 · 5 von 12 · alle Motive“ unter ‹ Motiv N ›, nur beim Blättern im Thema */
-	:global(.im-thema) {
-		margin: 0.3em 0 0;
-		text-align: center;
-		color: #6b6b6b;
-		font-size: 0.85em;
-	}
-
-	:global(.im-thema a) {
-		color: inherit;
 	}
 
 	/* die zweite Leiste (Älteste zuerst) bleibt verborgen, bis das Skript sie zeigt */
