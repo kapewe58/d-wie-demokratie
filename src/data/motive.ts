@@ -293,7 +293,7 @@ const liste = [
 		// Matthäus 2,13–15 = Flucht nach Ägypten. QR-Code bis 2026-12-21 zur Motivseite /motive/59/; ab der Neugestaltung
 		// (2026-12-21) zur QR-Adresse /q/59 (Ziel in src/data/qr-codes.ts).
 		nr: 59,
-		name: 'Jesus Flüchtling',
+		name: 'Jesus war ein Flüchtling',
 		themen: ['klare-kante'],
 		qr: 'https://d-wie-demokratie.de/q/59',
 		stichwoerter: ['Jesus', 'Flüchtling', 'Flucht', 'Geflüchtete', 'Matthäus', 'Bibel', 'Ägypten', 'Weihnachten', 'Christen', 'Kirche', 'QR-Code'],
@@ -307,7 +307,12 @@ const liste = [
 				seit: '2026-12-19',
 			},
 		],
-		alt: 'Textmotiv: oben auf weißem Grund „Jesus“ in Schwarz und „FLÜCHTLING“ in Rot, darunter auf gelbem Grund „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		alt: 'Textmotiv auf weißem Grund: „Jesus“ groß in Schwarz, darunter „WAR EIN“ in Rot und „FLÜCHTLING“ groß in Gold mit schwarzem Rand, darunter „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		// seit 2026-12-21 Fassung v2 (59-Jesus-v2.af, Exporte motiv-59-qr.png / -qr-transparent.png), QR-Code zu /q/59
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 
 
