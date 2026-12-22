@@ -98,15 +98,11 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<span class="hinweis">Für die Bestätigung deiner Bestellung.</span>
 				<input name="email" type="email" maxlength="150" autocomplete="email" required />
 			</label>
-			<label>Telefonnummer
-				<span class="hinweis">Für Rückfragen zu deiner Bestellung.</span>
-				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" />
-			</label>
 			<label>Website
 				<input name="website" inputmode="url" maxlength="200" placeholder="z. B. meine-seite.de" autocomplete="url" />
 			</label>
 			<label>Möchtest du mir noch etwas sagen?
-				<span class="hinweis">z. B. wofür du die Aufkleber nutzt oder bis wann du sie brauchst.</span>
+				<span class="hinweis">z. B. wofür du die Aufkleber nutzt.</span>
 				<textarea name="hinweis" rows="2" maxlength="1000"></textarea>
 			</label>
 
@@ -366,8 +362,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				addressCity: wert('ort'),
 				addressCountry: 'Deutschland',
 				emailAddress: wert('email'),
-				// Telefon seit 2026-12-21 freiwillig (Klaus); leer wird es gar nicht erst mitgeschickt
-				...(wert('telefon') ? { phoneNumber: wert('telefon') } : {}),
+				// Telefon seit 2026-12-22 nicht mehr im Formular (Klaus)
 				website,
 				description: wert('hinweis'),
 			};

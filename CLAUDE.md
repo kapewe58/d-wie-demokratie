@@ -225,3 +225,5 @@ Since 2026-12-21 (Klaus) the order page is at /aufkleber-bestellen/ (file src/pa
 Since 2026-12-21 (Klaus) the tab in the top bar reads „Aufkleber bestellen N“, on phones under 430 px still „Bestellen N“. Screen readers hear „Aufkleber bestellen: N ausgewählt“. It fits at 430–900 px. The page heading is „Gratis Aufkleber bestellen“ (FAQ and Datenschutz use that name, the motif-page hint says „oben auf „Aufkleber bestellen“ klicken“).
 
 Change on 2026-12-21 (Klaus): the menu entry „Gratis Aufkleber bestellen“ is now always shown, no longer only while the tab is hidden. On the order page it gets the red bar like every other current menu item. Field `will`, class `.will-menue` and the toggle script were removed.
+
+Since 2026-12-22 (Klaus) the order form on /aufkleber-bestellen/ has no phone field at all; `phoneNumber` is never sent. Datenschutz #bestellungen no longer mentions the phone number. The Lead formula's repeat-order check by phone simply finds nothing for new orders (e-mail check still works).
