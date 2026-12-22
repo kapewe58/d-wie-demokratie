@@ -673,7 +673,7 @@ const alleBilder = [
 			<li><a href="https://de.wikipedia.org/wiki/Flagge_Deutschlands" target="_blank" rel="noopener">Wikipedia: Flagge Deutschlands</a></li>
 			<li><a href="https://www.gesetze-im-internet.de/gg/art_22.html" target="_blank" rel="noopener">Grundgesetz, Artikel 22</a></li>
 			<li><a href="https://www.demokratiegeschichten.de/flaggenkampf-in-der-weimarer-republik/" target="_blank" rel="noopener">Der Flaggenkampf in der Weimarer Republik</a></li>
-			<li><a href="https://www.reichsbanner.de/" target="_blank" rel="noopener">Reichsbanner Schwarz-Rot-Gold, Bund aktiver Demokraten e.V.</a></li>
+			<li id="reichsbanner"><a href="https://www.reichsbanner.de/" target="_blank" rel="noopener">Reichsbanner Schwarz-Rot-Gold, Bund aktiver Demokraten e.V.</a></li>
 		</ul>
 
 		<h2>Bildnachweise</h2>
@@ -1171,6 +1171,15 @@ const alleBilder = [
 	.nachweise h2 {
 		margin-top: 1.5em;
 		font-size: 1.2rem;
+	}
+
+	/* Sprungziel einer Quelle (z. B. /geschichte-unserer-flagge/#reichsbanner, für den Link in Mails an die Verlinkten):
+	   Zeile gold hinterlegt, mittig im Fenster (seit 2026-12-22) */
+	.nachweise li:target {
+		background: #fff3b0;
+		box-shadow: 0 0 0 0.35em #fff3b0;
+		border-radius: 3px;
+		scroll-margin-top: 40vh;
 	}
 
 	.nachweise li + li {
