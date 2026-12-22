@@ -4,6 +4,7 @@ import portrait from '../assets/klaus-p-wolf.jpg';
 import Layout from '../layouts/Layout.astro';
 import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
+import WerkstattFoto from '../components/WerkstattFoto.astro';
 import { shopStart, bestellbar } from '../data/motive';
 // seit 2026-12-21: Zahl der Motive mit kostenlosen Aufklebern (die übrigen gibt es nur als Download und im Shop)
 const anzahlKostenlos = bestellbar().length;
@@ -45,8 +46,9 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				Such dir dort aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
 				einem Motiv wählst du sie aus. Unter <a href="/aufkleber-bestellen/">„Gratis Aufkleber bestellen“</a> gibst du deine Adresse an und bestellst.
 				Die Aufkleber und das Porto sind kostenlos. Zusammengestellt, verpackt und innerhalb Deutschlands verschickt
-				werden sie ab Mitte Januar von einer Werkstatt für blinde und sehbehinderte Menschen in München.
+				werden sie ab Januar von einer Werkstatt für blinde und sehbehinderte Menschen in München.
 			</p>
+			<WerkstattFoto />
 			<p>
 				Du kannst die Aufkleber an Familie und Freunde weitergeben, bei Demos, Infoständen und Festen verteilen, in euren Räumen auslegen oder eurer Zeitschrift beilegen. Abdrucken darfst du die Motive natürlich sowieso.
 				Für sehr große Mengen, z.&nbsp;B. zum Einlegen in eine Zeitschrift, schreib mir am besten vorher an <a href="mailto:info@d-wie-demokratie.de?subject=Aufkleber%2C%20bitte" data-umami-event="email-aufkleber" data-umami-event-ort="fragen">info@d-wie-demokratie.de</a>.

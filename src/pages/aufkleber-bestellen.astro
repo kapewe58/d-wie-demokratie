@@ -10,6 +10,7 @@ import Layout from '../layouts/Layout.astro';
 import Menge from '../components/Menge.astro';
 import Werte from '../components/Werte.astro';
 import Ziele from '../components/Ziele.astro';
+import WerkstattFoto from '../components/WerkstattFoto.astro';
 import { motive, ohneSchatten, nurShop } from '../data/motive';
 import { spenden } from '../data/spenden';
 import reichstag from '../assets/flagge/1990-reichstag.jpg';
@@ -35,9 +36,27 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 	<div class="vor-dem-senden">
 		<p class="lead">
 			Hier siehst du die Aufkleber, die du ausgewählt hast. Sie sind kostenlos, auch das Porto übernehme ich.
-			Zusammengestellt, verpackt und innerhalb Deutschlands verschickt werden sie <strong>ab Mitte Januar</strong>
-			von einer Werkstatt für blinde und sehbehinderte Menschen in München.
+			Zusammengestellt, verpackt und innerhalb Deutschlands verschickt werden sie <strong>ab Januar</strong>
+			von einer <span class="zusammen"><span class="werkstatt-knopf" role="button" tabindex="0" aria-expanded="false" aria-controls="werkstatt-foto">Werkstatt für blinde und sehbehinderte Menschen in München</span>.</span>
 		</p>
+		<div id="werkstatt-foto" hidden><WerkstattFoto /></div>
+		<script is:inline>
+			// Klick auf „Werkstatt …“ klappt das Foto auf und wieder zu (wie der Name im Lebenslauf der Antworten)
+			(() => {
+				const knopf = document.querySelector('.werkstatt-knopf');
+				const foto = document.getElementById('werkstatt-foto');
+				// ein span statt button, damit der lange Text mitten im Satz umbrechen kann
+				knopf.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knopf.click(); }
+				});
+				knopf.addEventListener('click', () => {
+					const auf = knopf.getAttribute('aria-expanded') !== 'true';
+					knopf.setAttribute('aria-expanded', String(auf));
+					foto.hidden = !auf;
+					if (auf) window.umami?.track('werkstatt-foto-aufklappen');
+				});
+			})();
+		</script>
 
 		<noscript>
 			<p class="hinweis-kasten">
@@ -412,6 +431,42 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 </Layout>
 
 <style>
+	.werkstatt-knopf {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.werkstatt-knopf::after {
+		content: '▾';
+		display: inline-block;
+		margin-left: 0.25em;
+		font-size: 0.8em;
+		transition: transform 0.3s;
+	}
+
+	/* „Werkstatt … München.“ bleibt in einer Zeile, wo sie hineinpasst; auf schmalen Handys darf sie umbrechen */
+	@media (min-width: 600px) {
+		.zusammen {
+			white-space: nowrap;
+		}
+	}
+
+	.werkstatt-knopf:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 2px;
+	}
+
+	.werkstatt-knopf[aria-expanded='true']::after {
+		transform: rotate(180deg);
+	}
+
 	.vor-dem-senden[hidden],
 	.danke[hidden],
 	.auswahl li[hidden],

@@ -1,0 +1,36 @@
+---
+// Foto aus der Werkstatt der SWW München (Versand der Gratis-Aufkleber), aufgenommen von Klaus am 22.12.2026,
+// Verwendung von der Werkstatt erlaubt. Eingebaut auf der Bestellseite (aufklappbar über den Text „Werkstatt …“) und in den Antworten (#aufkleber).
+import { Image } from 'astro:assets';
+import foto from '../assets/werkstatt-sww.jpg';
+---
+<figure class="werkstatt-foto">
+	<Image
+		src={foto}
+		widths={[320, 480, 640, 960]}
+		sizes="(max-width: 400px) 85vw, 320px"
+		alt="Weißes Stofftransparent mit roter Handschrift: „Wir sind ein Teil vom Ganzen und können euch mehr geben, als ihr denkt!“ Davor Blumentöpfe mit Heidekraut."
+	/>
+	<figcaption>In der Werkstatt in München, die unsere Aufkleber packt · Foto: Klaus P. Wolf</figcaption>
+</figure>
+
+<style>
+	.werkstatt-foto {
+		max-width: 320px;
+		margin: 1.2em auto 1.5em;
+	}
+
+	.werkstatt-foto img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 6px;
+	}
+
+	.werkstatt-foto figcaption {
+		margin-top: 0.4em;
+		font-size: 0.85rem;
+		color: #666;
+		text-align: center;
+	}
+</style>
