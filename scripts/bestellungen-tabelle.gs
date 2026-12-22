@@ -21,6 +21,7 @@
 
 const INTRANET = 'https://intranet.d-wie-demokratie.de';
 const FELDER = [
+  'cBestellnummer',
   'id', 'createdAt', 'cBestellstatus', 'cPruefhinweis', 'cAnzahl', 'cBestellung', 'cVerschicktAm',
   'accountName', 'firstName', 'lastName', 'addressStreet', 'addressPostalCode', 'addressCity',
   'phoneNumber', 'emailAddress', 'description',
@@ -92,12 +93,12 @@ function holen() {
 }
 
 function schreibeListe(name, liste, mitVersand, stand) {
-  const kopf = ['Eingang'];
+  const kopf = ['Nr.', 'Eingang'];
   if (mitVersand) kopf.push('Verschickt am', 'Löschen ab');
   kopf.push('Status', 'Anzahl', 'Prüfhinweis', 'Organisation', 'Vorname', 'Nachname', 'Straße', 'PLZ', 'Ort',
     'Telefon', 'E-Mail', 'Hinweis', 'Bestellung', 'Intranet');
   const zeilen = liste.map((b) => {
-    const z = [datum(b.createdAt)];
+    const z = [b.cBestellnummer || '', datum(b.createdAt)];
     if (mitVersand) z.push(b.cVerschicktAm ? datum(b.cVerschicktAm) : '', b.cVerschicktAm ? loeschenAb(b.cVerschicktAm) : '');
     z.push(
       b.cBestellstatus || '',
@@ -122,9 +123,10 @@ function schreibeListe(name, liste, mitVersand, stand) {
   blatt.getRange(2, 1, 1, kopf.length).setValues([kopf]).setFontWeight('bold').setBackground('#fff4c2');
   if (zeilen.length) {
     blatt.getRange(3, 1, zeilen.length, kopf.length).setValues(zeilen).setVerticalAlignment('top');
-    blatt.getRange(3, 1, zeilen.length, mitVersand ? 2 : 1).setNumberFormat('dd.MM.yyyy HH:mm');
+    blatt.getRange(3, 1, zeilen.length, 1).setNumberFormat('0'); // Bestellnummer als Zahl, nicht als Datum
+    blatt.getRange(3, 2, zeilen.length, mitVersand ? 2 : 1).setNumberFormat('dd.MM.yyyy HH:mm');
     if (mitVersand) {
-      blatt.getRange(3, 3, zeilen.length, 1).setNumberFormat('dd.MM.yyyy');
+      blatt.getRange(3, 4, zeilen.length, 1).setNumberFormat('dd.MM.yyyy');
       // fällige Löschungen rot markieren
       liste.forEach((b, i) => {
         if (b.cVerschicktAm && loeschenAb(b.cVerschicktAm) <= new Date()) {
@@ -137,7 +139,14 @@ function schreibeListe(name, liste, mitVersand, stand) {
   blatt.autoResizeColumns(1, kopf.length);
   const spalteBestellung = kopf.indexOf('Bestellung') + 1;
   blatt.setColumnWidth(spalteBestellung, 320);
-  blatt.getRange(3, spalteBestellung, Math.max(zeilen.length, 1), 1).setWrap(true);
+  // lange Texte nicht beliebig breit, sondern umbrechen (seit 2026-12-22, Klaus: „Textumbruch → Umbrechen“)
+  blatt.setColumnWidth(kopf.indexOf('Hinweis') + 1, 260);
+  blatt.setColumnWidth(kopf.indexOf('Prüfhinweis') + 1, 200);
+  blatt.getRange(3, 1, Math.max(zeilen.length, 1), kopf.length).setWrap(true);
+  // schmale Spalten mindestens so breit, dass die Überschrift (z. B. „Anzahl“) nicht zerbricht
+  for (let i = 1; i <= kopf.length; i++) {
+    if (blatt.getColumnWidth(i) < 80) blatt.setColumnWidth(i, 80);
+  }
 }
 
 // Motive in Spalten (wie die Wirkungsmatrix): oben das Bildchen, darunter offen / verschickt / gesamt
@@ -228,7 +237,7 @@ function erinnern(verschickt) {
   const heute = Utilities.formatDate(jetzt, 'Europe/Berlin', 'yyyy-MM-dd');
   if (!faellig.length || eigenschaften.getProperty('erinnertAm') === heute) return;
   if (Number(Utilities.formatDate(jetzt, 'Europe/Berlin', 'H')) < 8) return;
-  const zeilen = faellig.map((b) => '- ' + [b.firstName, b.lastName].join(' ') + ', ' + (b.addressCity || '') +
+  const zeilen = faellig.map((b) => '- ' + (b.cBestellnummer ? 'Nr. ' + b.cBestellnummer + ': ' : '') + [b.firstName, b.lastName].join(' ') + ', ' + (b.addressCity || '') +
     ', verschickt am ' + Utilities.formatDate(datum(b.cVerschicktAm), 'Europe/Berlin', 'dd.MM.yyyy') +
     ': ' + INTRANET + '/#Lead/view/' + b.id);
   MailApp.sendEmail({
