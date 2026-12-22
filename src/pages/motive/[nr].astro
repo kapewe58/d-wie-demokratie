@@ -94,7 +94,7 @@ const klein = (name?: string) =>
 			</div>
 			{/* seit 2026-12-20 (Klaus) unter dem Bild statt darüber */}
 			{/* seit 2026-12-21 (Klaus): daneben der Filter, zu dem das Motiv gehört (Gratis-Aufkleber oder Nur Shop und Download) */}
-			<p class="zurueck"><a href="/motive/">← Alle Motive</a><a href={`/motive/?thema=${angebotVon(motiv)}`}>← {angebote.find((a) => a.id === angebotVon(motiv))!.name}</a></p>
+			<p class="zurueck"><a class="alle-link" href="/motive/">← Alle Motive</a><a class="filter-link" hidden href={`/motive/?thema=${angebotVon(motiv)}`}>← {angebote.find((a) => a.id === angebotVon(motiv))!.name}</a></p>
 			{/* Blättern wie im Slider der Startseite, mittig unter dem Bild: ‹ Motiv 17 ›, auch mit den Pfeiltasten ← → (ohne „von N“, seit Nummern fehlen können).
 			    Reihenfolge wie auf /motive/ (seit 2026-12-10): normal „Neueste zuerst“, › führt also zur nächstniedrigeren Nummer;
 			    hat der Besucher dort „↑ Älteste“ gewählt (localStorage 'motive-sortierung' = 'alt'), tauscht das Skript unten die Ziele (data-alt). */}
@@ -287,6 +287,13 @@ const klein = (name?: string) =>
 		if (!liste || !liste.nrn.includes(ich)) return;
 		let alt = true; // seit 2026-12-20 standardmäßig älteste zuerst, außer auf /motive/ „↓ Neueste“ gewählt
 		try { alt = localStorage.getItem('motive-sortierung') !== 'neu'; } catch (e) {}
+		// aus „Gratis-Aufkleber“ oder „Nur Shop und Download“ gekommen: nur „← <Filter>“ zeigen, ohne „← Alle Motive“ (Klaus, 2026-12-22)
+		// ohne Filter (von „Alle“, QR-Code, geteilter Link) steht nur „← Alle Motive“ da (Klaus, 2026-12-22)
+		if (id === 'kostenlos' || id === 'nur-shop') {
+			document.querySelector('.zurueck .alle-link')?.remove();
+			const f = document.querySelector('.zurueck .filter-link');
+			if (f) f.hidden = false;
+		}
 		const reihe = alt ? [...liste.nrn] : [...liste.nrn].reverse();
 		const n = reihe.length;
 		const i = reihe.indexOf(ich);

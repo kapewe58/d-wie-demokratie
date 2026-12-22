@@ -42,9 +42,9 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			</p>
 			{/* seit 2026-12-20: Einzelbestellung über „Will haben“ statt Sets (Sets vom 18.12. bis 20.12.2026) */}
 			<p>
-				Gratis-Aufkleber gibt es für <a href="/motive/?thema=kostenlos">{anzahlKostenlos} Motive</a>.
-				Such dir dort aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
-				einem Motiv wählst du sie aus. Unter <a href="/aufkleber-bestellen/">„Gratis Aufkleber bestellen“</a> gibst du deine Adresse an und bestellst.
+				Von <a href="/motive/?thema=kostenlos">{anzahlKostenlos} Motiven</a> kannst du beliebig viele Aufkleber bestellen.
+				Such dir aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
+				einem Motiv wählst du sie aus. Unter <a href="/aufkleber-bestellen/"><span class="reiter-lang">„Aufkleber bestellen“</span><span class="reiter-kurz">„Bestellen“</span></a> gibst du deine Adresse an und bestellst.
 				Die Aufkleber und das Porto sind kostenlos. Zusammengestellt, verpackt und innerhalb Deutschlands verschickt
 				werden sie ab Januar von einer Werkstatt für blinde und sehbehinderte Menschen in München.
 			</p>
@@ -672,6 +672,21 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 		.werte-ziele,
 		.aufklappen::after {
 			transition: none;
+		}
+	}
+
+	/* heißt wie der Reiter oben: am Handy unter 430 px nur „Bestellen“ (wie .will-kurz in Layout.astro) */
+	.reiter-kurz {
+		display: none;
+	}
+
+	@media (max-width: 429px) {
+		.reiter-lang {
+			display: none;
+		}
+
+		.reiter-kurz {
+			display: inline;
 		}
 	}
 </style>
