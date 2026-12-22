@@ -39,7 +39,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			else if (['#herunterladen', '#shop', '#buttons'].includes(h)) location.replace('/haeufige-fragen/' + h);
 		})();
 	</script>
-	<h1>{fertig.length} Motive</h1>
+	<h1>Unsere Motive</h1>
 	<p class="lead links">
 		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
 		<a class="lang" href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
@@ -58,8 +58,12 @@ const suchtext = (m: (typeof motive)[number]) =>
 	<div class="leiste">
 		<nav class="themen" aria-label="Themen">
 			{/* seit 2026-12-20 (nur noch ein Set mit allen 12 Motiven) auf Klaus' Wunsch ohne „Alle Motive“ und „Set 1“: die Knöpfe erscheinen nur, wenn es mehr als ein Set oder Themen gibt */}
-			{chipsZeigen && <a href="/motive/" data-thema="" aria-current="true">{angeboteZeigen ? 'Alle' : 'Alle Motive'}</a>}
-			{angeboteZeigen && angebote.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
+			{/* seit 2026-12-22 (Klaus) mit Anzahl im Knopf: „Alle 23“, „12 Gratis-Aufkleber“, „11 Motive nur Shop und Download“ */}
+			{chipsZeigen && <a href="/motive/" data-thema="" aria-current="true">{angeboteZeigen ? `Alle ${fertig.length}` : 'Alle Motive'}</a>}
+			{angeboteZeigen && angebote.map((t) => {
+				const n = fertig.filter((m) => angebotVon(m) === t.id).length;
+				return <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.id === 'nur-shop' ? `${n} Motive nur Shop und Download` : `${n} ${t.name}`}</a>;
+			})}
 			{chipsZeigen && setsMitMotiven.map((t) => <a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>)}
 			{themenZeigen && themen.filter((t) => anzahl(t.id) > 0).map((t) => (
 				<a href={`/motive/?thema=${t.id}`} data-thema={t.id}>{t.name}</a>
@@ -69,7 +73,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 	</div>
 	<p class="zaehler" aria-live="polite" hidden></p>
 	{/* seit 2026-12-20 (Klaus): bestellt wird nur noch auf der Motivseite (Großansicht), unter den Kacheln steht nur „Motiv N“ */}
-	<p class="lead will-hinweis">Gratis-Aufkleber: Motiv anklicken</p>
+	{/* Hinweis „Gratis-Aufkleber: Motiv anklicken“ seit 2026-12-22 auf Klaus' Wunsch entfernt */}
 
 	<ul class="raster">
 		{/* seit 2026-12-20 standardmäßig älteste zuerst (Klaus), vorher neueste zuerst */}
@@ -132,7 +136,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 			}
 			const gesamt = thema ? kacheln.filter((k) => k.dataset.nr !== '0' && k.dataset.themen.split(' ').includes(thema)).length : alleFertig;
 			zaehler.textContent = q ? `${n} von ${gesamt} Motiven` : `${gesamt} Motive`;
-			zaehler.hidden = !q && !thema;
+			zaehler.hidden = !q; // seit 2026-12-22 (Klaus) keine Zahl mehr unter den Filterknöpfen, nur noch beim Suchen
 			const themaName = thema ? themenLinks.find((a) => a.dataset.thema === thema).textContent.trim() : '';
 			if (feld) feld.placeholder = thema ? `${gesamt} Motive in „${themaName}“ durchsuchen …` : `${gesamt} Motive durchsuchen …`;
 			nichts.hidden = n > 0;
