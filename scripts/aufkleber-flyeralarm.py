@@ -1,15 +1,17 @@
 # Druck-PDF für runde Aufkleber Ø 9,5 cm bei Flyeralarm (seit 2026-12-12; abgeleitet vom WENZEL-9-cm-Skript):
 # 99 × 99 mm Datenformat (2 mm Beschnitt), Endformat rund 95 mm, Ring 88,5 mm, weißer Grund, CMYK FOGRA39,
 # 600 dpi, Farbauftrag ≤ 300 %. Aufruf: python3 scripts/aufkleber-flyeralarm.py <Zielordner> <nr> [<nr> …]
-import sys, zlib, io
+import sys, zlib, io, os
 from PIL import Image, ImageCms
 
 SRC = '/Users/klauswolf/d-wie-demokratie/src/assets/motive/d-wie-demokratie-motiv-{}.png'
 ICC = '/Applications/Affinity.app/Contents/Resources/CoatedFOGRA39.icc'
 MM = 72/25.4
-SEITE = 99.0       # mm Datenformat inkl. 2 mm Beschnitt (Flyeralarm-Datenblatt aufkl_etkb_rund95)
+# Seit 2026-12-22 einstellbar: Flyeralarm-Auftrag zeigte „Datenformat 101 mm“ (3 mm Beschnitt), Klaus wollte das Bild größer.
+# Motiv 5 (Testdruck) mit SEITE=101 RING=91 gebaut; ohne Angaben bleibt es bei 99 / 88,5 wie bisher.
+SEITE = float(os.environ.get('SEITE', '99'))   # mm Datenformat inkl. Beschnitt
 SCHNITT = 95.0     # mm Endformat (rund gestanzt)
-RING = 88.5        # mm Außenkante Ring, gut 3 mm weißer Rand bis zum Schnitt
+RING = float(os.environ.get('RING', '88.5'))   # mm Außenkante Ring (88,5: gut 3 mm weißer Rand bis zum Schnitt, 91: 2 mm)
 DPI = 600
 
 def baue(nr, ziel):
@@ -51,7 +53,7 @@ def baue(nr, ziel):
              f"{cx+k:.3f} {cy-r:.3f} {cx+r:.3f} {cy-k:.3f} {cx+r:.3f} {cy:.3f} c h")
     inhalt = (f"q {W:.3f} 0 0 {W:.3f} 0 0 cm /Im0 Do Q\n"
               "").encode()  # keine Schnittlinie: Flyeralarm stanzt rund, Kontur nicht ins Druckbild
-    b5 = 2*MM
+    b5 = (SEITE-SCHNITT)/2*MM
     objs = []
     objs.append(b"<< /Type /Catalog /Pages 2 0 R /OutputIntents [8 0 R] >>")
     objs.append(b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
