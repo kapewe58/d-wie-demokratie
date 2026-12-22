@@ -227,3 +227,5 @@ Since 2026-12-21 (Klaus) the tab in the top bar reads „Aufkleber bestellen N�
 Change on 2026-12-21 (Klaus): the menu entry „Gratis Aufkleber bestellen“ is now always shown, no longer only while the tab is hidden. On the order page it gets the red bar like every other current menu item. Field `will`, class `.will-menue` and the toggle script were removed.
 
 Since 2026-12-22 (Klaus) the order form on /aufkleber-bestellen/ has no phone field at all; `phoneNumber` is never sent. Datenschutz #bestellungen no longer mentions the phone number. The Lead formula's repeat-order check by phone simply finds nothing for new orders (e-mail check still works).
+
+Since 2026-12-22 Motif 5 carries a QR code to `https://d-wie-demokratie.de/q/5` (Affinity exports `motiv-5-qr.png` / `-qr-transparent.png`; qr-codes.ts `'5': '/motive/5/'`), made for the Flyeralarm test print of 1000 stickers the same day. 9.5 cm sticker PDF and button templates rebuilt; the previous PDF (QR to /motive/5/) is in iCloud `Aufkleber – Flyeralarm 9,5 cm/Alte Fassungen`. Its Spreadshop designs still show the old QR code to /motive/5/, which keeps working. Slider image not rebuilt.

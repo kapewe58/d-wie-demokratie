@@ -133,7 +133,7 @@ const liste = [
 		name: 'Demokratie braucht Stacheln',
 		themen: ['tiere'],
 		stichwoerter: ['Igel', 'Stacheln', 'wehrhafte Demokratie', 'Tiere', 'Natur', 'Kupferstich', 'Vintage', 'niedlich', 'QR-Code'],
-		qr: 'https://d-wie-demokratie.de/motive/5/',
+		qr: 'https://d-wie-demokratie.de/q/5', // seit 2026-12-22 (Flyeralarm-Testdruck); ältere Aufkleber zeigen auf /motive/5/
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Igel habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt, in Photoshop hochgerechnet und freigestellt. Ring und Schrift habe ich in Affinity gestaltet.',
 		kommentare: [
