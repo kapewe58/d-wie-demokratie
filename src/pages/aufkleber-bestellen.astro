@@ -82,6 +82,9 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<span class="hinweis">Falls du für einen Verein, eine Schule, eine Initiative oder eine Firma bestellst.</span>
 				<input name="organisation" maxlength="150" autocomplete="organization" />
 			</label>
+			<label>Website
+				<input name="website" inputmode="url" maxlength="200" placeholder="z. B. meine-seite.de" autocomplete="url" />
+			</label>
 			<label><span>Straße und Hausnummer<span class="muss" aria-hidden="true">*</span></span>
 				<input name="strasse" maxlength="150" autocomplete="street-address" required />
 			</label>
@@ -98,11 +101,15 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				<span class="hinweis">Für die Bestätigung deiner Bestellung.</span>
 				<input name="email" type="email" maxlength="150" autocomplete="email" required />
 			</label>
-			<label>Website
-				<input name="website" inputmode="url" maxlength="200" placeholder="z. B. meine-seite.de" autocomplete="url" />
+			<label>Telefonnummer
+				<span class="hinweis">Für Rückfragen zur Bestellung.</span>
+				<input name="telefon" type="tel" maxlength="40" autocomplete="tel" />
 			</label>
-			<label>Möchtest du mir noch etwas sagen?
-				<span class="hinweis">z. B. wofür du die Aufkleber nutzt.</span>
+			<label class="haken">
+				<input type="checkbox" name="feedback" />
+				<span>Du darfst mich für mein Feedback zu den Aufklebern anrufen.</span>
+			</label>
+			<label>Das wollte ich noch sagen:
 				<textarea name="hinweis" rows="2" maxlength="1000"></textarea>
 			</label>
 
@@ -118,7 +125,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			<label class="haken">
 				<input type="checkbox" name="einwilligung" required /><span class="muss-haken" aria-hidden="true">*</span>
 				<span>Ich bin einverstanden, dass meine Angaben gespeichert werden, um mir die Aufkleber zu schicken und bei Fragen
-				zu schreiben. Mehr in der <a href="/datenschutz/#bestellungen">Datenschutzerklärung</a>.</span>
+				anzurufen oder zu schreiben. Mehr in der <a href="/datenschutz/#bestellungen">Datenschutzerklärung</a>.</span>
 			</label>
 			<!-- Pflicht-Häkchen gegen Missbrauch (seit 2026-12-20, Klaus); wird nur im Browser geprüft, nicht mitgeschickt.
 			     „Werte und Ziele“ klappt den Abschnitt darunter auf wie auf „Verbündete“ (ohne JavaScript gleich offen) -->
@@ -362,9 +369,11 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 				addressCity: wert('ort'),
 				addressCountry: 'Deutschland',
 				emailAddress: wert('email'),
-				// Telefon seit 2026-12-22 nicht mehr im Formular (Klaus)
+				// Telefon freiwillig (Klaus, 2026-12-21; am 22.12. kurz entfernt, gleich wieder eingebaut); leer wird es nicht mitgeschickt
+				...(wert('telefon') ? { phoneNumber: wert('telefon') } : {}),
 				website,
-				description: wert('hinweis'),
+				// Feedback-Anruf (Klaus, 2026-12-22): kein eigenes Intranet-Feld, steht als letzte Zeile im Hinweis
+				description: [wert('hinweis'), formular.querySelector<HTMLInputElement>('[name=feedback]')!.checked ? 'Anruf für Feedback zu den Aufklebern: erlaubt' : ''].filter(Boolean).join('\n\n'),
 			};
 			knopf.disabled = true;
 			knopf.textContent = 'Wird gesendet …';
