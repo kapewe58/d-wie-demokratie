@@ -553,8 +553,7 @@ const liste = [
 		stichwoerter: ['Fahne', 'Flagge', 'Zurückholen', 'Jürgen Klopp', 'Klopp', 'Bundestrainer', 'Fußball', 'Nationalmannschaft', 'Schwarz-Rot-Gold', 'Video', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Den Satz hat Jürgen Klopp gesagt; Text und Gestaltung habe ich in Affinity gesetzt.',
-		// Spreadshop seit 2026-12-21 (Klaus wollte testen, ob Spreadshirt das Motiv mit Klopps Namen akzeptiert)
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361218022',
+		// Spreadshop-Design 361218022 (2026-12-21) wurde von Spreadshirt abgelehnt (Klopps Name), Link am 2026-12-22 entfernt
 		kommentare: [
 			{
 				name: 'Klaus P. Wolf',

@@ -8,7 +8,6 @@ import WerkstattFoto from '../components/WerkstattFoto.astro';
 import { shopStart, bestellbar } from '../data/motive';
 // seit 2026-12-21: Zahl der Motive mit kostenlosen Aufklebern (die übrigen gibt es nur als Download und im Shop)
 const anzahlKostenlos = bestellbar().length;
-import { anzahlAntworten } from '../data/fragen';
 import { spenden } from '../data/spenden';
 const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').trim();
 ---
@@ -17,7 +16,7 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 	title="Häufige Fragen – D wie Demokratie"
 	description="Häufige Fragen zu d-wie-demokratie.de: wer hinter der Initiative steckt, warum es unsere Motive gibt, wie du sie herunterlädst oder im Non-Profit-Shop bestellst."
 >
-	<h1>{anzahlAntworten} Antworten</h1>
+	<h1>Unsere Antworten</h1>
 
 	<div class="fragen">
 		{/* seit 2026-12-02 ganz oben: Aufkleber verteilen ist gerade das Wichtigste; Link /haeufige-fragen/#aufkleber */}
