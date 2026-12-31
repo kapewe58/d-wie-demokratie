@@ -90,7 +90,7 @@ const klein = (name?: string) =>
 	{[motiv.fassungen[0]].map((f, i) => (
 		<section class="fassung" data-fassung={i} aria-label={f.name ?? motiv.name}>
 			<div class="bild">
-				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
+				<Image src={f.bild!} alt={motiv.alt} width={900} widths={[450, 900, 1400]} sizes="(max-width: 700px) 92vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} class={ohneSchatten.includes(motiv.nr) ? undefined : 'schatten'} />
 			</div>
 			{/* seit 2026-12-20 (Klaus) unter dem Bild statt darüber */}
 			{/* seit 2026-12-21 (Klaus): daneben der Filter, zu dem das Motiv gehört (Gratis-Aufkleber oder Nur Shop und Download) */}
@@ -665,6 +665,11 @@ const klein = (name?: string) =>
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+
+	/* seit 2026-12-31 (Klaus) leichter Schatten wie bei den kleinen Motiven auf /motive/, passend zur Bildgröße etwas größer */
+	.bild img.schatten {
+		filter: drop-shadow(0 0.5em 0.6em rgba(0, 0, 0, 0.22));
 	}
 
 	.fassung-text {

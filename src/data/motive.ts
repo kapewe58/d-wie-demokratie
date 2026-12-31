@@ -589,6 +589,53 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217260', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-12-31 (Klaus): Textmotiv aus Affinity (Ordner „Motiv 60 Liebe deinen Nächsten“, Arbeitsdatei 60-Liebe.af,
+		// Exporte motiv-60-qr.png / -qr-transparent.png), QR-Code zu /q/60 (Matthäus 22, 39 bei bibleserver.com, Lutherbibel).
+		// Weiß + transparent, noch ohne Shop-Designs und ohne Aufkleber-PDF.
+		nr: 60,
+		name: 'Liebe deinen Nächsten',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/60',
+		stichwoerter: ['Nächstenliebe', 'Nächster', 'Liebe', 'Matthäus', 'Bibel', 'Gebot', 'Christen', 'Kirche', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Textmotiv auf weißem Grund: „Liebe“ groß in Schwarz, darunter „deinen“ in Rot und „Nächsten“ groß in Gold mit schwarzem Rand, darunter „Matthäus 22, 39“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// 2026-12-31 (Klaus): Textmotiv im Stil eines Verkehrsschilds aus Affinity (Ordner „Motiv 61 - Kein Platz für Hass“,
+		// Arbeitsdatei 61-Hass.af, Export motiv-61-qr.png), QR-Code zu /q/61 (Motivseite). Nur weiß (ein Schild braucht seinen
+		// weißen Grund), noch ohne Shop-Design und ohne Aufkleber-PDF.
+		nr: 61,
+		name: 'Kein Platz für Hass',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/61',
+		stichwoerter: ['Hass', 'Hetze', 'Verkehrsschild', 'Schild', 'Verbot', 'Respekt', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Motiv im Stil eines Verkehrsschilds: weißer Kreis mit breitem roten Rand, darin „Kein“ in Schwarz, „Platz“ in Rot und „für Hass“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im roten Rand d-wie-demokratie.de in Schwarz.',
+	},
+	{
+		// 2026-12-31 (Klaus): Bilderrätsel Fr + Ei + Hai + t = Freiheit (Ordner „Motiv 62 - Freiheit“, Arbeitsdatei 62-freiheit.af,
+		// Exporte motiv-62-qr.png / -qr-transparent.png); Ei und Hai von ChatGPT, in Photoshop auf 4000 px hochgerechnet
+		// (Ei-4000.png, Hai-4000.png). QR-Code zu /q/62 (Motivseite). Weiß + transparent, noch ohne Shop und Aufkleber-PDF.
+		nr: 62,
+		name: 'Freiheit',
+		themen: ['humor'],
+		qr: 'https://d-wie-demokratie.de/q/62',
+		stichwoerter: ['Freiheit', 'Ei', 'Hai', 'Bilderrätsel', 'Rätsel', 'Rebus', 'Tiere', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Ei und Hai habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
+		alt: 'Bilderrätsel: oben „Fr“ in Schwarz und daneben ein braunes Ei, darunter ein gezeichneter Hai und ein schwarzes „t“, zusammen gelesen „Freiheit“. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
