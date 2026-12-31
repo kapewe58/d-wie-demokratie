@@ -21,4 +21,6 @@ export const qrCodes: Record<string, string> = {
 	'61': '/motive/61/',
 	// Motiv 62 seit 2026-12-31 (Klaus) zur Motivseite
 	'62': '/motive/62/',
+	// Motiv 65 seit 2026-12-31 (Klaus) zur Motivseite
+	'65': '/motive/65/',
 };

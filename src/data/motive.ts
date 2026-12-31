@@ -653,6 +653,23 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2026-12-31 (Klaus): Textmotiv „mit-einander reden“ in Schwarz, Rot und Gold (Ordner „Motiv 65 - Miteinander reden“,
+		// Arbeitsdatei 65-reden.af, Exporte motiv-65-qr.png / -qr-transparent.png), QR-Code zu /q/65 (Motivseite).
+		// Weiß + transparent, noch ohne Shop und Aufkleber-PDF. Motiv 64 („Einigkeit“) war zu dem Zeitpunkt noch nicht fertig.
+		nr: 65,
+		name: 'Miteinander reden',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/65',
+		stichwoerter: ['miteinander', 'reden', 'Gespräch', 'Dialog', 'zuhören', 'Streitkultur', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Textmotiv auf weißem Grund: „mit-“ in Schwarz, „einander“ in Rot und „reden“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
