@@ -41,11 +41,13 @@ const ibanLesbar = spenden.iban.replace(/\s+/g, '').replace(/(.{4})/g, '$1 ').tr
 			</p>
 			{/* seit 2026-12-20: Einzelbestellung über „Will haben“ statt Sets (Sets vom 18.12. bis 20.12.2026) */}
 			<p>
-				Von <a href="/motive/?thema=kostenlos">{anzahlKostenlos} Motiven</a> kannst du beliebig viele Aufkleber bestellen.
+				Von allen <a href="/motive/">{anzahlKostenlos} Motiven</a> kannst du beliebig viele Aufkleber bestellen.
 				Such dir aus, welche Aufkleber du willst und wie viele: Mit <b>+</b> unter
 				einem Motiv wählst du sie aus. Unter <a href="/aufkleber-bestellen/"><span class="reiter-lang">„Aufkleber bestellen“</span><span class="reiter-kurz">„Bestellen“</span></a> gibst du deine Adresse an und bestellst.
 				Die Aufkleber und das Porto sind kostenlos. Zusammengestellt, verpackt und innerhalb Deutschlands verschickt
 				werden sie ab Januar von einer Werkstatt für blinde und sehbehinderte Menschen in München.
+				{/* seit 2026-12-31: alle Motive bestellbar, nicht vorrätige folgen später */}
+				Einige Motive lassen wir erst drucken, wenn genug Bestellungen zusammenkommen. Diese Aufkleber schicken wir dir dann in einer zweiten Sendung. Kommen bis 30. Juni 2027 nicht genug zusammen, schreiben wir dir.
 			</p>
 			<WerkstattFoto />
 			<p>

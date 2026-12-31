@@ -1,0 +1,115 @@
+// Sicherung: Formel „vor dem Speichern benutzerdefiniertes Script“ der Entität Bestellung (Lead), wie sie bis
+// 2026-12-31 im Intranet stand (von Klaus kopiert). Nachfolger: lead-formel.txt.
+
+// Bestellungen: spitze Klammern aus Bestellung und Hinweis entfernen (seit 2026-12-20), weil die Prüfmail
+// (Zuweisungs-Vorlage) diese Felder als HTML einsetzt, damit die Zeilen untereinander stehen
+ifThen(cArt == 'Bestellung' && cBestellung, cBestellung = string\replace(string\replace(cBestellung, '<', ''), '>', ''));
+ifThen(cArt == 'Bestellung' && description, description = string\replace(string\replace(description, '<', ''), '>', ''));
+
+// Aufkleber-Bestellungen (Formular „Aufkleber-Bestellung“ auf /will-haben/, seit 20.12.2026)
+// Packstelle: bekommt Packliste und Adresse erst, wenn Klaus die Bestellung auf „genehmigt“ setzt.
+// Vorerst Klaus selbst. Für eine Werkstatt hier ihre Adresse eintragen (vorher Auftragsverarbeitungsvertrag und Datenschutzerklärung).
+$packstelle = 'info@d-wie-demokratie.de';
+// ab so vielen Aufklebern steht „GROSSE BESTELLUNG“ im Prüfhinweis (und damit im Betreff der Prüfmail)
+$grosseBestellung = 20;
+
+// Neue Bestellung (entsteht erst nach dem Bestätigungsklick): Klaus zuweisen. Die Zuweisungs-Mail ist die Prüfmail
+// (Text: Administration → Vorlagen-Manager → Zuweisung → Verbündete/r).
+ifThen(entity\isNew() && cArt == 'Bestellung',
+    assignedUserId = '6ae36260177a8918f';
+    cBestellstatus = 'bestätigt';
+        // fortlaufende Bestellnummer ab 1001 (seit 2026-12-22): höchste bisherige Nummer + 1
+    $letzteId = record\findOne('Lead', 'cBestellnummer', 'desc', 'cArt=', 'Bestellung');
+    $letzte = ifThenElse($letzteId, record\attribute('Lead', $letzteId, 'cBestellnummer'), 0);
+    cBestellnummer = ifThenElse($letzte >= 1001, $letzte + 1, 1001);
+    $anzahl = ifThenElse(cAnzahl > 0, cAnzahl, number\parseInt(string\substring(cBestellung, string\pos(cBestellung, 'Zusammen: ') + 10)));
+    ifThen(!(cAnzahl > 0), cAnzahl = $anzahl);
+    $vorher = record\count('Lead', 'cArt=', 'Bestellung', 'emailAddress=', emailAddress);
+    $vorherTel = ifThenElse(phoneNumber, record\count('Lead', 'cArt=', 'Bestellung', 'phoneNumber=', phoneNumber), 0);
+    ifThen($vorherTel > $vorher, $vorher = $vorherTel);
+    $hinweis = '';
+    ifThen($anzahl >= $grosseBestellung, $hinweis = string\concatenate('GROSSE BESTELLUNG (', $anzahl, ' Aufkleber)'));
+    ifThen($vorher > 0, $hinweis = string\concatenate($hinweis, ifThenElse($hinweis, ' · ', ''), 'Hat schon ', $vorher, '-mal bestellt'));
+    cPruefhinweis = $hinweis;
+);
+
+// Klaus setzt „genehmigt“: Packmail an die Packstelle (nur Packliste und Adresse, keine Telefonnummer).
+// Seit 2026-12-20 als HTML mit Vorschaubild (150 px) vor jeder Motivzeile, damit beim Packen nichts verwechselt wird.
+// Bild: https://d-wie-demokratie.de/tabelle/motiv-<nr>.jpg (dieselben wie in der Google-Tabelle).
+ifThen(!entity\isNew() && cArt == 'Bestellung' && entity\isAttributeChanged('cBestellstatus') && cBestellstatus == 'genehmigt',
+    $anzahl = ifThenElse(cAnzahl > 0, cAnzahl, number\parseInt(string\substring(cBestellung, string\pos(cBestellung, 'Zusammen: ') + 10)));
+    $bestellung = cBestellung;
+    $an = string\concatenate(ifThenElse(accountName, string\concatenate(accountName, '\n'), ''), firstName, ' ', lastName, '\n', addressStreet, '\n', addressPostalCode, ' ', addressCity);
+    $id = id;
+    $zeilen = string\split($bestellung, '\n');
+    $i = 0;
+    $liste = '';
+    while($i < array\length($zeilen),
+        $z = string\trim(array\at($zeilen, $i));
+        $z = string\replace(string\replace($z, '&', '&amp;'), '"', '&quot;');
+        ifThen($z,
+            ifThenElse(string\contains($z, 'Motiv '),
+                $rest = string\substring($z, string\pos($z, 'Motiv ') + 6);
+                $nr = ifThenElse(string\pos($rest, ' '), string\substring($rest, 0, string\pos($rest, ' ')), $rest);
+                $nr = string\replace($nr, ':', '');
+                $zeigen = ifThenElse(string\contains($z, ' × '),
+                    string\concatenate('<b style="font-size:26px">', string\substring($z, 0, string\pos($z, ' × ')), ' ×</b> ', string\substring($z, string\pos($z, ' × ') + 3)),
+                    $z);
+                $liste = string\concatenate($liste,
+                    '<tr><td style="padding:8px 16px 8px 0;vertical-align:middle"><img src="https://d-wie-demokratie.de/tabelle/motiv-', $nr,
+                    '.jpg" width="150" height="150" alt="Motiv ', $nr, '" style="display:block;border:1px solid #cccccc"></td>',
+                    '<td style="font-size:20px;vertical-align:middle">', $zeigen, '</td></tr>');
+            ,
+                $liste = string\concatenate($liste, '<tr><td colspan="2" style="padding-top:14px;font-size:20px;font-weight:bold">', $z, '</td></tr>');
+            );
+        );
+        $i = $i + 1;
+    );
+    $an = string\replace(string\replace(string\replace($an, '&', '&amp;'), '<', '&lt;'), '>', '&gt;');
+    $an = string\replace($an, '\n', '<br>');
+    $text = string\concatenate(
+        '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#1a1a1a">',
+        '<p style="font-size:22px;margin:0 0 12px"><b>Bestellung ', cBestellnummer, '</b></p>',
+        '<p>Bitte diese Aufkleber packen und verschicken:</p>',
+        '<table cellpadding="0" cellspacing="0" border="0">', $liste, '</table>',
+        '<p style="margin-top:24px"><b>An:</b><br>', $an, '</p>',
+        '<p>Bitte nach dem Versand kurz mit „verschickt“ auf diese Mail antworten. Danke!</p>',
+        '<p>Eintrag im Intranet: <a href="https://intranet.d-wie-demokratie.de/#Lead/view/', $id, '">https://intranet.d-wie-demokratie.de/#Lead/view/', $id, '</a></p>',
+        '</div>'
+    );
+    $mail = record\create('Email',
+        'from', 'info@d-wie-demokratie.de',
+        'to', $packstelle,
+        'subject', string\concatenate('Bitte packen: Bestellung ', cBestellnummer, ' – ', $anzahl, ' Aufkleber für ', firstName, ' ', lastName, ', ', addressCity),
+        'body', $text,
+        'isHtml', true,
+        'status', 'Draft',
+        'parentType', 'Lead',
+        'parentId', id
+    );
+    ext\email\send($mail);
+);
+
+// Klaus setzt „verschickt“ (nur beim ersten Mal): Versanddatum festhalten, Besteller automatisch die Mail
+// „Bestellung – verschickt“ schicken und eine Aufgabe „löschen“ anlegen, fällig 3 Monate nach Versand
+// (die Erinnerungsmail dazu schickt die Google-Tabelle „Aufkleber-Bestellungen (Intranet)“)
+ifThen(cArt == 'Bestellung' && entity\isAttributeChanged('cBestellstatus') && cBestellstatus == 'verschickt' && !cVerschicktAm,
+    cVerschicktAm = datetime\now();
+    $unterwegs = record\create('Email',
+        'from', 'info@d-wie-demokratie.de',
+        'to', emailAddress,
+        'status', 'Draft',
+        'parentType', 'Lead',
+        'parentId', id
+    );
+    ext\email\applyTemplate($unterwegs, '6b2792a46cabdc4da', 'Lead', id);
+    ext\email\send($unterwegs);
+    record\create('Task',
+        'name', string\concatenate('Bestellung löschen (3 Monate nach Versand): ', firstName, ' ', lastName, ', ', addressCity),
+        'status', 'Not Started',
+        'dateEnd', datetime\addMonths(datetime\now(), 3),
+        'assignedUserId', '6ae36260177a8918f',
+        'parentType', 'Lead',
+        'parentId', id
+    );
+);

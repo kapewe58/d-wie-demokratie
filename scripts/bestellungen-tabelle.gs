@@ -10,6 +10,11 @@
  * Was im Intranet gelöscht wird (3 Monate nach Versand), verschwindet auch hier. Sind Bestellungen zum Löschen
  * fällig, stehen sie in „Verschickt“ rot da und es kommt täglich eine Erinnerungsmail an info@.
  *
+ * Seit 2026-12-31: Status „wartet“ (nichts vorrätig, wartet auf Druck) zählt als offen. Teilweise verschickte
+ * Bestellungen (Status „verschickt“, aber cFolgtSpaeter noch gefüllt) bleiben in „Offen“ und werden nicht zum
+ * Löschen markiert. „Pro Motiv“ hat die Zeile „Wartet auf Druck“ (aus cFolgtSpaeter); gedruckt wird ein Motiv,
+ * sobald „Gesamt“ etwa 100 erreicht.
+ *
  * Einrichtung (einmalig):
  * 1. In der Tabelle: Erweiterungen → Apps Script, diesen Code einfügen, speichern.
  * 2. Projekteinstellungen (Zahnrad) → Skripteigenschaften → Eigenschaft „ESPO_KEY“ mit dem
@@ -24,9 +29,11 @@ const FELDER = [
   'cBestellnummer',
   'id', 'createdAt', 'cBestellstatus', 'cPruefhinweis', 'cAnzahl', 'cBestellung', 'cVerschicktAm',
   'accountName', 'firstName', 'lastName', 'addressStreet', 'addressPostalCode', 'addressCity',
-  'phoneNumber', 'emailAddress', 'description',
+  'phoneNumber', 'emailAddress', 'description', 'cFolgtSpaeter',
 ];
-const OFFEN = ['neu', 'bestätigt', 'genehmigt'];
+const OFFEN = ['neu', 'bestätigt', 'genehmigt', 'wartet'];
+// verschickt, aber ein Rest folgt noch (seit 2026-12-31)
+const teilweise = (b) => b.cBestellstatus === 'verschickt' && Boolean(String(b.cFolgtSpaeter || '').trim());
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -46,10 +53,10 @@ function einrichten() {
 function abgleichen() {
   const bestellungen = holen();
   const offen = bestellungen
-    .filter((b) => OFFEN.includes(b.cBestellstatus))
+    .filter((b) => OFFEN.includes(b.cBestellstatus) || teilweise(b))
     .sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1)); // älteste zuerst
   const verschickt = bestellungen
-    .filter((b) => b.cBestellstatus === 'verschickt')
+    .filter((b) => b.cBestellstatus === 'verschickt' && !teilweise(b))
     .sort((a, b) => ((a.cVerschicktAm || a.createdAt) > (b.cVerschicktAm || b.createdAt) ? -1 : 1)); // neueste zuerst
 
   const stand = 'Stand: ' + Utilities.formatDate(new Date(), 'Europe/Berlin', 'dd.MM.yyyy HH:mm') + ' Uhr';
@@ -96,7 +103,7 @@ function schreibeListe(name, liste, mitVersand, stand) {
   const kopf = ['Nr.', 'Eingang'];
   if (mitVersand) kopf.push('Verschickt am', 'Löschen ab');
   kopf.push('Status', 'Anzahl', 'Prüfhinweis', 'Organisation', 'Vorname', 'Nachname', 'Straße', 'PLZ', 'Ort',
-    'Telefon', 'E-Mail', 'Hinweis', 'Bestellung', 'Intranet');
+    'Telefon', 'E-Mail', 'Hinweis', 'Bestellung', 'Folgt später', 'Intranet');
   const zeilen = liste.map((b) => {
     const z = [b.cBestellnummer || '', datum(b.createdAt)];
     if (mitVersand) z.push(b.cVerschicktAm ? datum(b.cVerschicktAm) : '', b.cVerschicktAm ? loeschenAb(b.cVerschicktAm) : '');
@@ -114,6 +121,7 @@ function schreibeListe(name, liste, mitVersand, stand) {
       text(b.emailAddress),
       text(b.description),
       text(motivZeilen(b.cBestellung)),
+      text(motivZeilen(b.cFolgtSpaeter)),
       '=HYPERLINK("' + INTRANET + '/#Lead/view/' + b.id + '";"öffnen")'
     );
     return z;
@@ -152,13 +160,20 @@ function schreibeListe(name, liste, mitVersand, stand) {
 // Motive in Spalten (wie die Wirkungsmatrix): oben das Bildchen, darunter offen / verschickt / gesamt
 function schreibeProMotiv(offen, verschickt, stand) {
   const motive = {};
-  const neu = (nr) => (motive[nr] = motive[nr] || { nr: nr, name: '', bild: '', offen: 0, verschickt: 0 });
+  const neu = (nr) => (motive[nr] = motive[nr] || { nr: nr, name: '', bild: '', offen: 0, verschickt: 0, wartet: 0 });
   motiveVonWebsite().forEach((m) => { neu(m.nr).bild = m.bild; });
   const zaehlen = (liste, spalte) => liste.forEach((b) => {
+    const teils = teilweise(b);
     motivListe(b.cBestellung).forEach((m) => {
       const eintrag = neu(m.nr);
       eintrag.name = m.name;
-      eintrag[spalte] += m.anzahl;
+      eintrag[teils ? 'verschickt' : spalte] += m.anzahl;
+    });
+    // Rest, der auf den Druck wartet (seit 2026-12-31); bei teilweise verschickten zählt er als offen
+    motivListe(b.cFolgtSpaeter).forEach((m) => {
+      const eintrag = neu(m.nr);
+      eintrag.wartet += m.anzahl;
+      if (teils) { eintrag.verschickt -= m.anzahl; eintrag.offen += m.anzahl; }
     });
   });
   zaehlen(offen, 'offen');
@@ -172,6 +187,7 @@ function schreibeProMotiv(offen, verschickt, stand) {
     ['Offen'].concat(liste.map((m) => m.offen), [summe('offen')]),
     ['Verschickt'].concat(liste.map((m) => m.verschickt), [summe('verschickt')]),
     ['Gesamt'].concat(liste.map((m) => m.offen + m.verschickt), [summe('offen') + summe('verschickt')]),
+    ['Wartet auf Druck'].concat(liste.map((m) => m.wartet), [summe('wartet')]),
   ];
   const breite = zeilen[0].length;
 
@@ -184,7 +200,8 @@ function schreibeProMotiv(offen, verschickt, stand) {
   blatt.getRange(2, 1, zeilen.length, 1).setFontWeight('bold').setHorizontalAlignment('left');
   blatt.getRange(3, 1, 1, breite).setFontWeight('bold').setBackground('#fff4c2');
   // Gesamt-Zeile und Insgesamt-Spalte deutlich abheben
-  blatt.getRange(3, breite, 4, 1).setFontWeight('bold').setBackground('#fff4c2');
+  blatt.getRange(3, breite, 5, 1).setFontWeight('bold').setBackground('#fff4c2');
+  blatt.getRange(7, 1, 1, breite).setFontColor('#dd0000');
   blatt.getRange(6, 1, 1, breite).setFontWeight('bold').setFontSize(12).setBackground('#ffce00')
     .setBorder(true, null, true, null, null, null, '#000000', SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   blatt.setRowHeight(6, 28);

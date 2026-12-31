@@ -16,7 +16,7 @@ import { qrCodes } from './qr-codes';
 const liste = [
 	{
 		nr: 1,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// seit 2026-12-21 wieder online, bis 2026-12-31 nur Shop und Download (seitdem bestellbar); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat.
 		// Seit 2026-12-31 (Klaus) wieder mit Gratis-Aufklebern (nurShop entfernt).
 		name: 'D wie Demokratie',
@@ -52,9 +52,8 @@ const liste = [
 	},
 	{
 		nr: 2,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// seit 2026-12-21 wieder online, bis 2026-12-31 nur Shop und Download (seitdem bestellbar); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
-		nurShop: true,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=360826940',
 		name: 'Drei Entchen für die Demokratie',
 		themen: ['tiere', 'kinder'],
@@ -84,9 +83,8 @@ const liste = [
 	},
 	{
 		nr: 3,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// seit 2026-12-21 wieder online, bis 2026-12-31 nur Shop und Download (seitdem bestellbar); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
-		nurShop: true,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090681',
 		name: 'Gesunde Vielfalt',
 		themen: ['natur'],
@@ -152,12 +150,11 @@ const liste = [
 	},
 	{
 		nr: 6,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// seit 2026-12-21 wieder online, bis 2026-12-31 nur Shop und Download (seitdem bestellbar); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
 		// 2026-12-31 neu aus Affinity als „Scharf auf Demokratie“ mit QR-Code /q/6, weiß und transparent (Schatten
 		// erhalten); Exporte motiv-6-qr.png / -qr-transparent.png. Shop-Link 361090683 entfernt, weil das Design noch
 		// „Demokratie braucht Schärfe“ ohne QR-Code zeigt; neue Designs hochladen und hier als `shop` in `varianten` eintragen.
-		nurShop: true,
 		name: 'Scharf auf Demokratie',
 		themen: ['natur', 'klassiker'],
 		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage', 'QR-Code'],
@@ -204,9 +201,8 @@ const liste = [
 	},
 	{
 		nr: 8,
-		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
+		// seit 2026-12-21 wieder online, bis 2026-12-31 nur Shop und Download (seitdem bestellbar); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
-		nurShop: true,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090682',
 		name: 'Farbe bekennen!',
 		themen: ['tiere', 'humor'],
@@ -358,7 +354,6 @@ const liste = [
 		// (Arbeitsdateien: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 45 – Von Märchen lernen/45-haensel-und-gretel.af)
 		nr: 45,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		name: 'Von Märchen lernen',
 		themen: ['klare-kante', 'humor'],
 		stichwoerter: ['Märchen', 'Hexe', 'Hänsel und Gretel', 'Verführung', 'Lügen', 'Vorsicht', 'Warnung', 'Blau', 'Fingernagel', 'Haltung', 'Illustration', 'QR-Code'],
@@ -414,7 +409,6 @@ const liste = [
 		// 2026-12-10 neu exportiert: zweite Zeile „1848“ unter dem Bogen, Ausrufezeichen weg (Klaus). Shop-Design 361081092 (2026-12-10, 6 Produkte, Upload-Kopie mit auf 6er-Stufen gerundeten Farbwerten, 9,1 MB); altes Design 361064210 depubliziert. Seit 2026-12-14 Design 361133658 mit QR-Code (44 Produkte).
 		nr: 48,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361133658',
 		name: 'Danke Freiheitskämpfer',
 		themen: ['klare-kante'],
@@ -440,7 +434,6 @@ const liste = [
 		// Altes Shop-Design 361123554 („Kein Märchen“) am 2026-12-17 depubliziert; neues Design 361148873.
 		nr: 51,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		name: 'Rattenfänger',
 		themen: ['klare-kante'],
 		stichwoerter: ['Rattenfänger', 'Rattenfänger von Hameln', 'Märchen', 'Flöte', 'Verführung', 'Mitläufer', 'Folgen', 'Blau', 'Menschenmenge', 'Illustration', 'QR-Code'],
@@ -485,7 +478,6 @@ const liste = [
 	{
 		nr: 54,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361166989',
 		name: 'All we need is Love',
 		themen: [],
@@ -505,7 +497,6 @@ const liste = [
 	{
 		nr: 55,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		name: 'Diese Alternative macht’s schlimmer',
 		themen: ['klare-kante'],
 		qr: 'https://d-wie-demokratie.de/motive/55/',
@@ -529,7 +520,6 @@ const liste = [
 	{
 		nr: 57,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
-		nurShop: true,
 		name: 'Gute Karten',
 		themen: [],
 		qr: 'https://d-wie-demokratie.de/motive/57/',
@@ -725,6 +715,10 @@ export const sets = [
 ];
 export const themenVon = (m: unknown): string[] => (m as { themen?: string[] }).themen ?? [];
 // Angebot je Motiv (seit 2026-12-21): kostenlose Aufkleber über „Will haben“ oder nur Download und Shop (Feld nurShop: true).
+// Seit 2026-12-31 (Klaus) hat KEIN Motiv mehr nurShop: alle sind bestellbar, auch die noch nicht gedruckten. Die Website
+// macht keinen Unterschied; welche Motive vorrätig sind, steht in der Lead-Formel im Intranet ($vorraetig). Was nicht
+// vorrätig ist, packt SWW nicht ein, sondern es folgt später (Druck ab etwa 100 bestellten Aufklebern, Frist 30.06.2027).
+// Filter, Hinweise und Helfer bleiben im Code und kommen von selbst zurück, sobald ein Motiv wieder nurShop: true hat.
 // Die beiden Filterknöpfe auf /motive/ (?thema=kostenlos / ?thema=nur-shop) und das Blättern darin nutzen den Themen-Mechanismus.
 export const angebote = [
 	{ id: 'kostenlos', name: 'Gratis-Aufkleber' },

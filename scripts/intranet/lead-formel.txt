@@ -1,0 +1,223 @@
+// Kopie der Formel „vor dem Speichern benutzerdefiniertes Script“ der Entität Bestellung (Lead) im Intranet.
+// Gilt im Intranet: Administration → Entitäten-Manager → Bestellung → Formel. Nach Änderungen hier
+// trägt Klaus sie dort selbst ein (Cmd+A, einfügen, Speichern). Stand: 2026-12-31.
+//
+// Seit 2026-12-31: Alle Motive sind auf der Website bestellbar, auch die noch nicht gedruckten. Beim Genehmigen
+// teilt die Formel die Bestellung in „Bitte einpacken“ (Motive in $vorraetig) und „Folgt später“ (Feld cFolgtSpaeter).
+// Für jede Sendung legt sie eine erledigte Aufgabe „Versand …“ mit dem fertigen Blatt an, macht daraus mit der
+// PDF-Vorlage „Packblatt Fensterkuvert“ (Entität Aufgabe) ein PDF und hängt es an die Packmail.
+// Ist nichts vorrätig, geht keine Packmail raus: Status „wartet“ (wartet auf Druck).
+// Später: Motiv gedruckt → Nummer in $vorraetig ergänzen → wartende oder teilweise verschickte Bestellungen
+// wieder auf „genehmigt“ setzen; dann wird nur der Rest aus cFolgtSpaeter gepackt.
+
+// Bestellungen: spitze Klammern aus Bestellung und Hinweis entfernen (seit 2026-12-20), weil die Prüfmail
+// (Zuweisungs-Vorlage) diese Felder als HTML einsetzt, damit die Zeilen untereinander stehen
+ifThen(cArt == 'Bestellung' && cBestellung, cBestellung = string\replace(string\replace(cBestellung, '<', ''), '>', ''));
+ifThen(cArt == 'Bestellung' && description, description = string\replace(string\replace(description, '<', ''), '>', ''));
+
+// Aufkleber-Bestellungen (Formular „Aufkleber-Bestellung“ auf /aufkleber-bestellen/, seit 20.12.2026)
+// Packstelle: bekommt Packliste und Adresse erst, wenn Klaus die Bestellung auf „genehmigt“ setzt.
+// Vorerst Klaus selbst. Für eine Werkstatt hier ihre Adresse eintragen (vorher Auftragsverarbeitungsvertrag und Datenschutzerklärung).
+$packstelle = 'info@d-wie-demokratie.de';
+// ab so vielen Aufklebern steht „GROSSE BESTELLUNG“ im Prüfhinweis (und damit im Betreff der Prüfmail)
+$grosseBestellung = 20;
+// Motive, von denen Aufkleber vorrätig sind (Nummern als Text). Seit 2026-12-31 leer: Motiv 5 ist im Druck.
+// Sobald die Aufkleber da sind: $vorraetig = list('5'); weitere mit Komma: list('5', '17')
+$vorraetig = list();
+// ID der PDF-Vorlage „Packblatt Fensterkuvert“ (Administration → PDF-Vorlagen, Adresse der Vorlage …/#Template/view/<ID>)
+$packblattVorlage = '6b362c501c7f54bb2';
+// Absender für das Fenster (Rücksendeangabe, DIN 5008)
+$absender = 'Klaus P. Wolf · Bavariafilmplatz 7 · 82031 Grünwald';
+
+// Neue Bestellung (entsteht erst nach dem Bestätigungsklick): Klaus zuweisen. Die Zuweisungs-Mail ist die Prüfmail
+// (Text: Administration → Vorlagen-Manager → Zuweisung → Verbündete/r).
+ifThen(entity\isNew() && cArt == 'Bestellung',
+    assignedUserId = '6ae36260177a8918f';
+    cBestellstatus = 'bestätigt';
+        // fortlaufende Bestellnummer ab 1001 (seit 2026-12-22): höchste bisherige Nummer + 1
+    $letzteId = record\findOne('Lead', 'cBestellnummer', 'desc', 'cArt=', 'Bestellung');
+    $letzte = ifThenElse($letzteId, record\attribute('Lead', $letzteId, 'cBestellnummer'), 0);
+    cBestellnummer = ifThenElse($letzte >= 1001, $letzte + 1, 1001);
+    $anzahl = ifThenElse(cAnzahl > 0, cAnzahl, number\parseInt(string\substring(cBestellung, string\pos(cBestellung, 'Zusammen: ') + 10)));
+    ifThen(!(cAnzahl > 0), cAnzahl = $anzahl);
+    $vorher = record\count('Lead', 'cArt=', 'Bestellung', 'emailAddress=', emailAddress);
+    $vorherTel = ifThenElse(phoneNumber, record\count('Lead', 'cArt=', 'Bestellung', 'phoneNumber=', phoneNumber), 0);
+    ifThen($vorherTel > $vorher, $vorher = $vorherTel);
+    $hinweis = '';
+    ifThen($anzahl >= $grosseBestellung, $hinweis = string\concatenate('GROSSE BESTELLUNG (', $anzahl, ' Aufkleber)'));
+    ifThen($vorher > 0, $hinweis = string\concatenate($hinweis, ifThenElse($hinweis, ' · ', ''), 'Hat schon ', $vorher, '-mal bestellt'));
+    cPruefhinweis = $hinweis;
+);
+
+// Klaus setzt „genehmigt“: aufteilen in vorrätig / folgt später; Packmail mit PDF-Blatt an die Packstelle
+// (nur Packliste und Adresse, keine Telefonnummer, keine E-Mail-Adresse).
+// Beim ersten Mal wird die ganze Bestellung aufgeteilt, danach nur der Rest aus cFolgtSpaeter.
+// Ist schon alles verschickt (cVerschicktAm gesetzt, cFolgtSpaeter leer), passiert nichts.
+ifThen(!entity\isNew() && cArt == 'Bestellung' && entity\isAttributeChanged('cBestellstatus') && cBestellstatus == 'genehmigt',
+    $quelle = ifThenElse(cFolgtSpaeter, cFolgtSpaeter, ifThenElse(cVerschicktAm, '', cBestellung));
+    ifThen($quelle,
+        $zeilen = string\split($quelle, '\n');
+        $i = 0;
+        $liste = '';
+        $listeSpaeter = '';
+        $blattDabei = '';
+        $blattSpaeter = '';
+        $spaeter = '';
+        $nDabei = 0;
+        $nSpaeter = 0;
+        while($i < array\length($zeilen),
+            $z = string\trim(array\at($zeilen, $i));
+            ifThen($z && string\contains($z, 'Motiv '),
+                $h = string\replace(string\replace(string\replace(string\replace($z, '&', '&amp;'), '"', '&quot;'), '<', '&lt;'), '>', '&gt;');
+                $rest = string\substring($z, string\pos($z, 'Motiv ') + 6);
+                $nr = ifThenElse(string\pos($rest, ' '), string\substring($rest, 0, string\pos($rest, ' ')), $rest);
+                $nr = string\replace($nr, ':', '');
+                // Anzahl: „3 × Motiv 17 „Name““ (seit 2026-12-20) oder alt „Motiv 17 „Name“: 3“
+                $menge = ifThenElse(string\contains($z, ' × '),
+                    number\parseInt(string\substring($z, 0, string\pos($z, ' × '))),
+                    number\parseInt(string\substring($z, string\pos($z, '“: ') + 3)));
+                $zeigen = ifThenElse(string\contains($h, ' × '),
+                    string\concatenate('<b style="font-size:26px">', string\substring($h, 0, string\pos($h, ' × ')), ' ×</b> ', string\substring($h, string\pos($h, ' × ') + 3)),
+                    $h);
+                ifThenElse(array\includes($vorraetig, $nr),
+                    $nDabei = $nDabei + $menge;
+                    $liste = string\concatenate($liste,
+                        '<tr><td style="padding:8px 16px 8px 0;vertical-align:middle"><img src="https://d-wie-demokratie.de/tabelle/motiv-', $nr,
+                        '.jpg" width="150" height="150" alt="Motiv ', $nr, '" style="display:block;border:1px solid #cccccc"></td>',
+                        '<td style="font-size:20px;vertical-align:middle">', $zeigen, '</td></tr>');
+                    $blattDabei = string\concatenate($blattDabei, $h, '<br>');
+                ,
+                    $nSpaeter = $nSpaeter + $menge;
+                    $spaeter = string\concatenate($spaeter, $z, '\n');
+                    $listeSpaeter = string\concatenate($listeSpaeter, $h, '<br>');
+                    $blattSpaeter = string\concatenate($blattSpaeter, $h, '<br>');
+                );
+            );
+            $i = $i + 1;
+        );
+        // Rest merken, im selben Format wie cBestellung (die Google-Tabelle liest es genauso)
+        cFolgtSpaeter = ifThenElse($nSpaeter > 0, string\concatenate($spaeter, $nSpaeter, ' Aufkleber insgesamt'), '');
+
+        // Erinnerung an die Frist (nur eine pro Bestellung)
+        ifThen($nSpaeter > 0 && record\count('Task', 'parentId=', id, 'name*', '%folgt später%') == 0,
+            record\create('Task',
+                'name', string\concatenate('Bestellung ', cBestellnummer, ': Rest folgt später – bis 30.06.2027 drucken oder Besteller schreiben und Rest löschen'),
+                'status', 'Not Started',
+                'dateEnd', '2027-06-30 08:00:00',
+                'assignedUserId', '6ae36260177a8918f',
+                'parentType', 'Lead',
+                'parentId', id
+            );
+        );
+
+        ifThenElse($nDabei == 0,
+            // nichts vorrätig: keine Packmail, Bestellung wartet auf den Druck
+            cBestellstatus = 'wartet';
+        ,
+            $vorname = string\replace(string\replace(string\replace(firstName, '&', '&amp;'), '<', '&lt;'), '>', '&gt;');
+            $an = string\concatenate(ifThenElse(accountName, string\concatenate(accountName, '\n'), ''), firstName, ' ', lastName, '\n', addressStreet, '\n', addressPostalCode, ' ', addressCity);
+            $an = string\replace(string\replace(string\replace($an, '&', '&amp;'), '<', '&lt;'), '>', '&gt;');
+            $an = string\replace($an, '\n', '<br>');
+            $id = id;
+            $runde = record\count('Task', 'parentId=', id, 'name*', 'Versand%') + 1;
+
+            // Blatt fürs Fensterkuvert DIN lang (A4, DIN 5008 Form B): Rücksendeangabe und Anschrift links 20 mm,
+            // ab 45 mm von oben; Falzmarken bei 105 und 210 mm. PDF-Vorlage mit allen Rändern 0.
+            $f = 'font-family:Helvetica,Arial,sans-serif;color:#1a1a1a;';
+            $blatt = string\concatenate(
+                '<div style="position:absolute;left:0;top:0;width:210mm;height:3mm;background:#000000"></div>',
+                '<div style="position:absolute;left:0;top:3mm;width:210mm;height:3mm;background:#dd0000"></div>',
+                '<div style="position:absolute;left:0;top:6mm;width:210mm;height:3mm;background:#ffce00"></div>',
+                '<div style="position:absolute;left:5mm;top:105mm;width:5mm;border-top:0.3pt solid #888888"></div>',
+                '<div style="position:absolute;left:5mm;top:210mm;width:5mm;border-top:0.3pt solid #888888"></div>',
+                '<div style="position:absolute;left:20mm;top:18mm;width:170mm;', $f, 'font-size:16pt;font-weight:bold">D wie Demokratie</div>',
+                '<div style="position:absolute;left:125mm;top:47mm;width:65mm;', $f, 'font-size:10pt;line-height:1.5">',
+                    'Bestellung ', cBestellnummer, ifThenElse($runde > 1, string\concatenate(' (', $runde, '. Sendung)'), ''), '<br>d-wie-demokratie.de</div>',
+                '<div style="position:absolute;left:20mm;top:47mm;width:85mm;', $f, 'font-size:7pt;text-decoration:underline">', $absender, '</div>',
+                '<div style="position:absolute;left:20mm;top:54mm;width:85mm;', $f, 'font-size:11pt;line-height:1.35">', $an, '</div>',
+                '<div style="position:absolute;left:20mm;top:110mm;width:170mm;', $f, 'font-size:11pt;line-height:1.45">',
+                    '<p style="margin:0 0 4mm">Hallo ', $vorname, ',</p>',
+                    '<p style="margin:0 0 4mm">hier sind deine Aufkleber von D wie Demokratie. Danke, dass du sie verteilst!</p>',
+                    '<p style="margin:0 0 1mm"><b>Liegt bei:</b></p>',
+                    '<p style="margin:0 0 5mm">', $blattDabei, '</p>',
+                    ifThenElse($nSpaeter > 0, string\concatenate(
+                        '<p style="margin:0 0 1mm"><b>Folgt später:</b></p>',
+                        '<p style="margin:0 0 2mm">', $blattSpaeter, '</p>',
+                        '<p style="margin:0 0 5mm">Diese Motive lassen wir erst drucken, wenn genug Bestellungen zusammenkommen. ',
+                        'Wir schicken sie dir, sobald sie gedruckt sind. Kommen bis 30. Juni 2027 nicht genug zusammen, schreiben wir dir.</p>'
+                    ), ''),
+                    '<p style="margin:0">Herzliche Grüße<br>Klaus P. Wolf<br>d-wie-demokratie.de</p>',
+                '</div>'
+            );
+            $versand = record\create('Task',
+                'name', string\concatenate('Versand ', $runde, ': Bestellung ', cBestellnummer, ' – ', $nDabei, ' Aufkleber'),
+                'status', 'Completed',
+                'description', $blatt,
+                'assignedUserId', '6ae36260177a8918f',
+                'parentType', 'Lead',
+                'parentId', id
+            );
+            $pdf = ext\pdf\generate('Task', $versand, $packblattVorlage, string\concatenate('Bestellung-', cBestellnummer, '-', $runde, '.pdf'));
+
+            $text = string\concatenate(
+                '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#1a1a1a">',
+                '<p style="font-size:22px;margin:0 0 12px"><b>Bestellung ', cBestellnummer, ifThenElse($runde > 1, string\concatenate(' (', $runde, '. Sendung)'), ''), '</b></p>',
+                '<p><b>Bitte einpacken:</b></p>',
+                '<table cellpadding="0" cellspacing="0" border="0">', $liste, '</table>',
+                '<p style="font-size:20px;font-weight:bold">', $nDabei, ' Aufkleber</p>',
+                ifThenElse($nSpaeter > 0, string\concatenate(
+                    '<p style="margin-top:20px"><b>Nicht einpacken, folgt später:</b><br>', $listeSpaeter, '</p>'
+                ), ''),
+                '<p style="margin-top:20px"><b>Bitte das angehängte Blatt (PDF) ausdrucken und beilegen.</b> ',
+                'Wie einen normalen Brief an den kleinen Strichen am linken Rand falten; ',
+                'dann steht die Adresse im Fenster eines Kuverts DIN lang.</p>',
+                '<p><b>An:</b><br>', $an, '</p>',
+                '<p>Bitte nach dem Versand kurz mit „verschickt“ auf diese Mail antworten. Danke!</p>',
+                '<p>Eintrag im Intranet: <a href="https://intranet.d-wie-demokratie.de/#Lead/view/', $id, '">https://intranet.d-wie-demokratie.de/#Lead/view/', $id, '</a></p>',
+                '</div>'
+            );
+            $mail = record\create('Email',
+                'from', 'info@d-wie-demokratie.de',
+                'to', $packstelle,
+                'subject', string\concatenate('Bitte packen: Bestellung ', cBestellnummer, ifThenElse($runde > 1, string\concatenate(' (', $runde, '. Sendung)'), ''), ' – ', $nDabei, ' Aufkleber für ', firstName, ' ', lastName, ', ', addressCity),
+                'body', $text,
+                'isHtml', true,
+                'status', 'Draft',
+                'attachmentsIds', list($pdf),
+                'parentType', 'Lead',
+                'parentId', id
+            );
+            ext\email\send($mail);
+        );
+    );
+);
+
+// Klaus setzt „verschickt“: Versanddatum festhalten (jedes Mal, damit die Löschfrist ab der letzten Sendung läuft)
+// und dem Besteller die Mail „Bestellung – verschickt“ schicken.
+// Ist nichts mehr offen (cFolgtSpaeter leer): Aufgabe „löschen“ anlegen, fällig 3 Monate nach Versand
+// (die Erinnerungsmail dazu schickt die Google-Tabelle „Aufkleber-Bestellungen (Intranet)“), und die
+// Fristaufgabe „Rest folgt später“ als erledigt markieren.
+ifThen(cArt == 'Bestellung' && entity\isAttributeChanged('cBestellstatus') && cBestellstatus == 'verschickt',
+    cVerschicktAm = datetime\now();
+    $unterwegs = record\create('Email',
+        'from', 'info@d-wie-demokratie.de',
+        'to', emailAddress,
+        'status', 'Draft',
+        'parentType', 'Lead',
+        'parentId', id
+    );
+    ext\email\applyTemplate($unterwegs, '6b2792a46cabdc4da', 'Lead', id);
+    ext\email\send($unterwegs);
+    ifThen(!cFolgtSpaeter,
+        record\create('Task',
+            'name', string\concatenate('Bestellung löschen (3 Monate nach Versand): ', firstName, ' ', lastName, ', ', addressCity),
+            'status', 'Not Started',
+            'dateEnd', datetime\addMonths(datetime\now(), 3),
+            'assignedUserId', '6ae36260177a8918f',
+            'parentType', 'Lead',
+            'parentId', id
+        );
+        $frist = record\findOne('Task', 'createdAt', 'desc', 'parentId=', id, 'name*', '%folgt später%');
+        ifThen($frist, record\update('Task', $frist, 'status', 'Completed'));
+    );
+);
