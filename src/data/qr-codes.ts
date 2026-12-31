@@ -10,5 +10,7 @@ export const qrCodes: Record<string, string> = {
 	// 59 seit 2026-12-21 (Klaus) direkt zur Bibelstelle „Die Flucht nach Ägypten“ (Matthäus 2, Lutherbibel) bei bibleserver.com (Verse 13–15; ein #:~:text=-Sprung greift nach Weiterleitungen nicht)
 	// Motiv 5 seit 2026-12-22 (Flyeralarm-Testdruck 1000 Stück)
 	'5': '/motive/5/',
+	// Motiv 6 seit 2026-12-31 („Scharf auf Demokratie“, Exporte motiv-6-qr.png / -qr-transparent.png)
+	'6': '/motive/6/',
 	'59': 'https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15',
 };
