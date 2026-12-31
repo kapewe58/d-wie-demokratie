@@ -154,13 +154,16 @@ const liste = [
 		nr: 6,
 		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
 		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
+		// 2026-12-31 neu aus Affinity als „Scharf auf Demokratie“ mit QR-Code /q/6, weiß und transparent (Schatten
+		// erhalten); Exporte motiv-6-qr.png / -qr-transparent.png. Shop-Link 361090683 entfernt, weil das Design noch
+		// „Demokratie braucht Schärfe“ ohne QR-Code zeigt; neue Designs hochladen und hier als `shop` in `varianten` eintragen.
 		nurShop: true,
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361090683',
-		name: 'Demokratie braucht Schärfe',
+		name: 'Scharf auf Demokratie',
 		themen: ['natur', 'klassiker'],
-		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage'],
+		stichwoerter: ['Chili', 'Chilischoten', 'scharf', 'Schärfe', 'Streitkultur', 'Meinungsfreiheit', 'Küche', 'Kupferstich', 'Vintage', 'QR-Code'],
+		qr: 'https://d-wie-demokratie.de/q/6',
 		gestalter: 'klaus-p-wolf',
-		entstehung: 'Bild und Schrift habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und für den Druck in Photoshop hochgerechnet.',
+		entstehung: 'Die Chilis habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Ring, Schrift und QR-Code habe ich in Affinity gestaltet.',
 		kommentare: [
 			{
 				name: 'Klaus P. Wolf',
@@ -169,7 +172,11 @@ const liste = [
 				seit: '2026-11-26',
 			},
 		],
-		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Demokratie braucht Schärfe“, unten d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Scharf auf Demokratie“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
 	},
 	{
 		// 2026-12-14 neu aus Affinity mit QR-Code zur Motivseite, weiß und transparent; Shop-Designs mit QR-Code seit
