@@ -455,7 +455,7 @@ const liste = [
 		// 2026-12-14; reines Textmotiv aus Affinity (Arbeitsdatei: iCloud Drive/Affinity/D wie Demokratie/Motive/Motiv 53 – GG vorgelesen/53-gg-vorgelesen.af),
 		// QR-Code zur eigenen Motivseite, wo später eine Audiodatei mit Art. 1–5 GG zu hören sein soll. Weiß + transparent, noch ohne Shop und PDF.
 		// Seit 2026-12-31 (Klaus) neue Fassung „Grundrechte anhören“ mit Kopfhörer und QR-Code zu /q/53 (Exporte motiv-53-qr.png / -qr-transparent.png;
-		// bis dahin „Unser Grundgesetz: Art. 1 bis 5 hören“). Die Shop-Designs zeigen noch die alte Fassung (QR zu /motive/53/, funktioniert weiter).
+		// bis dahin „Unser Grundgesetz: Art. 1 bis 5 hören“). Shop-Links (361148885/361148849, alte Fassung) am selben Tag entfernt (Klaus), neue Designs fehlen noch.
 		nr: 53,
 		name: 'Grundrechte anhören',
 		themen: [],
@@ -473,8 +473,8 @@ const liste = [
 		],
 		alt: 'Schwarzer Kopfhörer, zwischen den Hörmuscheln „Grund-rechte“ in Rot und „anhören“ in Gold. Darunter ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
-			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148885', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361148849', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
