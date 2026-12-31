@@ -17,8 +17,8 @@ const liste = [
 	{
 		nr: 1,
 		// seit 2026-12-21 wieder online, nur Shop und Download (keine Gratis-Aufkleber); Shop-Links am selben Tag wieder
-		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat
-		nurShop: true,
+		// eingetragen, nachdem Klaus die Spreadshop-Designs (seit 19.12. depubliziert) wieder veröffentlicht hat.
+		// Seit 2026-12-31 (Klaus) wieder mit Gratis-Aufklebern (nurShop entfernt).
 		name: 'D wie Demokratie',
 		themen: ['klassiker'],
 		stichwoerter: ['Logo', 'Oval', 'Deutschlandfahne', 'Deutschlandflagge', 'Länderkennzeichen', 'Auto'],
