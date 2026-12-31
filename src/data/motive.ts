@@ -592,7 +592,8 @@ const liste = [
 	{
 		// 2026-12-31 (Klaus): Textmotiv aus Affinity (Ordner „Motiv 60 Liebe deinen Nächsten“, Arbeitsdatei 60-Liebe.af,
 		// Exporte motiv-60-qr.png / -qr-transparent.png), QR-Code zu /q/60 (Matthäus 22, 39 bei bibleserver.com, Lutherbibel).
-		// Weiß + transparent, noch ohne Shop-Designs und ohne Aufkleber-PDF.
+		// Weiß + transparent, noch ohne Shop-Designs und ohne Aufkleber-PDF. Am Abend des 2026-12-31 neu exportiert mit kräftigerer,
+		// schmalerer Schrift (Arbeitsdatei 60-Liebe-q2.af); ein Zwischenstand „Liebe deine Nächsten“ wurde verworfen.
 		nr: 60,
 		name: 'Liebe deinen Nächsten',
 		themen: ['klare-kante'],
@@ -631,6 +632,22 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Ei und Hai habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
 		alt: 'Bilderrätsel: oben „Fr“ in Schwarz und daneben ein braunes Ei, darunter ein gezeichneter Hai und ein schwarzes „t“, zusammen gelesen „Freiheit“. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// 2026-12-31 (Klaus): Tiger mit Schwanz in Schwarz-Rot-Gold, Bogentext „Demokratiger“ (Ordner „Motiv 63 - Demokratiger“,
+		// Arbeitsdatei 63-demokratiger.af, Exporte motiv-63.png / -transparent.png); Tiger von ChatGPT, in Photoshop auf 4000 px
+		// hochgerechnet (Tiger-4000.png). Bewusst ohne QR-Code (Klaus). Weiß + transparent, noch ohne Shop und Aufkleber-PDF.
+		nr: 63,
+		name: 'Demokratiger',
+		themen: ['tiere', 'humor'],
+		stichwoerter: ['Tiger', 'Demokratiger', 'Raubkatze', 'Schwanz', 'Schwarz-Rot-Gold', 'Tiere', 'Wortspiel'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Tiger habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
+		alt: 'Gezeichneter Tiger, der zur Seite steht und den Betrachter ansieht; sein Schwanz ist geringelt in Schwarz, Rot und Gold. Oben im Bogen „Demokratiger“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
