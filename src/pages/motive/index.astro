@@ -40,11 +40,13 @@ const suchtext = (m: (typeof motive)[number]) =>
 		})();
 	</script>
 	<h1>Unsere Motive</h1>
-	<p class="lead links">
-		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber geschenkt bekommen</a><span aria-hidden="true"> | </span>
-		<a class="lang" href="/haeufige-fragen/#shop">Produkte im Non-Profit-Shop bestellen</a><span aria-hidden="true"> | </span>
-		<a href="/haeufige-fragen/#herunterladen">Motive kostenlos herunterladen</a><span aria-hidden="true"> | </span>
-		<a href="/haeufige-fragen/#buttons">Buttons selbst machen</a>
+	{/* seit 2026-12-31 (Klaus) ein beschreibender Text statt der Linkzeile „Aufkleber geschenkt bekommen | T-Shirts etc. … | …“; Linkziele unverändert */}
+	<p class="lead">
+		Such dir aus, was dir gefällt, und zeig Farbe: Von jedem Motiv senden wir dir umsonst per Post so viele
+		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber</a>, wie du brauchst.
+		Auf T-Shirts, Taschen, Tassen etc. kannst du sie in unserem <a href="/haeufige-fragen/#shop">Non-Profit-Shop</a> bestellen.
+		Lade sie <a href="/haeufige-fragen/#herunterladen">kostenlos herunter</a> und druck sie selbst oder
+		mach <a href="/haeufige-fragen/#buttons">Buttons</a> daraus.
 	</p>
 
 	{/* Suchfeld seit 2026-12-20 auf Klaus' Wunsch ausgeblendet (nur noch 12 Motive); sucheZeigen = true holt es zurück, das Skript kommt ohne Feld aus */}
@@ -92,8 +94,7 @@ const suchtext = (m: (typeof motive)[number]) =>
 					<span>
 						Motiv {motiv.kennung}
 					</span>
-					{/* seit 2026-12-21 (Klaus): goldener Rahmen bei Motiven mit Gratis-Aufklebern; mit Merkliste voll gold und mit Menge */}
-					{!nurShop(motiv) && <span class="gratis">Gratis-Aufkleber</span>}
+					{/* goldener Rahmen „Gratis-Aufkleber“ (2026-12-21) seit 2026-12-31 entfernt (Klaus): alle Motive sind bestellbar */}
 				</a>
 			</li>
 		))}
@@ -203,18 +204,24 @@ const suchtext = (m: (typeof motive)[number]) =>
 </script>
 
 <script>
-	// Ausgewählte Aufkleber („Will haben“): seit 2026-12-21 wird der goldene Rahmen „Gratis-Aufkleber“ unter der Kachel
-	// voll gold und zeigt die Menge („3 Gratis-Aufkleber“), solange das Motiv auf der Merkliste steht
-	// (nur im Browser, localStorage 'will-haben'); vorher stand „· 3 Stück“ hinter „Motiv N“
+	// Ausgewählte Aufkleber („Will haben“): hinter „Motiv N“ steht „· 3 Stück“, solange das Motiv auf der Merkliste steht
+	// (nur im Browser, localStorage 'will-haben'); vom 21. bis 31.12.2026 zeigte das der goldene Rahmen „Gratis-Aufkleber“
 	import { lesen } from '../../scripts/will-haben';
 	function anzahlenZeigen() {
 		const liste = lesen();
 		document.querySelectorAll<HTMLElement>('.raster li[data-nr]').forEach((li) => {
-			const marke = li.querySelector<HTMLElement>('.gratis');
-			if (!marke) return;
+			const zeile = li.querySelector('a > span');
+			if (!zeile) return;
+			let marke = zeile.querySelector<HTMLElement>('.gewaehlt');
 			const n = liste[li.dataset.nr ?? ''] ?? 0;
-			marke.textContent = n > 0 ? `${n} Gratis-Aufkleber` : 'Gratis-Aufkleber';
-			marke.classList.toggle('voll', n > 0);
+			if (n > 0) {
+				if (!marke) {
+					marke = document.createElement('b');
+					marke.className = 'gewaehlt';
+					zeile.append(marke);
+				}
+				marke.textContent = ` · ${n} Stück`;
+			} else marke?.remove();
 		});
 	}
 	anzahlenZeigen();
@@ -346,19 +353,6 @@ const suchtext = (m: (typeof motive)[number]) =>
 		color: inherit;
 	}
 
-	/* Links in einer Zeile, Trennstriche grau; jeder Link bleibt zusammen, umbrochen wird nur an den Strichen */
-	.links span {
-		color: #aaa;
-	}
-	.links a {
-		white-space: nowrap;
-	}
-	/* „Produkte im Non-Profit-Shop bestellen“ ist ungebrochen gut 320 px breit: auf schmalen Handys darf er umbrechen */
-	@media (max-width: 399px) {
-		.links a.lang {
-			white-space: normal;
-		}
-	}
 
 
 
@@ -461,26 +455,8 @@ const suchtext = (m: (typeof motive)[number]) =>
 		color: #6b6b6b;
 	}
 
-	/* goldener Rahmen „Gratis-Aufkleber“ unter „Motiv N“ (seit 2026-12-21); .voll setzt das Skript, wenn das Motiv
-	   auf der Merkliste steht */
-	.raster span.gratis {
-		display: table;
-		margin: 0.1em auto 0;
-		padding: 0.15em 0.7em;
-		border: 1.5px solid var(--gold);
-		border-radius: 999px;
-		background: #fff8d6;
-		color: var(--schwarz);
-		font-size: 0.75em;
-		white-space: nowrap;
-	}
-
-	.raster span.gratis:global(.voll) {
-		background: var(--gold);
-		font-weight: bold;
-	}
-
-	.raster a:hover span.gratis {
+	/* „· 3 Stück“ hinter „Motiv N“ (per Skript eingefügt, daher :global) */
+	.raster :global(.gewaehlt) {
 		color: var(--schwarz);
 	}
 
