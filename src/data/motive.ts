@@ -670,6 +670,22 @@ const liste = [
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
+	{
+		// 2027-01-01 (Klaus): drei Narrenkappen in Schwarz, Rot und Gold, „Jede Jeck es anders“ (Kölsches Grundgesetz, Art. 7;
+		// Ordner „Motiv 66 - Jede Jeck“, Arbeitsdatei 66-jeck.af, Exporte motiv-66.png / -transparent.png). Kappen mit ChatGPT,
+		// in Photoshop hochgerechnet (Narrenkappen-4000.png). Bewusst ohne QR-Code. Noch ohne Shop und Aufkleber-PDF.
+		nr: 66,
+		name: 'Jede Jeck es anders',
+		themen: ['humor'],
+		stichwoerter: ['Jeck', 'Narrenkappe', 'Karneval', 'Fasching', 'Köln', 'Kölsch', 'Kölsches Grundgesetz', 'Vielfalt', 'Schwarz-Rot-Gold'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Die Narrenkappen habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
+		alt: 'Drei gezeichnete Narrenkappen mit Schellen nebeneinander, in Schwarz, Rot und Gold. Oben im Bogen „Jede Jeck“, darunter „es anders“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
 
 
 
