@@ -582,7 +582,7 @@ const liste = [
 				seit: '2026-12-19',
 			},
 		],
-		alt: 'Textmotiv auf weißem Grund: „Jesus“ groß in Schwarz, darunter „WAR EIN“ in Rot und „FLÜCHTLING“ groß in Gold mit schwarzem Rand, darunter „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		alt: 'Textmotiv auf weißem Grund: „Jesus“ groß in Schwarz, darunter „war ein“ in Rot und „Flüchtling“ groß in Gold mit schwarzem Rand, darunter „Matthäus 2, 13–15“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		// seit 2026-12-21 Fassung v2 (59-Jesus-v2.af, Exporte motiv-59-qr.png / -qr-transparent.png), QR-Code zu /q/59
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217210', text: 'Motiv mit weißem Hintergrund.' },
@@ -681,6 +681,23 @@ const liste = [
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Narrenkappen habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
 		alt: 'Drei gezeichnete Narrenkappen mit Schellen nebeneinander, in Schwarz, Rot und Gold. Oben im Bogen „Jede Jeck“, darunter „es anders“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
+		// 2027-01-01 (Klaus): Textmotiv „ich bin dankbar“ in Schwarz, Rot und Gold (Ordner „Motiv 67 - dankbar“,
+		// Arbeitsdatei 67-dankbar-v3.af, Exporte motiv-67-qr.png / -qr-transparent.png), QR-Code zu /q/67 (Motivseite).
+		// Weiß + transparent, noch ohne Shop und Aufkleber-PDF.
+		nr: 67,
+		name: 'Ich bin dankbar',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/67',
+		stichwoerter: ['dankbar', 'Dankbarkeit', 'danke', 'Freiheit', 'Frieden', 'Grundgesetz', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		alt: 'Textmotiv auf weißem Grund: „ich“ in Schwarz, „bin“ in Rot und „dankbar“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
