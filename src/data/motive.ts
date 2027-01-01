@@ -697,6 +697,14 @@ const liste = [
 		stichwoerter: ['dankbar', 'Dankbarkeit', 'danke', 'Freiheit', 'Frieden', 'Grundgesetz', 'Schriftzug', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Ich bin dankbar, dass ich in Frieden, Freiheit und Wohlstand leben durfte und darf. Ich kann sagen, was ich denke, lernen, was mich interessiert, reisen, wohin ich will. Ich konnte studieren, ohne mich verschulden zu müssen, und konnte mir meinen Beruf selbst aussuchen. Ich kann Wasser aus der Leitung trinken, und mein Müll wird abtransportiert. Nichts davon ist selbstverständlich.\n\nIch bin dankbar für unser Grundgesetz, das die Würde jedes Menschen schützt, für freie Wahlen, unabhängige Gerichte und eine freie Presse. Und ich bin dankbar für die vielen Menschen, die das jeden Tag mittragen: in Vereinen und Parlamenten, in Schulen und Krankenhäusern, in der Nachbarschaft.\n\nDankbarkeit heißt für mich auch, etwas zurückzugeben. Deshalb gibt es diese Initiative.\n\nWofür bist du dankbar?',
+				seit: '2027-01-01',
+			},
+		],
 		alt: 'Textmotiv auf weißem Grund: „ich“ in Schwarz, „bin“ in Rot und „dankbar“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
