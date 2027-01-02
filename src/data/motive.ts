@@ -345,6 +345,44 @@ const liste = [
 	},
 
 	{
+		// 2027-01-02 (Klaus): neue Gestaltung, wieder online (Ordner „Motiv 25 – Demokratisch gewählt“, Arbeitsdatei
+		// demokratisch-gewaehlt.af, Export motiv-25.png): „undemokratische Ziele“ im roten Balken, blauer Pfeil unten, ohne QR-Code.
+		// Nur weiße Fassung, noch ohne Shop (Spreadshirt lehnte 25 im Dezember 2026 wegen „Copyright“ ab) und Aufkleber-PDF.
+		nr: 25,
+		name: 'Gewählt demokratisch / undemokratische Ziele',
+		themen: ['klare-kante'],
+		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeil', 'Haltung'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich mir ausgedacht und in Affinity gesetzt.',
+		kommentare: [
+			{
+				name: 'Klaus P. Wolf',
+				zusatz: 'Initiator von d-wie-demokratie.de, München',
+				text: 'Auch Hitler kam 1933 nicht durch einen Putsch an die Macht, sondern weil seine Partei die stärkste im Reichstag war und Konservative ihn zum Reichskanzler machten. Wenige Monate später war die Demokratie abgeschafft. Wer gewählt ist, ist deshalb noch lange kein Demokrat.',
+				seit: '2026-12-19',
+			},
+		],
+		alt: 'Textmotiv auf weißem Grund: „gewählt demokratisch“ in Schwarz, darunter „undemokratische Ziele“ in Schwarz auf einem breiten roten Balken. Darunter ein gebogener blauer Pfeil und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+	},
+	{
+		// 2027-01-02 (Klaus): neues Textmotiv „Lass dich nicht verhetzen“ (Ordner „Motiv 27 – Hassen macht dumm“, Arbeitsdatei
+		// 27-verhetzen-v2.af, Exporte motiv-27-qr.png / -qr-transparent.png), QR-Code zu /q/27 (YouTube-Video). Bis 20.12.2026 war
+		// 27 „Hassen macht blind!“; dessen Shop-Designs 361062371 / 361062373 sind depubliziert. Noch ohne Shop und Aufkleber-PDF.
+		nr: 27,
+		name: 'Lass dich nicht verhetzen',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/27',
+		stichwoerter: ['Hetze', 'verhetzen', 'Hass', 'aufhetzen', 'Sprechblase', 'Haltung', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Spruch habe ich in Affinity gesetzt und gestaltet.',
+		alt: 'Textmotiv auf weißem Grund: „Lass dich nicht verhetzen“ groß in Schwarz, darunter eine blaue Sprechblase mit einem QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+
+	{
 		// 2026-12-03; Hexe (KI-Bild, in Photoshop auf 3000 px gebracht, freigestellt, Fingernagel blau) im runden Abzeichen,
 		// in Affinity mit der weißen Scheibe als Maske auf den Kreis beschnitten. Zwei Fassungen wie Motiv 16. Die PNGs sind
 		// um höchstens 1/255 je Farbwert gerundet, damit sie unter Spreadshirts 10-MB-Grenze bleiben (sonst 12 MB)

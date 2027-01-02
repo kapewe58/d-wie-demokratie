@@ -12,6 +12,8 @@ export const qrCodes: Record<string, string> = {
 	'5': '/motive/5/',
 	// Motiv 6 seit 2026-12-31 („Scharf auf Demokratie“, Exporte motiv-6-qr.png / -qr-transparent.png)
 	'6': '/motive/6/',
+	// Motiv 27 seit 2027-01-02 („Lass dich nicht verhetzen“, Klaus) zum YouTube-Video
+	'27': 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 	// Motiv 53 seit 2026-12-31 (Klaus) zur Motivseite; im Motiv steckt noch /motive/53/, bis Klaus neu exportiert
 	'53': '/motive/53/',
 	'59': 'https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15',
