@@ -6,7 +6,8 @@
 // #herunterladen, #shop und #buttons auf /haeufige-fragen/.
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, angebote, angebotVon, nurShop } from '../../data/motive';
+import tshirtBild from '../../assets/tshirt-motiv-45.jpg';
+import { motive, ohneSchatten, themen, themenZeigen, themenVon, sets, angebote, angebotVon, nurShop, shopHellVon } from '../../data/motive';
 const setsMitMotiven = sets.filter((t) => t.nrn.length);
 const sucheZeigen = false;
 // seit 2026-12-21: Filter „Kostenlose Aufkleber | Nur Shop und Download“, sobald es Motive mit nurShop gibt
@@ -15,6 +16,9 @@ const chipsZeigen = themenZeigen || setsMitMotiven.length > 1 || angeboteZeigen;
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
+// T-Shirt-Bild neben dem Text: KI-Bild mit dem echten Motiv 45 (transparente Fassung), daher Link zum Design „für helle Produkte“
+const motivShirt = fertig.find((m) => m.nr === 45);
+const shirtShop = motivShirt && shopHellVon(motivShirt);
 // Aufkleber neben dem Zitat unter der Überschrift: „Miteinander reden“
 const stimmeBild = fertig.find((m) => m.nr === 65)?.fassungen[0].bild;
 // Suchtext je Motiv: Titel, Beschreibung, Stichwörter, Nummer; Umlaute wie im Skript unten vereinfacht
@@ -49,13 +53,23 @@ const suchtext = (m: (typeof motive)[number]) =>
 		<figcaption>Amelie aus München</figcaption>
 	</figure>
 	{/* seit 2026-12-31 (Klaus) ein beschreibender Text statt der Linkzeile „Aufkleber geschenkt bekommen | T-Shirts etc. … | …“; Linkziele unverändert */}
-	<p class="lead">
-		Such dir aus, was dir gefällt, und zeig Farbe: Von jedem Motiv senden wir dir umsonst per Post so viele
-		<a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber</a>, wie du brauchst. Was gerade nicht vorrätig ist, schicken wir dir später nach.
-		Alle Motive kannst du auf T-Shirts, Taschen, Tassen etc. in unserem <a href="/haeufige-fragen/#shop">Non-Profit-Shop</a> bestellen.
-		Lade die Motive <a href="/haeufige-fragen/#herunterladen">kostenlos herunter</a> und druck sie selbst oder
-		mach <a href="/haeufige-fragen/#buttons">Buttons</a> daraus.
-	</p>
+	<div class="einleitung">
+	<div>
+		<p class="lead">Such dir aus, was dir gefällt, und zeig Farbe:</p>
+		<ul class="angebote">
+			<li>Von jedem Motiv senden wir dir umsonst per Post so viele <a href="/haeufige-fragen/#aufkleber" data-umami-event="aufkleber-mehr" data-umami-event-ort="motive">Aufkleber</a>, wie du brauchst. Was gerade nicht vorrätig ist, schicken wir dir später nach.</li>
+			<li>Alle Motive kannst du auf <span class="nobr">T-Shirts,</span> Taschen, Tassen etc. in unserem <a href="/haeufige-fragen/#shop">Non-Profit-Shop</a> bestellen.</li>
+			<li>Lade die Motive <a href="/haeufige-fragen/#herunterladen">kostenlos herunter</a> und druck sie selbst oder mach <a href="/haeufige-fragen/#buttons">Buttons</a> daraus.</li>
+		</ul>
+	</div>
+	{/* seit 2027-01-02 (Klaus): zeigt, dass es die Motive auch auf Produkten gibt; KI-Bild, Hinweis „KI-generiert“ auf Klaus' Wunsch weggelassen */}
+	{shirtShop && <figure class="shirt">
+		<a href={shirtShop} target="_blank" rel="noopener" data-umami-event="shop-oeffnen" data-umami-event-motiv="45" data-umami-event-ort="shirt-bild">
+			<Image src={tshirtBild} alt="Lachende Frau in einem rosa T-Shirt mit dem Motiv „Von Märchen lernen“. Sie winkt mit gekrümmtem Finger wie die Hexe auf dem Shirt." width={230} widths={[260, 460, 520]} sizes="(max-width: 540px) 260px, 230px" loading="eager" />
+			<span>Auch auf <span class="nobr">T-Shirts,</span> Taschen und Tassen</span>
+		</a>
+	</figure>}
+	</div>
 
 	{/* Suchfeld seit 2026-12-20 auf Klaus' Wunsch ausgeblendet (nur noch 12 Motive); sucheZeigen = true holt es zurück, das Skript kommt ohne Feld aus */}
 	{sucheZeigen && <label class="suche">
@@ -244,11 +258,11 @@ const suchtext = (m: (typeof motive)[number]) =>
 		margin-top: -0.3em;
 	}
 
-	/* Zitat unter der Überschrift: Sprechblase, deren Spitze auf den Namen zeigt, daneben schräg ein Aufkleber */
+	/* Zitat unter der Überschrift: Sprechblase, deren Spitze auf den Namen zeigt, rechts daneben schräg ein Aufkleber */
 	.stimme {
 		display: grid;
-		grid-template-columns: 130px 1fr;
-		grid-template-areas: 'bild blase' 'bild name';
+		grid-template-columns: 1fr 130px;
+		grid-template-areas: 'blase bild' 'name bild';
 		column-gap: 1.2em;
 		align-items: center;
 		margin: 0 0 1.6em;
@@ -256,11 +270,12 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 	.stimme img {
 		grid-area: bild;
+		align-self: start;
 		width: 130px;
 		height: auto;
 		border-radius: 50%;
 		box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
-		transform: rotate(-10deg);
+		transform: rotate(10deg);
 	}
 
 	.stimme blockquote {
@@ -320,6 +335,66 @@ const suchtext = (m: (typeof motive)[number]) =>
 
 
 
+
+	/* T-Shirt-Bild links, Text rechts; auf dem Handy erst der Text, dann das Bild */
+	.einleitung {
+		display: grid;
+		grid-template-columns: 230px 1fr;
+		gap: 1.5em;
+		align-items: start;
+	}
+
+	.einleitung .lead {
+		margin-bottom: 0.4em;
+	}
+
+	.angebote {
+		margin: 0;
+		padding-left: 1.2em;
+	}
+
+	.angebote li + li {
+		margin-top: 0.4em;
+	}
+
+	.shirt {
+		order: -1;
+		margin: 0;
+		text-align: center;
+	}
+
+	.shirt a {
+		display: block;
+		color: inherit;
+		font-weight: bold;
+		line-height: 1.35;
+		text-decoration: none;
+	}
+
+	.shirt img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-bottom: 0.5em;
+		border-radius: 12px;
+	}
+
+	.shirt a:hover span {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 540px) {
+		.einleitung {
+			grid-template-columns: 1fr;
+			gap: 1.2em;
+		}
+
+		.shirt {
+			order: 0;
+			width: 260px;
+			margin: 0 auto;
+		}
+	}
 
 	/* Entwurf („Kommt bald“): ohne Link, gelbes Etikett */
 	.raster .bald {
