@@ -346,10 +346,10 @@ const liste = [
 
 	{
 		// 2027-01-02 (Klaus): neue Gestaltung, wieder online (Ordner „Motiv 25 – Demokratisch gewählt“, Arbeitsdatei
-		// demokratisch-gewaehlt.af, Export motiv-25.png): „undemokratische Ziele“ im roten Balken, blauer Pfeil unten, ohne QR-Code.
+		// demokratisch-gewaehlt.af, Export motiv-25.png von 19:50 Uhr): „Ziele undemokratisch“ im hellroten Balken, blauer Pfeil unten, ohne QR-Code.
 		// Nur weiße Fassung, noch ohne Shop (Spreadshirt lehnte 25 im Dezember 2026 wegen „Copyright“ ab) und Aufkleber-PDF.
 		nr: 25,
-		name: 'Gewählt demokratisch / undemokratische Ziele',
+		name: 'Gewählt demokratisch, Ziele undemokratisch',
 		themen: ['klare-kante'],
 		stichwoerter: ['Demokratisch gewählt', 'Undemokratische Ziele', 'Wahl', 'Wahlen', 'Wählen', 'Ziele', 'Verfassung', 'Wehrhafte Demokratie', 'Pfeil', 'Haltung'],
 		gestalter: 'klaus-p-wolf',
@@ -362,7 +362,7 @@ const liste = [
 				seit: '2026-12-19',
 			},
 		],
-		alt: 'Textmotiv auf weißem Grund: „gewählt demokratisch“ in Schwarz, darunter „undemokratische Ziele“ in Schwarz auf einem breiten roten Balken. Darunter ein gebogener blauer Pfeil und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		alt: 'Textmotiv auf weißem Grund: „gewählt demokratisch“ in Schwarz, darunter „Ziele undemokratisch“ in Schwarz auf einem breiten roten Balken. Darunter ein gebogener blauer Pfeil und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 	},
 	{
 		// 2027-01-02 (Klaus): neues Textmotiv „Lass dich nicht verhetzen“ (Ordner „Motiv 27 – Hassen macht dumm“, Arbeitsdatei
