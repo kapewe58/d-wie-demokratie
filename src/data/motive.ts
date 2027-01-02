@@ -172,7 +172,7 @@ const liste = [
 		alt: 'Drei Chilischoten in Schwarz, Rot und Gelb liegen schräg und gestaffelt nebeneinander, gezeichnet im Stil eines alten Kupferstichs. Oben im Bogen „Scharf auf Demokratie“, unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353869', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355165', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -474,7 +474,7 @@ const liste = [
 		alt: 'Schwarzer Kopfhörer, zwischen den Hörmuscheln „Grund-rechte“ in Rot und „anhören“ in Gold. Darunter ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Rand in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353820', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355134', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -586,7 +586,7 @@ const liste = [
 		// seit 2026-12-21 Fassung v2 (59-Jesus-v2.af, Exporte motiv-59-qr.png / -qr-transparent.png), QR-Code zu /q/59
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353769', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361217260', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355097', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -604,20 +604,20 @@ const liste = [
 		alt: 'Textmotiv auf weißem Grund: „Liebe“ groß in Schwarz, darunter „deinen“ in Rot und „Nächsten“ groß in Gold mit schwarzem Rand, darunter „Matthäus 22, 39“ und ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353861', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355095', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
 		// 2026-12-31 (Klaus): Textmotiv im Stil eines Verkehrsschilds aus Affinity (Ordner „Motiv 61 - Kein Platz für Hass“,
 		// Arbeitsdatei 61-Hass.af, Export motiv-61-qr.png), QR-Code zu /q/61 (Motivseite). Nur weiß (ein Schild braucht seinen
-		// weißen Grund), noch ohne Aufkleber-PDF. 2027-01-01 Fassung v2 (61-Hass-v2.af): Schrift ganz in Schwarz; das
-		// Spreadshop-Design 361353760 zeigt noch die Fassung in Schwarz, Rot und Gold.
+		// weißen Grund), noch ohne Aufkleber-PDF. 2027-01-01 Fassung v2 (61-Hass-v2.af): Schrift ganz in Schwarz; Shop
+		// seit 2027-01-02 361355152 (v2), vorher 361353760 (farbige Fassung).
 		nr: 61,
 		name: 'Kein Platz für Hass',
 		themen: ['klare-kante'],
 		qr: 'https://d-wie-demokratie.de/q/61',
 		stichwoerter: ['Hass', 'Hetze', 'Verkehrsschild', 'Schild', 'Verbot', 'Respekt', 'Schriftzug', 'QR-Code'],
-		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353760',
+		shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355152',
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Text und Gestaltung habe ich in Affinity gesetzt.',
 		alt: 'Motiv im Stil eines Verkehrsschilds: weißer Kreis mit breitem roten Rand, darin „Kein Platz für Hass“ groß in Schwarz, darunter ein QR-Code. Unten im roten Rand d-wie-demokratie.de in Schwarz.',
@@ -636,7 +636,7 @@ const liste = [
 		alt: 'Bilderrätsel: oben „Fr“ in Schwarz und daneben ein braunes Ei, darunter ein gezeichneter Hai und ein schwarzes „t“, zusammen gelesen „Freiheit“. Darunter ein QR-Code und im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353855', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355140', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -652,7 +652,7 @@ const liste = [
 		alt: 'Gezeichneter Tiger, der zur Seite steht und den Betrachter ansieht; sein Schwanz ist geringelt in Schwarz, Rot und Gold. Oben im Bogen „Demokratiger“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353852', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355139', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -669,7 +669,7 @@ const liste = [
 		alt: 'Textmotiv auf weißem Grund: „mit-“ in Schwarz, „einander“ in Rot und „reden“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353758', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355086', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -685,7 +685,7 @@ const liste = [
 		alt: 'Drei gezeichnete Narrenkappen mit Schellen nebeneinander, in Schwarz, Rot und Gold. Oben im Bogen „Jede Jeck“, darunter „es anders“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353757', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355137', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 	{
@@ -710,7 +710,7 @@ const liste = [
 		alt: 'Textmotiv auf weißem Grund: „ich“ in Schwarz, „bin“ in Rot und „dankbar“ in Gold mit schwarzem Rand, darunter ein QR-Code. Unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353646', text: 'Motiv mit weißem Hintergrund.' },
-			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355085', text: 'Motiv mit transparentem Hintergrund.' },
 		],
 	},
 
