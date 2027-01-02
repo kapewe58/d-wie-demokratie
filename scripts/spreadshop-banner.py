@@ -30,21 +30,21 @@ def setze(name, mitte_x, hoehe, boden=BODEN, schatten=True):
     bild.alpha_composite(p, (x, y))
 
 
-# links (hinten nach vorn)
-setze('6-schuerze', 210, 640)
-setze('15-hoodie', 520, 610)
-setze('7-sweat', 830, 570)
-setze('16-cap', 330, 230, 845)
-setze('15-flasche', 1010, 360, 850)
+# Fassung vom 2027-01-02; links (hinten nach vorn)
+setze('6-schuerze', 130, 640)
+setze('62-hoodie', 460, 620)
+setze('63-sweat', 850, 570)
+setze('16-cap', 280, 220, 850)
+setze('60-flasche', 1130, 400, 850)
 # rechts
-setze('17-turn', 2330, 580)
-setze('8-tasche', 2620, 540)
-setze('12-beanie', 2860, 400)
-setze('8-bandana', 2010, 440)  # Hund vorn, sonst verdeckt der Turnbeutel den Kopf
-# Mitte: Motiv 18, klein genug, dass der Shop oben nichts abschneidet (er zeigt je nach Breite nur 3,8 : 1)
+setze('17-turn', 2290, 560)
+setze('66-tasche', 2640, 620)
+setze('61-beanie', 2890, 300, 850)
+setze('7-bandana', 1990, 480)  # Hund vorn, sonst verdeckt der Turnbeutel den Kopf
+# Mitte: klein genug, dass der Shop oben nichts abschneidet (er zeigt je nach Breite nur 3,8 : 1)
 # und unten Platz für die Schrift bleibt
-setze('18-shirt', 1440, 450, 530)
-setze('18-tasse', 1680, 260, 530)
+setze('65-shirt', 1400, 450, 530)
+setze('67-tasse', 1680, 270, 530)
 
 bild.convert('RGB').resize((1400, 400), Image.LANCZOS).save(ZIEL, quality=95, optimize=True)
 print('fertig', ZIEL)

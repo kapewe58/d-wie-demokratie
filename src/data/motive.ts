@@ -675,14 +675,16 @@ const liste = [
 	{
 		// 2027-01-01 (Klaus): drei Narrenkappen in Schwarz, Rot und Gold, „Jede Jeck es anders“ (Kölsches Grundgesetz, Art. 7;
 		// Ordner „Motiv 66 - Jede Jeck“, Arbeitsdatei 66-jeck.af, Exporte motiv-66.png / -transparent.png). Kappen mit ChatGPT,
-		// in Photoshop hochgerechnet (Narrenkappen-4000.png). Bewusst ohne QR-Code. Noch ohne Shop und Aufkleber-PDF.
+		// in Photoshop hochgerechnet (Narrenkappen-4000.png). Seit 2027-01-02 v2 (66-jeck-v2.af) mit QR-Code zu /q/66 und
+		// mittiger weißer Scheibe; die Shop-Designs zeigen noch die Fassung ohne QR-Code. Noch ohne Aufkleber-PDF.
 		nr: 66,
 		name: 'Jede Jeck es anders',
 		themen: ['humor'],
-		stichwoerter: ['Jeck', 'Narrenkappe', 'Karneval', 'Fasching', 'Köln', 'Kölsch', 'Kölsches Grundgesetz', 'Vielfalt', 'Schwarz-Rot-Gold'],
+		qr: 'https://d-wie-demokratie.de/q/66',
+		stichwoerter: ['Jeck', 'Narrenkappe', 'Karneval', 'Fasching', 'Köln', 'Kölsch', 'Kölsches Grundgesetz', 'Vielfalt', 'Schwarz-Rot-Gold', 'QR-Code'],
 		gestalter: 'klaus-p-wolf',
 		entstehung: 'Die Narrenkappen habe ich nach meinen Vorgaben mit KI (ChatGPT) erstellt und in Photoshop hochgerechnet. Schrift und Ring habe ich in Affinity gestaltet.',
-		alt: 'Drei gezeichnete Narrenkappen mit Schellen nebeneinander, in Schwarz, Rot und Gold. Oben im Bogen „Jede Jeck“, darunter „es anders“, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		alt: 'Drei gezeichnete Narrenkappen mit Schellen nebeneinander, in Schwarz, Rot und Gold. Oben im Bogen „Jede Jeck“, darunter „es anders“ und ein QR-Code, unten im Bogen d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
 		varianten: [
 			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361353757', text: 'Motiv mit weißem Hintergrund.' },
 			{ endung: '-transparent', name: 'Für helle Produkte', shop: 'https://d-wie-demokratie.myspreadshop.de/all?mainDesignId=361355137', text: 'Motiv mit transparentem Hintergrund.' },
