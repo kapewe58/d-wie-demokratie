@@ -346,7 +346,7 @@ const liste = [
 
 	{
 		// 2027-01-02 (Klaus): neue Gestaltung, wieder online (Ordner „Motiv 25 – Demokratisch gewählt“, Arbeitsdatei
-		// demokratisch-gewaehlt.af, Export motiv-25.png von 19:50 Uhr): „Ziele undemokratisch“ im hellroten Balken, blauer Pfeil unten, ohne QR-Code.
+		// demokratisch-gewaehlt.af, Export motiv-25.png von 19:55 Uhr): „Ziele undemokratisch“ im hellroten Balken, blauer Pfeil unten, ohne QR-Code.
 		// Nur weiße Fassung, noch ohne Shop (Spreadshirt lehnte 25 im Dezember 2026 wegen „Copyright“ ab) und Aufkleber-PDF.
 		nr: 25,
 		name: 'Gewählt demokratisch, Ziele undemokratisch',
