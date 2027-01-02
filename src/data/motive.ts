@@ -558,6 +558,23 @@ const liste = [
 		],
 	},
 	{
+		// 2027-01-02 wieder online in neuer Gestaltung (Ordner „Motiv 56 – Putin“, 56-Putin-v3.af; Exporte motiv-56-qr*.png): obere Zeilen in
+		// gebrochener Schrift, „Das soll er nicht kriegen“ statt „DAS SOLL ER NICHT BEKOMMEN“, QR-Code /q/56. Vom 19.12.2026 bis dahin offline.
+		// Alte Shop-Designs 361179510 / 361179511 sind depubliziert und zeigen die alte Fassung. Noch ohne Shop und Aufkleber-PDF.
+		nr: 56,
+		name: 'Putin will unser Bestes',
+		themen: ['klare-kante'],
+		qr: 'https://d-wie-demokratie.de/q/56',
+		stichwoerter: ['Putin', 'Russland', 'unser Bestes', 'nicht kriegen', 'Freiheit', 'Einflussnahme', 'Schriftzug', 'QR-Code'],
+		gestalter: 'klaus-p-wolf',
+		entstehung: 'Den Text habe ich mir ausgedacht und in Affinity gesetzt.',
+		alt: 'Textmotiv: „Putin will unser Bestes“ in hellblauer gebrochener Schrift, darunter groß und schwarz „Das soll er nicht kriegen“. Unten ein QR-Code und d-wie-demokratie.de, in einem runden Abzeichen mit Ring in Schwarz, Rot und Gold.',
+		varianten: [
+			{ endung: '', name: 'Für alle Produkte', stoff: '#71839b', text: 'Motiv mit weißem Hintergrund.' },
+			{ endung: '-transparent', name: 'Für helle Produkte', text: 'Motiv mit transparentem Hintergrund.' },
+		],
+	},
+	{
 		nr: 57,
 		// seit 2026-12-21 wieder online, aber nur Download und Shop (keine kostenlosen Aufkleber)
 		name: 'Gute Karten',

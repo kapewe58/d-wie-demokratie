@@ -16,6 +16,8 @@ export const qrCodes: Record<string, string> = {
 	'27': 'https://www.youtube.com/shorts/4_AQsIr7sAM',
 	// Motiv 53 seit 2026-12-31 (Klaus) zur Motivseite; im Motiv steckt noch /motive/53/, bis Klaus neu exportiert
 	'53': '/motive/53/',
+	// Motiv 56 seit 2027-01-02 (neue Gestaltung, Klaus) zur Motivseite
+	'56': '/motive/56/',
 	'59': 'https://www.bibleserver.com/LUT/Matth%C3%A4us2%2C13-15',
 	// 60 seit 2026-12-31 (Klaus) zu Matthäus 22, 39 („Liebe deinen Nächsten wie dich selbst“), Lutherbibel (bis zum Abend des 31.12. zusätzlich mit englischer ESV)
 	'60': 'https://www.bibleserver.com/LUT/Matth%C3%A4us22%2C39',
