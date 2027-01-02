@@ -15,6 +15,8 @@ const chipsZeigen = themenZeigen || setsMitMotiven.length > 1 || angeboteZeigen;
 
 const fertig = motive.filter((m) => !m.bald);
 const entwuerfe = motive.filter((m) => m.bald);
+// Aufkleber neben dem Zitat unter der Überschrift: „Miteinander reden“
+const stimmeBild = fertig.find((m) => m.nr === 65)?.fassungen[0].bild;
 // Suchtext je Motiv: Titel, Beschreibung, Stichwörter, Nummer; Umlaute wie im Skript unten vereinfacht
 const einfach = (t: string) =>
 	t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
@@ -40,6 +42,12 @@ const suchtext = (m: (typeof motive)[number]) =>
 		})();
 	</script>
 	<h1>Unsere Motive</h1>
+	{/* Zitat aus einer Aufkleber-Bestellung, mit Erlaubnis per Mail vom 2027-01-02 für diese Seite und mit dieser Namensform; Wortlaut nicht ändern */}
+	<figure class="stimme">
+		{stimmeBild && <Image src={stimmeBild} alt="" width={130} widths={[130, 260]} sizes="130px" loading="eager" />}
+		<blockquote>„Ich bin begeistert von den Stickern. <strong>Es gibt einem Hoffnung.</strong> Ich freue mich schon durch die Sticker in viele spannende Gespräche zu kommen und auf Demos zu verteilen.“</blockquote>
+		<figcaption>Amelie aus München</figcaption>
+	</figure>
 	{/* seit 2026-12-31 (Klaus) ein beschreibender Text statt der Linkzeile „Aufkleber geschenkt bekommen | T-Shirts etc. … | …“; Linkziele unverändert */}
 	<p class="lead">
 		Such dir aus, was dir gefällt, und zeig Farbe: Von jedem Motiv senden wir dir umsonst per Post so viele
@@ -234,6 +242,80 @@ const suchtext = (m: (typeof motive)[number]) =>
 <style>
 	.lead {
 		margin-top: -0.3em;
+	}
+
+	/* Zitat unter der Überschrift: Sprechblase, deren Spitze auf den Namen zeigt, daneben schräg ein Aufkleber */
+	.stimme {
+		display: grid;
+		grid-template-columns: 130px 1fr;
+		grid-template-areas: 'bild blase' 'bild name';
+		column-gap: 1.2em;
+		align-items: center;
+		margin: 0 0 1.6em;
+	}
+
+	.stimme img {
+		grid-area: bild;
+		width: 130px;
+		height: auto;
+		border-radius: 50%;
+		box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+		transform: rotate(-10deg);
+	}
+
+	.stimme blockquote {
+		grid-area: blase;
+		position: relative;
+		margin: 0;
+		padding: 0.8em 1.1em;
+		border: 2px solid var(--schwarz);
+		border-radius: 18px;
+		background: #fff;
+		color: var(--schwarz);
+		font-size: 1.1em;
+		line-height: 1.45;
+	}
+
+	/* Spitze: gedrehtes Quadrat, das den unteren Rand der Blase überdeckt */
+	.stimme blockquote::after {
+		content: '';
+		position: absolute;
+		right: 3em;
+		bottom: -10px;
+		width: 16px;
+		height: 16px;
+		border: solid var(--schwarz);
+		border-width: 0 2px 2px 0;
+		background: #fff;
+		transform: rotate(45deg);
+	}
+
+	.stimme figcaption {
+		grid-area: name;
+		margin-top: 0.9em;
+		text-align: right;
+		font-weight: bold;
+	}
+
+	/* Handy: Blase über die ganze Breite, darunter Aufkleber links und Name rechts */
+	@media (max-width: 540px) {
+		.stimme {
+			grid-template-columns: 90px 1fr;
+			grid-template-areas: 'blase blase' 'bild name';
+		}
+
+		.stimme img {
+			width: 90px;
+			margin-top: 0.8em;
+		}
+
+		.stimme blockquote {
+			font-size: 1em;
+		}
+
+		.stimme figcaption {
+			align-self: start;
+		}
 	}
 
 
